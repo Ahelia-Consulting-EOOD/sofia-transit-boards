@@ -1,0 +1,977 @@
+/*
+ * boards.css: print and screen templates for the boards in Gergin Borisov's
+ * style and for the boards of Annex 1 to Decision No 810 of the Sofia
+ * Municipal Council (Protocol No 71 of 05.11.2026), called R810 below. The
+ * page numbers refer to the 48-page scan of that annex, which is not part of
+ * the public repository.
+ *
+ * Every board is a fixed-size element measured in points, laid out at the
+ * positions measured on the original artwork, so that it prints at 100 % on
+ * the paper size of its named @page. On screen the boards keep the same size;
+ * a page that needs them smaller sets `zoom` on a wrapper.
+ *
+ * Board types (the class names, the HTML structure and the measurements are
+ * documented in docs/design-notes.md):
+ *   .board-metro   (c) metro timetable board, A3 landscape (01, 06, 08 .ai)
+ *   .board-stop    (a) surface stop board, A4 portrait (R810 page 14)
+ *   .board-stop.night  (b) night variant (R810 page 15)
+ *   .board-poster  (d) "Градски транспорт от тук" poster, A2 portrait (05 .ai)
+ *   .card          (e) on-board notice card, A4 landscape (R810 pages 19-36)
+ *   .screen        (f) metro platform screen, A4 landscape (R810 pages 39-48)
+ *
+ * Text in Bulgarian needs lang="bg" on the board (or an ancestor): Sofia Sans
+ * then uses its Bulgarian letterforms, which are the forms in the artwork.
+ */
+
+/* ---------- Fonts (OFL, see site/assets/fonts/OFL-*.txt) ---------- */
+
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("../assets/fonts/SofiaSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("../assets/fonts/SofiaSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("../assets/fonts/SofiaSans-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("../assets/fonts/SofiaSans-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/fonts/Lato-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/fonts/Lato-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/fonts/Lato-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* ---------- Colours ---------- */
+
+:root {
+  /* Text and rules of the metro boards (vector, 01/06/08 .ai). */
+  --ink: #231F20;
+  --ink-2: #58595B;
+  --bar: #414142;
+  --metro: #2A3890;
+
+  /* Line colours as drawn on the boards (vector). The schematic uses
+     slightly different values; see docs/design-notes.md. */
+  --m1: #EB2227;
+  --m2: #1B75BC;
+  --m3: #39B54A;
+  --m4: #FFDE17;
+  --m5: #8B5D3B;
+  --m6: #673090;
+
+  /* Poster (vector, 05-han-kubrat.ai). */
+  --p-bus: #BF1E2D;
+  --p-tram: #F7931D;
+  --p-trolley: #28AAE1;
+  --p-night: #231F20;
+  --p-head: #D1D3D4;
+  --p-row-a: #F1F1F2;
+  --p-row-b: #E7E8E9;
+  --p-stop: #FFF200;
+  --p-stop-ink: #006838;
+
+  /* Annex 1 to Decision 810 (R810). Measured on the scanned print, so these
+     are approximations of the printed colours. */
+  --r-bus: #A61E1C;
+  --r-tram: #F15A29;
+  --r-red: #ED2E24;
+  --r-signal: #F8C824;
+  --r-yellow: #FBEA5F;
+  --r-blue: #96D3E5;
+  --r-navy: #1E1F52;
+  --r-grey: #A7A9AC;
+  --r-hour-a: #FCDDBB;
+  --r-hour-b: #FAC59E;
+  --r-night-a: #E6E7E8;
+  --r-night-b: #D1D3D4;
+}
+
+/* Per-line context: bullet colour, accent of the first/last train, the two
+   row tints of the metro timetable, text colour on the bullet. */
+.line-1 { --line: var(--m1); --accent: var(--m1); --row-a: #FBD2D3; --row-b: #FDE8E9; --on-line: #fff; }
+.line-2 { --line: var(--m2); --accent: var(--m2); --row-a: #C4E4F7; --row-b: #F0F9FE; --on-line: #fff; }
+.line-3 { --line: var(--m3); --accent: var(--m3); --row-a: #D8F0DB; --row-b: #F5FBF6; --on-line: #fff; }
+.line-4 { --line: var(--m4); --accent: #FBB03F; --row-a: #FBEFB1; --row-b: #F8F4E2; --on-line: var(--ink); }
+.line-5 { --line: var(--m5); --accent: var(--m5); --row-a: #E8DFD8; --row-b: #F6F2EF; --on-line: #fff; }
+.line-6 { --line: var(--m6); --accent: var(--m6); --row-a: #E1D6E9; --row-b: #F4F0F7; --on-line: #fff; }
+
+/* ---------- Pages ---------- */
+
+@page metro-a3 { size: A3 landscape; margin: 0; }
+@page stop-a4 { size: A4 portrait; margin: 0; }
+/* "A2" is not a CSS page-size keyword (CSS Paged Media lists A5, A4, A3, B5,
+   B4, …), so Chrome ignored it and printed on Letter; A2 is given in mm. */
+@page poster-a2 { size: 420mm 594mm; margin: 0; }
+@page notice-a4 { size: A4 landscape; margin: 25.6pt 7.9pt; }
+
+.board {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Sofia Sans", sans-serif;
+  font-weight: 400;
+  font-kerning: normal;
+  line-height: 1.25;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  break-after: page;
+}
+.board *, .board *::before, .board *::after { box-sizing: border-box; }
+.board h1, .board h2, .board h3, .board p, .board ol, .board ul { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+.board ol, .board ul { list-style: none; }
+.board .en { color: var(--ink-2); }
+.board .num { font-family: "Lato", sans-serif; font-weight: 900; }
+
+.board-metro { width: 1190.55pt; height: 841.89pt; page: metro-a3; }
+.board-stop { width: 595.28pt; height: 841.89pt; page: stop-a4; }
+.board-poster { width: 1190.55pt; height: 1683.78pt; page: poster-a2; }
+.card, .screen { width: 826pt; height: 544pt; page: notice-a4; }
+
+@media print {
+  html, body { margin: 0; padding: 0; background: #fff; }
+}
+
+/* ---------- Shared pieces ---------- */
+
+/* Metro logo, recoloured through a mask. */
+.metro-logo {
+  display: inline-block;
+  flex: none;
+  width: var(--size, 86pt);
+  height: var(--size, 86pt);
+  background: var(--logo, var(--metro));
+  -webkit-mask: url("../assets/icons/metro-logo.svg") center / contain no-repeat;
+  mask: url("../assets/icons/metro-logo.svg") center / contain no-repeat;
+}
+
+/* Line bullet: a circle with the line number in Lato Black. */
+.bullet {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size, 86pt);
+  height: var(--size, 86pt);
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--on-line);
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--size, 86pt) * 0.453);
+  line-height: 1;
+}
+
+/* Mode circle: coloured circle with the white vehicle pictogram. */
+.mode {
+  display: inline-block;
+  flex: none;
+  position: relative;
+  width: var(--size, 72pt);
+  height: var(--size, 72pt);
+  border-radius: 50%;
+  background: var(--mode);
+}
+.mode::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  -webkit-mask: var(--pict) center / contain no-repeat;
+  mask: var(--pict) center / contain no-repeat;
+}
+.bus { --mode: var(--p-bus); --pict: url("../assets/icons/pict-bus.svg"); }
+.tram { --mode: var(--p-tram); --pict: url("../assets/icons/pict-tram.svg"); }
+.trolleybus { --mode: var(--p-trolley); --pict: url("../assets/icons/pict-trolleybus.svg"); }
+.night { --mode: var(--p-night); }
+.night.bus, .bus.night { --mode: var(--p-night); }
+/* Annex 1 (R810) prints use their own mode colours. */
+.r810 .bus, .r810.bus { --mode: var(--r-bus); }
+.r810 .tram, .r810.tram { --mode: var(--r-tram); }
+.r810 .night, .r810.night .bus { --mode: var(--p-night); }
+
+/* Route number badge: rounded rectangle in the mode colour. */
+.route-no {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius, 5pt);
+  background: var(--mode);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Clock pictogram, recoloured through a mask. */
+.clock {
+  display: inline-block;
+  flex: none;
+  width: var(--size, 41.9pt);
+  height: var(--size, 41.9pt);
+  background: var(--accent);
+  -webkit-mask: url("../assets/icons/clock.svg") center / contain no-repeat;
+  mask: url("../assets/icons/clock.svg") center / contain no-repeat;
+}
+
+/* Direction arrow (solid triangle). */
+.arrow {
+  display: inline-block;
+  flex: none;
+  width: var(--w, 33pt);
+  height: var(--h, 37pt);
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Diagonal black and yellow hazard stripe of the disruption notices. */
+.hazard {
+  background: repeating-linear-gradient(164deg,
+    #111 0 10.6pt, var(--r-signal) 10.6pt 21.2pt);
+}
+
+/* ======================================================================
+   (c) Metro timetable board, A3 landscape (01-slivnitsa, 06-bulgaria,
+   08-tsentralna-gara)
+   ====================================================================== */
+
+.board-metro .bm-head {
+  position: absolute;
+  left: 36pt;
+  top: 31pt;
+  display: flex;
+  align-items: flex-start;
+}
+.board-metro .bm-head .timetable-icon {
+  width: 90pt;
+  height: 90pt;
+  background: url("../assets/icons/timetable.svg") center / contain no-repeat;
+}
+.board-metro .bm-head h1 {
+  margin-left: 15.7pt;
+  padding-top: 0.8pt;
+}
+.board-metro .bm-head h1 .bg {
+  display: block;
+  position: relative;
+  top: 5.6pt;
+  font-weight: 700;
+  font-size: 48pt;
+  line-height: 47.7pt;
+}
+.board-metro .bm-head h1 .en {
+  display: block;
+  font-size: 36.6pt;
+  line-height: 1.247;
+}
+
+.board-metro .bm-body {
+  position: absolute;
+  left: 38.8pt;
+  top: 160pt;
+  width: 1110.4pt;
+}
+.board-metro .bm-dirs,
+.board-metro .bm-grid {
+  display: grid;
+  grid-template-columns: 538.7pt 538.7pt;
+  column-gap: 33pt;
+}
+.board-metro.single .bm-dirs,
+.board-metro.single .bm-grid { grid-template-columns: 538.7pt; }
+
+.board-metro .bm-labels {
+  position: relative;
+  height: 24.4pt;
+  font-size: 17.3pt;
+  line-height: 1.247;
+}
+.board-metro .bm-labels .towards { position: absolute; left: 239.2pt; top: 0; }
+
+.board-metro .bm-line {
+  position: relative;
+  height: 86pt;
+}
+.board-metro .bm-line .metro-logo { position: absolute; left: -0.3pt; top: -0.7pt; --size: 87.5pt; }
+.board-metro .bm-line .bullet { position: absolute; left: 95.2pt; top: 0; --size: 86pt; font-size: 39pt; }
+.board-metro .bm-line .arrow { position: absolute; left: 199.2pt; top: 25.6pt; }
+.board-metro .bm-line .dest { position: absolute; left: 239.2pt; top: 1pt; white-space: nowrap; }
+.board-metro .bm-line .dest .bg { display: block; font-weight: 700; font-size: 40.4pt; line-height: 46.6pt; }
+.board-metro .bm-line .dest .en { display: block; font-size: 31pt; line-height: 1.247; }
+
+.board-metro .bm-day {
+  margin-top: 16.6pt;
+  height: 21.6pt;
+  font-size: 17.3pt;
+  line-height: 1.247;
+  text-align: center;
+}
+.board-metro .bm-day.weekend { margin-top: 36pt; }
+.board-metro.single .bm-day { text-align: left; }
+.board-metro .bm-grid { margin-top: 3.9pt; }
+
+.board-metro .bm-fl {
+  position: relative;
+  height: 62.2pt;
+}
+.board-metro .bm-fl .clock { position: absolute; left: -0.6pt; top: 8.8pt; --size: 43.2pt; }
+.board-metro .bm-fl .lbl {
+  position: absolute;
+  left: 54pt;
+  top: 0;
+  font-size: 10.1pt;
+  line-height: 12.6pt;
+}
+.board-metro .bm-fl .lbl .bg { display: block; color: var(--accent); }
+.board-metro .bm-fl .lbl .en { display: block; color: var(--ink); }
+.board-metro .bm-fl .times {
+  position: absolute;
+  left: 54pt;
+  top: 28.4pt;
+  color: var(--accent);
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
+  font-size: 25pt;
+  letter-spacing: 0.65pt;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.board-metro .bm-table { border-top: 1pt solid var(--ink-2); }
+.board-metro .weekend + .bm-grid .bm-table { border-top-color: var(--accent); }
+.board-metro .bm-row {
+  position: relative;
+  height: 41.8pt;
+  margin-bottom: 0.7pt;
+  background: var(--row-b);
+}
+.board-metro .bm-row:nth-child(odd) { background: var(--row-a); }
+.board-metro .bm-row .period { position: absolute; left: 13.6pt; top: 5pt; }
+.board-metro .bm-row .period .bg { display: block; font-size: 16pt; line-height: 20.8pt; }
+.board-metro .bm-row .period .en { display: block; font-size: 10pt; line-height: 12.5pt; }
+.board-metro .bm-row .range {
+  position: absolute;
+  left: 253pt;
+  top: 0;
+  height: 41.8pt;
+  display: flex;
+  align-items: center;
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
+  font-size: 14.6pt;
+  white-space: nowrap;
+}
+.board-metro .bm-row .range::after {
+  content: "";
+  position: absolute;
+  left: 110.7pt;
+  top: 5.1pt;
+  width: 3.2pt;
+  height: 31.6pt;
+  background: var(--bar);
+}
+.board-metro .bm-row .headway {
+  position: absolute;
+  right: 59.7pt;
+  top: 0;
+  height: 41.8pt;
+  display: flex;
+  align-items: center;
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
+  font-size: 37pt;
+  white-space: nowrap;
+}
+.board-metro .bm-row .unit {
+  position: absolute;
+  left: 491.5pt;
+  top: 8.6pt;
+  font-size: 9pt;
+  line-height: 13pt;
+}
+.board-metro .bm-row .unit .bg,
+.board-metro .bm-row .unit .en { display: block; }
+
+/* "Последна станция … Моля, не се качвайте!": the direction ends here. */
+.board-metro .bm-terminus {
+  height: 170.1pt;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-top: 1pt solid var(--line);
+  background: var(--row-b);
+  text-align: center;
+}
+.board-metro .bm-terminus.rows-3 { height: 127.6pt; }
+.board-metro .bm-terminus .bg { display: block; font-size: 21.2pt; line-height: 25pt; color: var(--ink); }
+.board-metro .bm-terminus .en { display: block; font-size: 14.6pt; line-height: 20pt; }
+.board-metro .bm-terminus .metro-logo { --size: 19.5pt; vertical-align: -2pt; }
+.board-metro .bm-terminus .bullet { --size: 19.5pt; font-size: 9pt; vertical-align: -2pt; }
+.board-metro .bm-terminus .en .metro-logo,
+.board-metro .bm-terminus .en .bullet { --size: 14.6pt; font-size: 7pt; vertical-align: -2pt; }
+
+/* ======================================================================
+   (a) Surface stop board, A4 portrait (R810 page 14) and (b) its night
+   variant (page 15)
+   ====================================================================== */
+
+.board-stop .bs-band {
+  position: absolute;
+  left: 14pt;
+  top: 22pt;
+  width: 567pt;
+  height: 84pt;
+  background: var(--mode);
+  color: #fff;
+}
+.stop-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size, 42pt);
+  height: var(--size, 42pt);
+  border-radius: 50%;
+  background: var(--p-stop);
+  border: calc(var(--size, 42pt) * 0.07) solid var(--p-stop-ink);
+  color: var(--p-stop-ink);
+  font-weight: 700;
+  font-size: calc(var(--size, 42pt) * 0.56);
+  line-height: 1;
+}
+.board-stop .bs-band .stop-letter { position: absolute; left: 23pt; top: 21pt; box-shadow: 0 0 0 2pt #fff; }
+.board-stop .bs-band .name { position: absolute; left: 90pt; top: 16pt; white-space: nowrap; }
+.board-stop .bs-band .name .bg { display: block; font-weight: 700; font-size: 28pt; line-height: 30.8pt; }
+.board-stop .bs-band .name .en { display: block; color: rgba(255, 255, 255, 0.55); font-size: 19.5pt; line-height: 1.247; }
+
+.board-stop .bs-labels {
+  position: absolute;
+  left: 38pt;
+  top: 116pt;
+  width: 520pt;
+  font-size: 10.5pt;
+  line-height: 1.247;
+}
+.board-stop .bs-labels .towards { position: absolute; left: 151.6pt; top: 0; }
+.board-stop .bs-line { position: absolute; left: 37pt; top: 146pt; width: 520pt; height: 40pt; }
+.board-stop .bs-line .mode { position: absolute; left: 2.3pt; top: 0.3pt; --size: 38.3pt; }
+.board-stop .bs-line .route-no {
+  position: absolute;
+  left: 49pt;
+  top: 0;
+  width: 76pt;
+  height: 40pt;
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
+  font-size: 28pt;
+}
+.board-stop .bs-line .arrow { position: absolute; left: 135pt; top: 13.5pt; --w: 11pt; --h: 13pt; }
+.board-stop .bs-line .dest { position: absolute; left: 152.6pt; top: -0.2pt; white-space: nowrap; }
+.board-stop .bs-line .dest .bg { display: block; font-weight: 700; font-size: 17pt; line-height: 23.4pt; }
+.board-stop .bs-line .dest .en { display: block; color: var(--ink); font-size: 12pt; line-height: 1.247; }
+
+.board-stop .bs-days {
+  position: absolute;
+  left: 38pt;
+  top: 206pt;
+  display: grid;
+  grid-template-columns: 258pt 258pt;
+  column-gap: 8pt;
+}
+.board-stop.night .bs-days { grid-template-columns: 166pt; }
+.board-stop .bs-day h2 { height: 18pt; font-size: 11pt; line-height: 1.247; }
+.board-stop .bs-fl { position: relative; height: 50pt; --accent: var(--r-red); }
+.board-stop.night .bs-fl { --accent: var(--ink); }
+.board-stop .bs-fl .clock { position: absolute; left: 0; top: 6pt; --size: 32pt; }
+.board-stop .bs-fl .lbl { position: absolute; left: 40pt; top: 0; font-size: 7.5pt; line-height: 9.2pt; }
+.board-stop .bs-fl .lbl .bg { display: block; color: var(--accent); }
+.board-stop .bs-fl .lbl .en { display: block; color: var(--ink); }
+.board-stop .bs-fl .times {
+  position: absolute;
+  left: 40pt;
+  top: 21.5pt;
+  color: var(--accent);
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
+  font-size: 18pt;
+  line-height: 1;
+  white-space: nowrap;
+}
+.board-stop .bs-hours { display: grid; grid-auto-rows: 13.7pt; }
+.board-stop .bs-hours li {
+  display: grid;
+  grid-template-columns: 15pt 1pt repeat(13, 18.7pt);
+  align-items: center;
+  font-weight: 700;
+  font-size: 8.6pt;
+  line-height: 1;
+  background: linear-gradient(to right, transparent 16pt, var(--r-hour-b) 16pt);
+}
+.board-stop .bs-hours li:nth-child(odd) {
+  background: linear-gradient(to right, transparent 16pt, var(--r-hour-a) 16pt);
+}
+.board-stop.night .bs-hours li { background: linear-gradient(to right, transparent 16pt, var(--r-night-b) 16pt); }
+.board-stop.night .bs-hours li:nth-child(odd) { background: linear-gradient(to right, transparent 16pt, var(--r-night-a) 16pt); }
+.board-stop .bs-hours li > b {
+  grid-column: 1;
+  font-weight: 700;
+}
+.board-stop .bs-hours li::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  background: var(--ink);
+}
+.board-stop .bs-hours li > span { padding-left: 4.6pt; }
+.board-stop .bs-hours li > span:first-of-type { grid-column: 3; }
+
+/* Night board: "Линия с постоянен контрол" box. */
+.board-stop .bs-control {
+  position: absolute;
+  left: 210pt;
+  top: 276pt;
+  width: 354pt;
+  height: 110pt;
+  border-radius: 10pt;
+  background: var(--metro);
+  color: #fff;
+  text-align: right;
+  padding: 14pt 18pt 0 0;
+}
+.board-stop .bs-control .bg { display: block; font-weight: 700; font-size: 25pt; line-height: 30pt; }
+.board-stop .bs-control .en { display: block; color: #B5BCE0; font-size: 19pt; line-height: 1.3; }
+/* The inspector mascot, a crop of the R810 page 15 scan (tools/extract_logos.py):
+   the head rises above the box and the jacket reaches below it, as there. */
+.board-stop .bs-control::before { content: ""; position: absolute; left: 9.1pt; top: -15.6pt; width: 93.4pt; height: 135.1pt; background: url("../assets/logos/mascot.png") 0 0 / 100% 100% no-repeat; }
+
+/* Route strip "Маршрут от тази спирка": stops in three columns read top to
+   bottom, joined into one line by turns below and above the columns. Every
+   column has the same number of rows (--rows); a turn is drawn by the
+   .route-turn element between two columns. Stops are .past, .current or
+   .future; a turn is grey with .past. */
+.board-stop .bs-route-title {
+  position: absolute;
+  left: 38pt;
+  top: 591.7pt;
+  font-size: 11pt;
+  line-height: 1.247;
+}
+.route-strip {
+  --row: 17.8pt;
+  --colw: 175pt;
+  --spine: 21.6pt;
+  --gap: 9pt;
+  --r: 8pt;
+  --lw: 2.4pt;
+  --past: #8E8B8A;
+  --future: var(--r-red);
+  position: absolute;
+  left: 29pt;
+  top: 620pt;
+  display: grid;
+  grid-template-columns: var(--colw) 0 var(--colw) 0 var(--colw);
+  grid-template-rows: calc(var(--rows, 10) * var(--row));
+}
+.board-stop.night .bs-route-title { top: 401.7pt; }
+.board-stop.night .route-strip { --future: var(--ink); --past: #A7A9AC; --row: 18.2pt; top: 426pt; }
+.route-col { position: relative; }
+.route-col li {
+  position: relative;
+  height: var(--row);
+  padding-left: calc(var(--spine) + 9pt);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  white-space: nowrap;
+}
+.route-col li::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--spine) - 3.7pt);
+  top: calc(50% - 3.7pt);
+  width: 7.4pt;
+  height: 7.4pt;
+  border-radius: 50%;
+  background: var(--future);
+  z-index: 1;
+}
+.route-col li.past::before { background: var(--past); }
+/* A white ring marks a stop with transfers, current or not. */
+.route-col li.has-transfer::before { background: #fff; border: 1.2pt solid var(--ink); }
+.route-col li::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--spine) - var(--lw) / 2);
+  top: 50%;
+  height: var(--row);
+  border-left: var(--lw) solid var(--future);
+}
+.route-col li.past::after { border-color: var(--past); }
+.route-col li:last-child::after { display: none; }
+.route-col .stop-name { font-weight: 700; font-size: 6.6pt; line-height: 7.6pt; }
+.route-col .stop-name.long { font-size: 6pt; }
+.route-col .stop-en { color: var(--ink-2); font-weight: 700; font-size: 4.6pt; line-height: 5.6pt; }
+.board-stop.night .route-col .stop-name { font-size: 5.5pt; line-height: 6.6pt; }
+.board-stop.night .route-col .stop-en { font-size: 3.8pt; line-height: 4.8pt; }
+.board-stop.night .route-col .offset { font-size: 5.5pt; }
+.route-col .offset {
+  position: absolute;
+  right: calc(100% - var(--spine) + 6pt);
+  top: 0;
+  height: var(--row);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 6.6pt;
+}
+.route-col .transfer {
+  position: absolute;
+  left: calc(var(--spine) + 7pt);
+  top: calc(50% - 4pt);
+  display: flex;
+  gap: 1pt;
+}
+.route-col li.has-transfer { padding-left: calc(var(--spine) + 9pt + var(--tw, 18pt)); }
+.route-col .transfer .metro-logo,
+.route-col .transfer .bullet { --size: 8pt; font-size: 4.4pt; }
+.route-col .transfer .route-no { height: 7pt; padding: 0 2pt; font-size: 4.6pt; --radius: 1pt; }
+
+.route-turn { position: relative; --c: var(--future); }
+.route-turn.past { --c: var(--past); }
+/* Bottom U from the spine of the column on the left to the return line. */
+.route-turn::before {
+  content: "";
+  position: absolute;
+  right: calc(var(--lw) / -2);
+  top: calc(100% - var(--row) / 2);
+  width: calc(var(--colw) - var(--spine) + var(--lw));
+  height: calc(var(--row) / 2 + var(--gap));
+  border: var(--lw) solid var(--c);
+  border-top: 0;
+  border-radius: 0 0 var(--r) var(--r);
+}
+/* Return line up the left edge of the next column and the turn above it. */
+.route-turn::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--lw) / -2);
+  top: calc(var(--gap) * -1);
+  width: calc(var(--spine) + var(--lw));
+  height: calc(100% + var(--gap) - var(--row) / 2 + 0.5pt);
+  border-left: var(--lw) solid var(--c);
+  border-top: var(--lw) solid var(--c);
+  border-radius: var(--r) var(--r) 0 0;
+  background:
+    linear-gradient(var(--c), var(--c)) right top / var(--lw) calc(var(--gap) + var(--row) / 2) no-repeat;
+}
+
+/* ======================================================================
+   (d) Poster "Градски транспорт от тук", A2 portrait (05-han-kubrat)
+   ====================================================================== */
+
+.board-poster .bp-schema {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1190.55pt;
+  height: 960pt;
+}
+.board-poster .bp-schema-end {
+  position: absolute;
+  left: 835pt;
+  top: 955pt;
+  width: 355.55pt;
+  height: 108pt;
+}
+.board-poster .bp-modes { position: absolute; left: 34.4pt; top: 964.9pt; width: 225pt; height: 89.1pt; }
+.board-poster .bp-modes img { position: absolute; top: 0; height: 89.1pt; }
+.board-poster .bp-title { position: absolute; left: 278.5pt; top: 970pt; white-space: nowrap; }
+.board-poster .bp-title .bg { display: block; font-weight: 700; font-size: 42.5pt; line-height: 43pt; }
+.board-poster .bp-title .en { display: block; font-size: 36.6pt; line-height: 1.247; }
+.board-poster .bp-rule {
+  position: absolute;
+  left: 34.9pt;
+  top: 1065.8pt;
+  width: 1131.4pt;
+  height: 1.4pt;
+  background: var(--ink-2);
+}
+.board-poster .bp-table {
+  position: absolute;
+  left: 34.9pt;
+  top: 1069.2pt;
+  width: 1131.4pt;
+}
+.board-poster .bp-head {
+  position: relative;
+  height: 42.8pt;
+  background: var(--p-head);
+  font-size: 16.9pt;
+  line-height: 1.247;
+}
+.board-poster .bp-head > div { position: absolute; top: 6pt; }
+.board-poster .bp-head .en { display: block; font-size: 10.5pt; line-height: 1.1; }
+.board-poster .bp-head .c-stop { left: 18.5pt; }
+.board-poster .bp-head .c-exit { left: 200.2pt; }
+.board-poster .bp-head .c-lines { left: 276.7pt; }
+.board-poster .bp-row {
+  position: relative;
+  height: 39.9pt;
+  margin-top: 2.6pt;
+  background: var(--p-row-a);
+}
+.board-poster .bp-row:nth-child(odd) { background: var(--p-row-b); }
+.board-poster .bp-row .stop-letter { position: absolute; left: 17.1pt; top: 4.8pt; --size: 21pt; font-size: 12pt; border-width: 1.5pt; }
+.board-poster .bp-row .code { position: absolute; left: 10pt; top: 29.6pt; width: 35pt; text-align: center; font-size: 8pt; line-height: 1; }
+.board-poster .bp-row .stop-name { position: absolute; left: 60.5pt; top: 9pt; }
+.board-poster .bp-row .stop-name .bg { display: block; font-size: 11.2pt; line-height: 1.2; }
+.board-poster .bp-row .stop-name .en { display: block; font-size: 7.4pt; line-height: 1.25; letter-spacing: 0.5pt; }
+.board-poster .bp-row .exit {
+  position: absolute;
+  left: 200.2pt;
+  top: 9.3pt;
+  width: 21.3pt;
+  height: 21.3pt;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--metro);
+  outline: 1pt solid #fff;
+  outline-offset: -2.6pt;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14pt;
+  line-height: 1;
+}
+.board-poster .bp-row .lines { position: absolute; left: 276.7pt; top: 0; height: 39.9pt; width: 854pt; }
+.board-poster .bp-item { position: absolute; top: 11.9pt; height: 16.2pt; display: flex; align-items: center; white-space: nowrap; }
+.board-poster .bp-item .mode { --size: 16.2pt; }
+.board-poster .bp-item .route-no {
+  margin-left: 4.1pt;
+  width: 32.5pt;
+  height: 16.2pt;
+  --radius: 1.5pt;
+  font-size: 12.5pt;
+}
+.board-poster .bp-item.tram .route-no { background: #fff; color: var(--p-tram); box-shadow: inset 0 0 0 1.3pt var(--p-tram); }
+.board-poster .bp-item .dest { margin-left: 5.3pt; }
+.board-poster .bp-item .dest .bg { display: block; font-size: 11.2pt; line-height: 1.15; }
+.board-poster .bp-item .dest .en { display: block; font-size: 6.8pt; line-height: 1.15; letter-spacing: 0.6pt; }
+.board-poster .bp-item:nth-child(1) { left: 0; }
+.board-poster .bp-item:nth-child(2) { left: 177.8pt; }
+.board-poster .bp-item:nth-child(3) { left: 355.6pt; }
+.board-poster .bp-item.night { left: 583.3pt; }
+
+
+/* ======================================================================
+   (e) On-board notice cards, A4 landscape (R810 pages 19-36)
+   .card.alert = yellow card with hazard stripe (disruptions)
+   .card.news  = blue card with navy stripe (new and changed lines)
+   The content is a column anchored to the top: the route badges start at
+   135 pt, or at 105 pt when the card has a second row of badges at the
+   foot (.card-extra). Text longer than the card runs off its lower edge,
+   as it does in the originals.
+   ====================================================================== */
+
+.card { --tint: var(--ink); }
+.card.alert { background: var(--r-yellow); }
+.card.news { background: var(--r-blue); --tint: var(--r-navy); }
+.card .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 61pt; }
+.card.news .stripe { background: var(--r-navy); }
+.card .card-head {
+  position: absolute;
+  left: 81pt;
+  right: 33pt;
+  top: 18pt;
+  height: 42pt;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 18pt;
+}
+.card .card-head > span { display: flex; align-items: center; gap: 12pt; }
+/* The municipal arms (line version, painted in the text colour through a
+   mask) and the Urban Mobility Centre logo, both vector; sizes measured on
+   R810 page 19. Sources: tools/extract_logos.py. */
+.card .card-head .arms { flex: none; width: 36pt; height: 41.8pt; background: currentColor; -webkit-mask: url("../assets/logos/sofia-arms.svg") center / contain no-repeat; mask: url("../assets/logos/sofia-arms.svg") center / contain no-repeat; }
+.card .card-head .cgm { flex: none; width: 35pt; height: 35pt; background: url("../assets/logos/cgm.svg") center / contain no-repeat; }
+
+.card .card-body {
+  position: absolute;
+  left: 81pt;
+  right: 24pt;
+  top: 135pt;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--tint);
+}
+.card .card-body:has(.card-extra) { top: 105pt; }
+.card .card-lines { display: flex; align-items: center; gap: 24pt; }
+.card .card-lines .mode { --size: 100pt; margin-right: -2.5pt; }
+.card .card-lines .route-no { width: 203pt; height: 100pt; --radius: 10pt; font-size: 80pt; }
+.card .card-lines .metro-logo { --size: 100pt; margin-right: -12pt; }
+.card .card-lines .bullet { --size: 100pt; font-size: 46pt; }
+.card .card-lines .bullet + .bullet { margin-left: -13pt; }
+.card .bullet.line-4 { --line: var(--r-signal); }
+.card .to { width: 0; height: 0; border-style: solid; border-color: transparent; border-width: 16pt 0 16pt 26pt; border-left-color: var(--tint); }
+.card h2 {
+  margin-top: 22pt;
+  font-weight: 900;
+  font-size: 72pt;
+  letter-spacing: 0.7pt;
+  line-height: 74pt;
+  white-space: nowrap;
+}
+.card .card-text { margin-top: 7pt; font-size: 42pt; line-height: 48.75pt; }
+.card .card-text b { font-weight: 700; }
+/* p.set: the lines are broken by hand with <br>, as the designer does on
+   the originals, and are not wrapped again. */
+.card .card-text p.set { white-space: nowrap; }
+.card .card-extra { margin-top: 28.25pt; display: flex; align-items: center; gap: 21.5pt; }
+.card .card-extra .mode { --size: 58pt; }
+.card .card-extra .route-no { width: 117pt; height: 60pt; --radius: 6pt; font-size: 49pt; }
+.card .card-extra p { margin-left: 4.75pt; font-size: 33pt; line-height: 39pt; }
+.card .card-extra p b { font-weight: 700; }
+.card .card-inline { margin-top: 6pt; display: flex; align-items: center; gap: 12pt; }
+.card .card-inline .mode { --size: 40pt; margin-right: 2pt; }
+.card .card-inline .route-no { width: 76pt; height: 38pt; --radius: 4pt; font-size: 30pt; }
+
+/* ======================================================================
+   (f) Metro platform screens, A4 landscape (R810 pages 39-48)
+   A screen is a column: a 54 pt band in the line colour above each panel,
+   the panels share the rest, and an alert ticker takes 48 pt at the foot.
+   ====================================================================== */
+
+.screen {
+  background: var(--r-navy);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.screen .en { color: var(--r-grey); }
+.screen .band { flex: none; height: 54pt; background: var(--line); }
+.screen .band.line-4, .screen .bullet.line-4 { --line: var(--r-signal); }
+.screen .metro-logo { --logo: #fff; }
+.screen .panel { position: relative; flex: 1; background: var(--r-navy); }
+.screen .panel.light { background: #fff; color: var(--ink); }
+.screen .panel.light .metro-logo { --logo: var(--metro); }
+.screen .panel.light .en { color: var(--ink-2); }
+.screen .panel.dark { background: #111; }
+.screen .panel.hazard-left::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 22pt;
+  /* The stripes fall to the right at about 25 degrees, 45 pt apart vertically. */
+  background: repeating-linear-gradient(205deg, #111 0 20.4pt, var(--r-signal) 20.4pt 40.8pt);
+}
+.screen .panel.hazard-left:has(.big)::before { width: 57pt; }
+
+/* Split screen: one row per direction. */
+.screen .row {
+  position: absolute;
+  left: 23pt;
+  right: 38pt;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+.screen .hazard-left .row { left: 50pt; }
+.screen .row .metro-logo { --size: 70pt; }
+.screen .row .bullet { --size: 71pt; font-size: 31pt; margin-left: 12pt; }
+.screen .row .dest { position: relative; top: 8pt; margin-left: 26pt; flex: 1; white-space: nowrap; }
+.screen .row .dest .bg { display: block; font-weight: 900; font-size: 62pt; line-height: 64pt; }
+.screen .row .dest .en { display: block; font-size: 47pt; line-height: 52pt; }
+.screen .row .dest.small .bg { font-size: 44.5pt; line-height: 52pt; }
+.screen .row .dest.small .en { font-size: 32pt; line-height: 38pt; }
+.screen .headway { flex: none; position: relative; top: 5pt; text-align: right; white-space: nowrap; }
+.screen .headway .num { display: block; font-family: "Lato", sans-serif; font-weight: 900; font-size: 101pt; line-height: 86pt; letter-spacing: 8pt; margin-right: -12.5pt; }
+.screen .headway .unit { display: block; margin: 8pt 4.5pt 0 0; color: var(--r-grey); font-weight: 400; font-size: 30pt; line-height: 30pt; }
+.screen .panel.light .headway .unit { color: var(--ink-2); }
+
+/* Single-direction screen: big logo and bullet, name below. Positions are
+   taken from the middle of the panel, so a ticker below keeps them. */
+.screen .big { position: absolute; inset: 0; }
+/* Above a ticker the originals lift the content by a further 5 pt. */
+.screen:has(.ticker) .big { inset: -5pt 0 5pt 0; }
+.screen .big .marks { position: absolute; left: 25pt; top: calc(50% - 182pt); display: flex; gap: 21pt; }
+.screen .big .metro-logo { --size: 177pt; }
+.screen .big .bullet { --size: 180pt; font-size: 82pt; }
+.screen .big .headway { position: absolute; right: 38pt; top: calc(50% - 160pt); }
+.screen .big .headway .num { font-size: 157pt; line-height: 120pt; letter-spacing: 10pt; margin-right: -14.5pt; }
+.screen .big .dest { position: absolute; left: 25pt; top: calc(50% + 44pt); white-space: nowrap; }
+.screen .big .dest .bg { display: block; font-weight: 900; font-size: 82pt; line-height: 88pt; }
+.screen .big .dest .en { display: block; font-size: 63pt; line-height: 70pt; }
+.screen .big .dest.small .bg { font-size: 63pt; line-height: 70pt; }
+.screen .big .dest.small .en { font-size: 47pt; line-height: 56pt; }
+.screen .hazard-left .big .marks,
+.screen .hazard-left .big .dest { left: 98pt; }
+.screen .hazard-left .big .dest { left: 101pt; top: calc(50% + 34pt); }
+.screen .big.incoming .dest .bg { font-size: 85pt; line-height: 90pt; }
+.screen .big.incoming .dest .en { font-size: 63pt; line-height: 70pt; }
+
+/* Message: centred text with a small logo and bullet above. */
+.screen .message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.screen .message .marks { display: flex; gap: 11pt; margin-bottom: 14pt; }
+.screen .message .metro-logo { --size: 96pt; }
+.screen .message .bullet { --size: 96pt; font-size: 43pt; }
+.screen .message .bg { display: block; font-weight: 900; font-size: 54pt; line-height: 64pt; }
+.screen .message .en { display: block; font-size: 46pt; line-height: 53pt; }
+
+/* Alert ticker along the foot of the screen. */
+.screen .ticker {
+  flex: none;
+  height: 48pt;
+  overflow: hidden;
+  background: var(--r-tram);
+  color: var(--ink);
+  font-size: 32pt;
+  line-height: 48pt;
+  white-space: nowrap;
+}
+.screen .ticker span { display: inline-block; padding-left: 100%; animation: ticker 40s linear infinite; }
+.screen .ticker.still span { padding-left: 0; animation: none; transform: translateX(var(--shift, 0)); }
+@keyframes ticker { to { transform: translateX(-100%); } }
+@media print { .screen .ticker span { animation: none; padding-left: 0; } }

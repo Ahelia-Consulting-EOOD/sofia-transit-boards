@@ -1,0 +1,89 @@
+Licence and terms check for site/sources.html
+Checked: 2026-12-01, between 10:00 and 10:20 UTC (12:00-12:20 Sofia time).
+Each entry gives the source, how it was read, and the clause the page relies on, quoted from the source.
+Where a source states no terms, the entry says so.
+
+1. Timetable and real-time data of the Urban Mobility Centre (GTFS, GTFS Realtime)
+   Page: https://www.sofiatraffic.bg/bg/info-center/gtfs-danni (read with headless Chrome, the site is a JavaScript application).
+   The page lists the four API addresses (https://gtfs.sofiatraffic.bg/api/v1/static, /alerts, /trip-updates,
+   /vehicle-positions) and links to „Общи условия за предоставяне и повторно използване на данни за мобилността
+   на Столична община“ at https://www.sofia.bg/web/guest/transport-data.
+   That page (read with headless Chrome) says the terms were approved by Заповед № СОА25-РД09-3745/03.09.2025 г.
+   of the mayor and links the document https://www.sofia.bg/documents/d/guest/obsi-uslovia-danni.
+   Document: obsi-uslovia-danni.pdf in this folder, 11 pages (pdfinfo), fetched with curl, HTTP 200, application/pdf,
+   181958 bytes, SHA-256 f3a3a00e176188786ec073ad803b9de604f4e7593b1c20843114bfa6608e5b7d.
+   Clauses relied on:
+   - Table of access levels, Ниво 1: all static and dynamic data types of Delegated Regulation (EU) 2017/1926,
+     in standard formats „(напр. GTFS, GTFS real time) чрез API“, licence
+     „Creative Commons Attribution 4.0 International (CC BY 4.0)“, fee „Безплатно“.
+   - Чл. 7, ал. 1: „Повторното използване на всички данни, предоставени в рамките на Ниво 1 и Ниво 2, се урежда
+     от условията на лиценз Creative Commons Attribution 4.0 International (CC BY 4.0).“
+   - Чл. 7, ал. 2: „Съгласно този лиценз и при спазване на ограниченията по ал. 4, потребителят е свободен
+     да:“ share (copy and distribute), adapt (remix, transform and build upon) and use the data for any purpose,
+     including commercial ones. (PDF, page 5.)
+   - Чл. 7, ал. 3: „1. Да посочи „Център за градска мобилност“ ЕАД / Столична община като източник на данните.
+     2. Да предостави връзка (хиперлинк) към лиценза CC BY 4.0. 3. Да посочи, ако са направени промени в
+     оригиналните данни.“
+   - Чл. 7, ал. 4 asks users to keep unchanged the official stop names and codes, the official line numbers or
+     names, the officially published routes and timetables, and the official line colours in visual
+     presentations; users may add information or functions, but not change the essence of these data.
+     (Paraphrase; see the PDF, pages 5 and 6.)
+   - Чл. 9, т. 2: when analyses or derived products are presented publicly, the user states clearly what
+     processing was done, „като текстът на указанието не трябва да навежда по какъвто и да е начин, че
+     обработката е била одобрена от ЦГМ и/или Столична община.“ (PDF, page 6.)
+   - Чл. 10, ал. 1: the data are provided „такива, каквито са“.
+
+2. Content of www.sofiatraffic.bg (applies to the Urban Mobility Centre logo taken from the site)
+   Page: https://www.sofiatraffic.bg/bg/info-center/uslovia-za-polzvane („Общи условия“, read with headless Chrome).
+   Clauses:
+   - „Всички елементи на сайта, в това число неговия дизайн, софтуер, бази данни, представляват обект на
+     авторско право по смисъла на Закона за авторското право и сродните му права и са притежание на „Център за
+     градска мобилност” ЕАД.“
+   - „Никаква част от съдържанието на този сайт не може да бъде възпроизвеждана, записвана или предавана под
+     каквато и да е форма или по какъвто и да е повод без съгласието на „Център за градска мобилност” ЕАД .“
+   Note: sources/logos/umc.svg.txt (29.11.2026) says the site states no terms; it read only the page source of
+   the home page. These general terms do state them.
+   Correction of 1 December 2026: site/sources.html no longer relies on these general terms. The project decided
+   on 1 December 2026 that the terms of the open GTFS data (entry 1) apply to the site, because the site uses
+   those data, and that the general terms of sofiatraffic.bg do not. The record of what was read stays above.
+
+3. OpenStreetMap data
+   Page: https://www.openstreetmap.org/copyright (read with WebFetch).
+   - „OpenStreetMap is open data, licensed under the Open Data Commons Open Database License“ (ODbL).
+   - „If you alter or build upon our data, you may distribute the result only under the same license.“
+   - Users must credit OpenStreetMap by displaying the attribution notice and make clear that the data are
+     available under the Open Database License.
+
+4. Map tiles from tile.openstreetmap.org
+   Page: https://operations.osmfoundation.org/policies/tiles/ (read with WebFetch).
+   - „Show OpenStreetMap licence attribution clearly on the map (typically bottom-right).“
+   - „Availability is best-effort: there is no SLA or guarantee.“
+   - „We may block access, without notice, if your usage degrades the service.“
+   The policy states no separate licence for the rendered tiles.
+
+5. Geofabrik extract bulgaria-261128.osm.pbf
+   This is the OpenStreetMap extract for Bulgaria as Geofabrik published it on 28.11.2026, map data up to
+   2026-11-28T21:20:38Z. pipeline/osm_fetch.py downloads it from
+   https://download.geofabrik.de/europe/bulgaria-latest.osm.pbf and names it after the map date. The file
+   is not in the repository; the walking network cut from it is sources/osm/walk-network.json.gz.
+   Page: https://download.geofabrik.de/europe/bulgaria.html (read with WebFetch).
+   Footer: „License: ODbL 1.0“ and „Data processed by Geofabrik GmbH and created by OpenStreetMap Contributors“.
+
+6. Leaflet 1.9.4: site/vendor/leaflet/LICENSE, BSD 2-Clause License, Copyright (c) 2010-2023, Volodymyr Agafonkin;
+   the header of leaflet.js adds (c) 2010-2011 CloudMade.
+
+7. Fonts: site/assets/fonts/OFL-SofiaSans.txt (Copyright 2019 The Sofia Sans Project Authors) and
+   site/assets/fonts/OFL-Lato.txt (Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic, Reserved Font Name "Lato"),
+   both SIL Open Font License, Version 1.1.
+
+8. Coat of arms of Sofia: sources/logos/BG_Sofia_coa.svg.txt and BG_Sofia_coa.commons-page.json
+   (Wikimedia Commons, public domain, {{PD-BulgarianGov}}, with the {{insignia}} warning).
+
+9. Graphics of Gergin Borisov (boards, poster, metro scheme; the inspector figure is cut from page 15 of the
+   decision): Решение № 810 на Столичния общински съвет (Протокол № 71 от 05.11.2026 г.), Приложение № 1,
+   read from a scan of 48 pages, and the author's Illustrator files (.ai). Neither the scan nor the .ai files
+   are part of the public repository.
+   The .ai files carry no rights metadata (no dc:rights, xmpRights or copyright string). The scan was not read
+   page by page for a rights statement. No licence for reuse was found. The prototype uses Gergin Borisov's
+   graphics with his permission as the project records it (29.11.2026); the permission itself is not a document
+   in this repository.

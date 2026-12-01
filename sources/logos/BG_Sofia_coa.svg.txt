@@ -1,0 +1,10 @@
+File: BG_Sofia_coa.svg
+URL: https://upload.wikimedia.org/wikipedia/commons/f/fc/BG_Sofia_coa.svg
+File page: https://commons.wikimedia.org/wiki/File:BG_Sofia_coa.svg
+Fetched: 2026-11-29 22:50 UTC (30 November 2026, Sofia time), curl with User-Agent "pt-prototype/0.1", HTTP 200, 317315 bytes.
+SHA-256: 8f4d619bc7d1eafa72bd2f53b1cbc089ecab970e66e79d5a69dbc93504cb7aeb
+What it is: the coat of arms of Sofia in colour, vector (viewBox 580.39 x 672.92), with the mural crown, the quartered shield with inescutcheon, the branches and the ribbon "РАСТЕ НО НЕ СТАРЕЕ". Original artist Haralambi Tachev; vectorised by a Commons user from the municipality's print PDF "Герб на София - цветно изображение за печат" on sofia.bg (link in the file page).
+Licence stated at the source: public domain, template {{PD-BulgarianGov}}, with the {{insignia}} warning (use of official insignia may be restricted by law independently of copyright). The licence data as returned by the Commons API are kept in BG_Sofia_coa.commons-page.json.
+Match: the outlines of this drawing are the same drawing as the black line version on the notice cards of Annex 1 to Decision No 810 of the Sofia Municipal Council (R810; page 19 of the scan, which is not part of the public repository: same crown, quarters, lion, ribbon and motto, same proportions, 36.0 x 41.8 pt measured on the scan against 0.8625 for the vector). The line version used on the boards is derived from it by tools/extract_logos.py.
+Not used: File:Sofia COA.svg (CC BY-SA 3.0) and File:Insigne Serdicae coronatum.svg (CC BY-SA 4.0), both by Ssolbergj on Commons, were downloaded to a scratch folder and rendered. They are redrawn versions without the branches and the ribbon, with another crown or none, and with another shield outline, so they differ from the artwork. File:Insigne Serdicae.svg is, by its name on Commons, the uncrowned form of the same redrawing and was not downloaded.
+Not reachable: https://www.sofia.bg/ answered HTTP 403 to the generic User-Agent, so the municipality's own PDF was not fetched.

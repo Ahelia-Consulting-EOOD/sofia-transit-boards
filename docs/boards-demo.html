@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Табла: образци</title>
+<link rel="stylesheet" href="../site/css/boards.css">
+<style>
+  /* Page chrome of the demo only; the boards themselves are styled by boards.css. */
+  body { margin: 0; padding: 24px; background: #c9c9c9; font-family: "Sofia Sans", sans-serif; color: #231F20; }
+  .demo-intro { max-width: 60em; margin: 0 0 24px; line-height: 1.4; }
+  .demo-intro code { font-size: 0.95em; }
+  figure { margin: 0 0 40px; }
+  figcaption { margin: 0 0 8px; font-size: 15px; }
+  .board { box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25); }
+  html.single body { padding: 0; background: #fff; }
+  html.single figure { margin: 0; }
+  html.single figcaption, html.single .demo-intro { display: none; }
+  html.single .board { box-shadow: none; }
+  @media print {
+    body { padding: 0; background: #fff; }
+    figure { margin: 0; }
+    figcaption, .demo-intro { display: none; }
+    .board { box-shadow: none; }
+  }
+</style>
+<script>
+  // ?board=<id> shows that board alone at the top left corner (for screenshots and single prints).
+  const only = new URLSearchParams(location.search).get("board");
+  if (only) document.documentElement.classList.add("single");
+  addEventListener("DOMContentLoaded", () => {
+    if (!only) return;
+    const b = document.getElementById(only);
+    if (b) document.body.replaceChildren(b.closest("figure"));
+  });
+</script>
+</head>
+<body>
+<div class="demo-intro">
+<h1>Образци на таблата</h1>
+<p>Страницата показва всеки вид табло с твърдо записано примерно съдържание. Всяко табло е в реален размер в пунктове
+и се отпечатва на собствения си формат хартия (A3, A4 или A2) при мащаб 100 %. Параметърът <code>?board=&lt;id&gt;</code>
+показва само едно табло, например <code>?board=metro-1-4</code>. Описанието е в <code>docs/design-notes.md</code>.
+Страницата е справка за оформлението и не е част от публикувания сайт, а съдържанието на таблата е измислено.</p>
+</div>
+
+<figure><figcaption>(c) Разписание в метрото с „Последна станция“, A3 (по 01-slivnitsa.ai, стр. 1)</figcaption>
+<section class="board board-metro" id="metro-1-4-terminus" lang="bg">
+<header class="bm-head"><i class="timetable-icon"></i><h1><span class="bg">Разписание</span><span class="en">Timetable</span></h1></header>
+<div class="bm-body"><div class="bm-dirs">
+<div class="line-1"><p class="bm-labels"><span>Линия <span class="en">/ Line</span></span><span class="towards">направление <span class="en">/ towards</span></span></p><div class="bm-line"><i class="metro-logo"></i><span class="bullet">1</span><i class="arrow"></i><p class="dest"><span class="bg">Сливница</span><span class="en">Slivnitsa</span></p></div></div>
+<div class="line-4"><p class="bm-labels"><span>Линия <span class="en">/ Line</span></span><span class="towards">направление <span class="en">/ towards</span></span></p><div class="bm-line"><i class="metro-logo"></i><span class="bullet">4</span><i class="arrow"></i><p class="dest"><span class="bg">Обеля</span><span class="en">Obelya</span></p></div></div>
+</div>
+<h2 class="bm-day">Работни дни <span class="en">/ Workdays</span></h2><div class="bm-grid">
+<div class="line-1">
+<div class="bm-fl"></div><div class="bm-terminus"><span class="bg">Последна станция за <i class="metro-logo"></i><span class="bullet">1</span></span><span class="bg">Моля, не се качвайте!</span><span class="en">All <i class="metro-logo"></i><span class="bullet">1</span> trains terminate here.</span><span class="en">Please do not board these trains!</span></div>
+</div>
+<div class="line-4">
+<div class="bm-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен влак</span><span class="en">First / Last train</span></p><p class="times">04:57 - 23:41</p></div><div class="bm-table"><div class="bm-row"><p class="period"><span class="bg">Рано сутрин</span><span class="en">Early mornings</span></p><span class="range">04:57 - 06:30</span><span class="headway">10-12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Сутрин</span><span class="en">Mornings</span></p><span class="range">06:30 - 10:30</span><span class="headway">6</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">През деня</span><span class="en">During the day</span></p><span class="range">10:30 - 20:30</span><span class="headway">8</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Вечер</span><span class="en">Late nights</span></p><span class="range">20:30 - 23:41</span><span class="headway">10-12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div></div>
+</div>
+</div>
+<h2 class="bm-day weekend">Почивни дни и празници <span class="en">/ Weekends and holidays</span></h2><div class="bm-grid">
+<div class="line-1">
+<div class="bm-fl"></div><div class="bm-terminus rows-3"><span class="bg">Последна станция за <i class="metro-logo"></i><span class="bullet">1</span></span><span class="bg">Моля, не се качвайте!</span><span class="en">All <i class="metro-logo"></i><span class="bullet">1</span> trains terminate here.</span><span class="en">Please do not board these trains!</span></div>
+</div>
+<div class="line-4">
+<div class="bm-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен влак</span><span class="en">First / Last train</span></p><p class="times">04:59 - 23:43</p></div><div class="bm-table"><div class="bm-row"><p class="period"><span class="bg">Сутрин</span><span class="en">Mornings</span></p><span class="range">04:59 - 08:30</span><span class="headway">12-14</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">През деня</span><span class="en">During the day</span></p><span class="range">08:30 - 20:30</span><span class="headway">12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Вечер</span><span class="en">Late nights</span></p><span class="range">20:30 - 23:43</span><span class="headway">12-14</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div></div>
+</div>
+</div>
+</div></section></figure>
+<figure><figcaption>(c) Разписание в метрото за две линии, A3 (по 01-slivnitsa.ai, стр. 2)</figcaption>
+<section class="board board-metro" id="metro-1-4" lang="bg">
+<header class="bm-head"><i class="timetable-icon"></i><h1><span class="bg">Разписание</span><span class="en">Timetable</span></h1></header>
+<div class="bm-body"><div class="bm-dirs">
+<div class="line-1"><p class="bm-labels"><span>Линия <span class="en">/ Line</span></span><span class="towards">направление <span class="en">/ towards</span></span></p><div class="bm-line"><i class="metro-logo"></i><span class="bullet">1</span><i class="arrow"></i><p class="dest"><span class="bg">Бизнес парк</span><span class="en">Business Park</span></p></div></div>
+<div class="line-4"><p class="bm-labels"><span>Линия <span class="en">/ Line</span></span><span class="towards">направление <span class="en">/ towards</span></span></p><div class="bm-line"><i class="metro-logo"></i><span class="bullet">4</span><i class="arrow"></i><p class="dest"><span class="bg">Летище София</span><span class="en">Sofia Airport</span></p></div></div>
+</div>
+<h2 class="bm-day">Работни дни <span class="en">/ Workdays</span></h2><div class="bm-grid">
+<div class="line-1">
+<div class="bm-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен влак</span><span class="en">First / Last train</span></p><p class="times">05:03 - 23:29</p></div><div class="bm-table"><div class="bm-row"><p class="period"><span class="bg">Рано сутрин</span><span class="en">Early mornings</span></p><span class="range">05:03 - 06:30</span><span class="headway">10-12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Сутрин</span><span class="en">Mornings</span></p><span class="range">06:30 - 10:30</span><span class="headway">6</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">През деня</span><span class="en">During the day</span></p><span class="range">10:30 - 20:30</span><span class="headway">8</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Вечер</span><span class="en">Late nights</span></p><span class="range">20:30 - 23:29</span><span class="headway">10-12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div></div>
+</div>
+<div class="line-4">
+<div class="bm-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен влак</span><span class="en">First / Last train</span></p><p class="times">04:56 - 23:18</p></div><div class="bm-table"><div class="bm-row"><p class="period"><span class="bg">Рано сутрин</span><span class="en">Early mornings</span></p><span class="range">04:56 - 06:30</span><span class="headway">10-12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Сутрин</span><span class="en">Mornings</span></p><span class="range">06:30 - 10:30</span><span class="headway">6</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">През деня</span><span class="en">During the day</span></p><span class="range">10:30 - 20:30</span><span class="headway">8</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Вечер</span><span class="en">Late nights</span></p><span class="range">20:30 - 23:18</span><span class="headway">10-12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div></div>
+</div>
+</div>
+<h2 class="bm-day weekend">Почивни дни и празници <span class="en">/ Weekends and holidays</span></h2><div class="bm-grid">
+<div class="line-1">
+<div class="bm-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен влак</span><span class="en">First / Last train</span></p><p class="times">05:09 - 23:23</p></div><div class="bm-table"><div class="bm-row"><p class="period"><span class="bg">Сутрин</span><span class="en">Mornings</span></p><span class="range">05:09 - 08:30</span><span class="headway">12-14</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">През деня</span><span class="en">During the day</span></p><span class="range">08:30 - 20:30</span><span class="headway">12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Вечер</span><span class="en">Late nights</span></p><span class="range">20:30 - 23:23</span><span class="headway">12-14</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div></div>
+</div>
+<div class="line-4">
+<div class="bm-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен влак</span><span class="en">First / Last train</span></p><p class="times">04:59 - 23:07</p></div><div class="bm-table"><div class="bm-row"><p class="period"><span class="bg">Сутрин</span><span class="en">Mornings</span></p><span class="range">04:59 - 08:30</span><span class="headway">12-14</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">През деня</span><span class="en">During the day</span></p><span class="range">08:30 - 20:30</span><span class="headway">12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Вечер</span><span class="en">Late nights</span></p><span class="range">20:30 - 23:07</span><span class="headway">12-14</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div></div>
+</div>
+</div>
+</div></section></figure>
+<figure><figcaption>(c) Разписание в метрото за една посока, A3 (по 08-tsentralna-gara.ai, стр. 1)</figcaption>
+<section class="board board-metro single" id="metro-2" lang="bg">
+<header class="bm-head"><i class="timetable-icon"></i><h1><span class="bg">Разписание</span><span class="en">Timetable</span></h1></header>
+<div class="bm-body"><div class="bm-dirs">
+<div class="line-2"><p class="bm-labels"><span>Линия <span class="en">/ Line</span></span><span class="towards">направление <span class="en">/ towards</span></span></p><div class="bm-line"><i class="metro-logo"></i><span class="bullet">2</span><i class="arrow"></i><p class="dest"><span class="bg">Витоша</span><span class="en">Vitosha</span></p></div></div>
+</div>
+<h2 class="bm-day">Работни дни <span class="en">/ Workdays</span></h2><div class="bm-grid">
+<div class="line-2">
+<div class="bm-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен влак</span><span class="en">First / Last train</span></p><p class="times">05:11 - 23:55</p></div><div class="bm-table"><div class="bm-row"><p class="period"><span class="bg">Рано сутрин</span><span class="en">Early mornings</span></p><span class="range">05:11 - 06:30</span><span class="headway">10-12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Сутрин</span><span class="en">Mornings</span></p><span class="range">06:30 - 10:30</span><span class="headway">6</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">През деня</span><span class="en">During the day</span></p><span class="range">10:30 - 20:30</span><span class="headway">8</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Вечер</span><span class="en">Late nights</span></p><span class="range">20:30 - 23:55</span><span class="headway">10-12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div></div>
+</div>
+</div>
+<h2 class="bm-day weekend">Почивни дни и празници <span class="en">/ Weekends and holidays</span></h2><div class="bm-grid">
+<div class="line-2">
+<div class="bm-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен влак</span><span class="en">First / Last train</span></p><p class="times">05:13 - 23:59</p></div><div class="bm-table"><div class="bm-row"><p class="period"><span class="bg">Сутрин</span><span class="en">Mornings</span></p><span class="range">05:13 - 08:30</span><span class="headway">12-14</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">През деня</span><span class="en">During the day</span></p><span class="range">08:30 - 20:30</span><span class="headway">12</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div><div class="bm-row"><p class="period"><span class="bg">Вечер</span><span class="en">Late nights</span></p><span class="range">20:30 - 23:59</span><span class="headway">12-14</span><p class="unit"><span class="bg">минути</span><span class="en">minutes</span></p></div></div>
+</div>
+</div>
+</div></section></figure>
+<figure><figcaption>(a) Табло на наземна спирка, A4 портрет (по стр. 14 от Приложение № 1)</figcaption>
+<section class="board board-stop r810" id="stop-day" lang="bg">
+<div class="bs-band bus"><span class="stop-letter">J</span><h1 class="name"><span class="bg">пл. Орлов мост 4</span><span class="en">Orlov most Sq 4</span></h1></div>
+<p class="bs-labels"><span>Линия <span class="en">/ Line</span></span><span class="towards">направление <span class="en">/ towards</span></span></p>
+<div class="bs-line bus"><i class="mode"></i><b class="route-no">204</b><i class="arrow"></i><p class="dest"><span class="bg">ж.к. Дружба II</span><span class="en">Druzhba II</span></p></div>
+<div class="bs-days"><div class="bs-day"><h2>Работни дни <span class="en">/ Workdays</span></h2><div class="bs-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен курс</span><span class="en">First / Last service</span></p><p class="times">05:19 - 23:40</p></div><ol class="bs-hours"><li><b>04</b></li><li><b>05</b><span>19</span><span>47</span></li><li><b>06</b><span>03</span><span>19</span><span>35</span><span>50</span></li><li><b>07</b><span>05</span><span>15</span><span>30</span><span>41</span></li><li><b>08</b><span>04</span><span>14</span><span>24</span><span>34</span><span>44</span><span>54</span></li><li><b>09</b><span>04</span><span>14</span><span>24</span><span>34</span><span>43</span><span>53</span></li><li><b>10</b><span>03</span><span>13</span><span>23</span><span>33</span><span>43</span><span>53</span></li><li><b>11</b><span>03</span><span>13</span><span>23</span><span>33</span><span>38</span><span>43</span><span>53</span></li><li><b>12</b><span>03</span><span>13</span><span>23</span><span>33</span><span>43</span><span>53</span></li><li><b>13</b><span>03</span><span>13</span><span>23</span><span>33</span><span>43</span><span>53</span></li><li><b>14</b><span>03</span><span>13</span><span>23</span><span>33</span><span>43</span><span>53</span></li><li><b>15</b><span>03</span><span>13</span><span>23</span><span>33</span><span>43</span><span>53</span></li><li><b>16</b><span>03</span><span>13</span><span>23</span><span>33</span><span>44</span><span>54</span></li><li><b>17</b><span>04</span><span>14</span><span>24</span><span>34</span><span>44</span><span>54</span></li><li><b>18</b><span>04</span><span>14</span><span>24</span><span>34</span><span>44</span><span>54</span></li><li><b>19</b><span>04</span><span>14</span><span>24</span><span>34</span><span>44</span><span>54</span></li><li><b>20</b><span>04</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></li><li><b>21</b><span>00</span><span>10</span><span>20</span><span>39</span><span>54</span></li><li><b>22</b><span>14</span><span>29</span><span>49</span></li><li><b>23</b><span>09</span><span>40</span></li><li><b>00</b></li><li><b>01</b></li></ol></div><div class="bs-day"><h2>Празнични и почивни дни <span class="en">/ Holidays &amp; weekends</span></h2><div class="bs-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен курс</span><span class="en">First / Last service</span></p><p class="times">05:05 - 23:20</p></div><ol class="bs-hours"><li><b>04</b></li><li><b>05</b><span>05</span><span>40</span></li><li><b>06</b><span>15</span><span>45</span></li><li><b>07</b><span>10</span><span>30</span><span>50</span></li><li><b>08</b><span>10</span><span>30</span><span>50</span></li><li><b>09</b><span>10</span><span>30</span><span>50</span></li><li><b>10</b><span>10</span><span>30</span><span>50</span></li><li><b>11</b><span>10</span><span>30</span><span>50</span></li><li><b>12</b><span>10</span><span>30</span><span>50</span></li><li><b>13</b><span>10</span><span>30</span><span>50</span></li><li><b>14</b><span>10</span><span>30</span><span>50</span></li><li><b>15</b><span>10</span><span>30</span><span>50</span></li><li><b>16</b><span>10</span><span>30</span><span>50</span></li><li><b>17</b><span>10</span><span>30</span><span>50</span></li><li><b>18</b><span>10</span><span>30</span><span>50</span></li><li><b>19</b><span>10</span><span>30</span><span>50</span></li><li><b>20</b><span>10</span><span>30</span><span>50</span></li><li><b>21</b><span>10</span><span>40</span></li><li><b>22</b><span>10</span><span>45</span></li><li><b>23</b><span>20</span></li><li><b>00</b></li><li><b>01</b></li></ol></div></div>
+<h2 class="bs-route-title">Маршрут от тази спирка <span class="en">/ Route from this stop</span></h2>
+<div class="route-strip" style="--rows:10"><ol class="route-col"><li class="past"><span class="stop-name">ж.к. Гоце Делчев</span><span class="stop-en">Gotse Delchev</span></li><li class="past"><span class="stop-name">ул. Костенски водопад</span><span class="stop-en">Kostenski vodopad St</span></li><li class="past"><span class="stop-name">ул. Г. Измирлиев</span><span class="stop-en">Georgi Izmirliev St</span></li><li class="past"><span class="stop-name">бул. България</span><span class="stop-en">Bulgaria Blvd</span></li><li class="past"><span class="stop-name">ул. Родопски извор</span><span class="stop-en">Rodopski izvor St</span></li><li class="past"><span class="stop-name">бл. 214 ж.к. Борово</span><span class="stop-en">bl. 214 Borovo</span></li><li class="past"><span class="stop-name">20-ти ДКЦ</span><span class="stop-en">20th Polyclinic</span></li><li class="past"><span class="stop-name">36-то СУ</span><span class="stop-en">36th General School</span></li><li class="past"><span class="stop-name">бул. Гоце Делчев</span><span class="stop-en">Gotse Delchev Blvd</span></li><li class="past"><span class="stop-name">пл. Ручей</span><span class="stop-en">Ruchey Sq</span></li></ol><div class="route-turn past"></div><ol class="route-col"><li class="past has-transfer" style="--tw:20pt"><span class="transfer"><i class="metro-logo"></i><span class="bullet line-2">2</span></span><span class="stop-name">МС България</span><span class="stop-en">Bulgaria metro station</span></li><li class="past"><span class="stop-name">ПГ по дизайн „Елисавета Вазова“</span><span class="stop-en">E. Vazova Design Vocational School</span></li><li class="past"><span class="stop-name">бул. Черни връх</span><span class="stop-en">Cherni vrah Blvd</span></li><li class="past"><span class="stop-name">ул. 6-ти септември</span><span class="stop-en">Shesti septemvri St</span></li><li class="past has-transfer" style="--tw:29pt"><span class="transfer"><i class="metro-logo"></i><span class="bullet line-1">1</span><span class="bullet line-4">4</span></span><span class="stop-name">ул. Граф Игнатиев</span><span class="stop-en">Graf Ignatiev St</span></li><li class="current has-transfer" style="--tw:38pt"><span class="offset">0</span><span class="transfer"><i class="metro-logo"></i><span class="bullet line-1">1</span><span class="bullet line-3">3</span><span class="bullet line-4">4</span></span><span class="stop-name">пл. Орлов мост 4</span><span class="stop-en">Orlov most Sq 4</span></li><li class="future"><span class="offset">+3</span><span class="stop-name">хотел Плиска</span><span class="stop-en">hotel Pliska</span></li><li class="future"><span class="offset">+6</span><span class="stop-name">пл. Тракия</span><span class="stop-en">Trakiya Sq</span></li><li class="future"><span class="offset">+8</span><span class="stop-name">Държавна печатница</span><span class="stop-en">Darzhavna pechatnitsa</span></li><li class="future"><span class="offset">+10</span><span class="stop-name">бул. Христофор Колумб</span><span class="stop-en">Christoforo Colombo Blvd</span></li></ol><div class="route-turn"></div><ol class="route-col"><li class="future has-transfer" style="--tw:20pt"><span class="offset">+12</span><span class="transfer"><i class="metro-logo"></i><span class="bullet line-4">4</span></span><span class="stop-name">МС Дружба</span><span class="stop-en">Druzhba metro station</span></li><li class="future"><span class="offset">+14</span><span class="stop-name">бл. 206 ж.к. Дружба II</span><span class="stop-en">bl. 206 Druzhba II</span></li><li class="future"><span class="offset">+15</span><span class="stop-name">бл. 225 ж.к. Дружба II</span><span class="stop-en">bl. 225 Druzhba II</span></li><li class="future"><span class="offset">+17</span><span class="stop-name">бл. 255 ж.к. Дружба II</span><span class="stop-en">bl. 255 Druzhba II</span></li><li class="future"><span class="offset">+18</span><span class="stop-name">Технопарк София</span><span class="stop-en">Technopark Sofia</span></li><li class="future"><span class="offset">+20</span><span class="stop-name">бл. 501 ж.к. Дружба II</span><span class="stop-en">bl. 501 Druzhba II</span></li><li class="future"><span class="offset">+22</span><span class="stop-name">ул. Димитър Пешев</span><span class="stop-en">Dimitar Peshev St</span></li><li class="future"><span class="offset">+24</span><span class="stop-name">ж.к. Дружба II</span><span class="stop-en">Druzhba II</span></li></ol></div>
+</section></figure>
+<figure><figcaption>(b) Табло на нощна линия, A4 портрет (по стр. 15 от Приложение № 1)</figcaption>
+<section class="board board-stop r810 night" id="stop-night" lang="bg">
+<div class="bs-band night"><span class="stop-letter">J</span><h1 class="name"><span class="bg">пл. Орлов мост 4</span><span class="en">Orlov most Sq 4</span></h1></div>
+<p class="bs-labels"><span>Линия <span class="en">/ Line</span></span><span class="towards">направление <span class="en">/ towards</span></span></p>
+<div class="bs-line bus night"><i class="mode"></i><b class="route-no">N1</b><i class="arrow"></i><p class="dest"><span class="bg">ж.к. Младост VI</span><span class="en">Mladost VI</span></p></div>
+<div class="bs-days"><div class="bs-day"><h2>Всяка нощ <span class="en">/ Every night</span></h2><div class="bs-fl"><i class="clock"></i><p class="lbl"><span class="bg">Първи / Последен курс</span><span class="en">First / Last service</span></p><p class="times">00:03 - 04:03</p></div><ol class="bs-hours"><li><b>23</b></li><li><b>00</b><span>03</span></li><li><b>01</b><span>03</span></li><li><b>02</b><span>03</span></li><li><b>03</b><span>03</span></li><li><b>04</b><span>03</span></li><li><b>05</b></li><li><b>06</b></li></ol></div></div>
+<p class="bs-control"><span class="bg">Линия с постоянен<br>контрол</span><span class="en">On-board ticket inspection</span></p>
+<h2 class="bs-route-title">Маршрут от тази спирка <span class="en">/ Route from this stop</span></h2>
+<div class="route-strip" style="--rows:19"><ol class="route-col"><li class="past"><span class="stop-name">ж.к. Люлин I, II</span><span class="stop-en">Lyulin I, II</span></li><li class="past"><span class="stop-name">бл. 264 ж.к. Люлин II</span><span class="stop-en">bl. 264 Lyulin II</span></li><li class="past"><span class="stop-name">бл. 350 ж.к. Люлин III</span><span class="stop-en">bl. 350 Lyulin III</span></li><li class="past"><span class="stop-name">ж.к. Люлин III</span><span class="stop-en">Lyulin III</span></li><li class="past"><span class="stop-name">бл. 402 ж.к. Люлин IV</span><span class="stop-en">bl. 402 Lyulin IV</span></li><li class="past"><span class="stop-name">ул. Поручик Гр. Заворски</span><span class="stop-en">Poruchik Gr. Zavorski St</span></li><li class="past"><span class="stop-name">ул. Кап. В. Данаджиев</span><span class="stop-en">Kapitan V. Danadzhiev St</span></li><li class="past"><span class="stop-name">Магазин Витоша</span><span class="stop-en">Magazin Vitosha</span></li><li class="past"><span class="stop-name">Търговски център Люлин</span><span class="stop-en">Targovski tsentar Lyulin</span></li><li class="past"><span class="stop-name">МС Люлин</span><span class="stop-en">Lyulin metro station</span></li><li class="past"><span class="stop-name">бул. Панчо Владигеров</span><span class="stop-en">Pancho Vladigerov Blvd</span></li><li class="past"><span class="stop-name">ул. Търново</span><span class="stop-en">Tarnovo St</span></li><li class="past"><span class="stop-name">ул. Ген. Ас. Николов</span><span class="stop-en">General Asen Nikolov St</span></li><li class="past"><span class="stop-name">ул. Ген. Никола Генев</span><span class="stop-en">General Nikola Genev St</span></li><li class="past"><span class="stop-name">ул. Луи Пастьор</span><span class="stop-en">Louis Pasteur St</span></li><li class="past"><span class="stop-name">МС Западен парк</span><span class="stop-en">Zapaden park metro station</span></li><li class="past"><span class="stop-name">МС Вардар</span><span class="stop-en">Vardar metro station</span></li><li class="past"><span class="stop-name">МС Константин Величков</span><span class="stop-en">Konstantin Velichkov metro station</span></li><li class="past"><span class="stop-name">МС Опълченска</span><span class="stop-en">Opalchenska metro station</span></li></ol><div class="route-turn past"></div><ol class="route-col"><li class="past"><span class="stop-name">бул. Христо Ботев</span><span class="stop-en">Hristo Botev Blvd</span></li><li class="past"><span class="stop-name">МС Сердика</span><span class="stop-en">Serdika metro station</span></li><li class="past has-transfer" style="--tw:38pt"><span class="transfer"><i class="metro-logo"></i><b class="route-no night">N2</b><b class="route-no night">N3</b><b class="route-no night">N4</b></span><span class="stop-name">пл. Княз Александър I</span><span class="stop-en">Knyaz Aleksandar I Sq</span></li><li class="past"><span class="stop-name">ул. 6-ти септември</span><span class="stop-en">Shesti septemvri St</span></li><li class="past"><span class="stop-name">СУ Св. Климент Охридски</span><span class="stop-en">Sofia University Sveti Kliment Ohridski</span></li><li class="current"><span class="offset">0</span><span class="stop-name">пл. Орлов мост 4</span><span class="stop-en">Orlov most Sq 4</span></li><li class="future"><span class="offset">+1</span><span class="stop-name">Българска телеграфна агенция</span><span class="stop-en">Bulgarian Telegraph Agency</span></li><li class="future"><span class="offset">+3</span><span class="stop-name">бул. Пейо Яворов</span><span class="stop-en">Peyo Yavorov Blvd</span></li><li class="future"><span class="offset">+5</span><span class="stop-name">ул. Александър Жендов</span><span class="stop-en">Aleksandar Zhendov St</span></li><li class="future"><span class="offset">+6</span><span class="stop-name">хотел Плиска</span><span class="stop-en">hotel Pliska</span></li><li class="future"><span class="offset">+8</span><span class="stop-name">ж.к. Изток</span><span class="stop-en">Iztok</span></li><li class="future"><span class="offset">+10</span><span class="stop-name">Площад на авиацията</span><span class="stop-en">Ploshtad na aviatsiyata Sq</span></li><li class="future"><span class="offset">+13</span><span class="stop-name">пл. Тракия</span><span class="stop-en">Trakiya Sq</span></li><li class="future"><span class="offset">+15</span><span class="stop-name">ХМС</span><span class="stop-en">HMS</span></li><li class="future"><span class="offset">+17</span><span class="stop-name">бл. 43 ж.к. Младост I</span><span class="stop-en">bl. 43 Mladost I</span></li><li class="future"><span class="offset">+19</span><span class="stop-name">МС Александър Малинов</span><span class="stop-en">Aleksandar Malinov metro station</span></li><li class="future"><span class="offset">+20</span><span class="stop-name">бл. 222 ж.к. Младост II</span><span class="stop-en">bl. 222 Mladost II</span></li><li class="future"><span class="offset">+21</span><span class="stop-name">МС Акад. Александър Теодоров-Балан</span><span class="stop-en">Akademik Aleksandar Teodorov-Balan metro station</span></li><li class="future"><span class="offset">+23</span><span class="stop-name">бл. 327 ж.к. Младост III</span><span class="stop-en">bl. 327 Mladost III</span></li></ol><div class="route-turn"></div><ol class="route-col"><li class="future"><span class="offset">+24</span><span class="stop-name">Община Младост</span><span class="stop-en">Mladost Municipal District</span></li><li class="future"><span class="offset">+25</span><span class="stop-name">бл. 411 ж.к. Младост IV</span><span class="stop-en">bl. 411 Mladost IV</span></li><li class="future"><span class="offset">+26</span><span class="stop-name">131-во СУ</span><span class="stop-en">131 School</span></li><li class="future"><span class="offset">+28</span><span class="stop-name">115-то пощенско клон</span><span class="stop-en">115 Post Office</span></li><li class="future"><span class="offset">+30</span><span class="stop-name">бл. 442 ж.к. Младост IV</span><span class="stop-en">bl. 442 Mladost IV</span></li><li class="future"><span class="offset">+32</span><span class="stop-name">Бизнес парк София</span><span class="stop-en">Business Park</span></li><li class="future"><span class="offset">+34</span><span class="stop-name">бл. 472 ж.к. Младост IV</span><span class="stop-en">bl. 472 Mladost IV</span></li><li class="future"><span class="offset">+35</span><span class="stop-name">бл. 480 ж.к. Младост IV</span><span class="stop-en">bl. 480 Mladost IV</span></li><li class="future"><span class="offset">+37</span><span class="stop-name">ж.к. Младост IV</span><span class="stop-en">Mladost IV</span></li><li class="future"><span class="offset">+39</span><span class="stop-name">ж.к. Младост VI</span><span class="stop-en">Mladost VI</span></li></ol></div>
+</section></figure>
+<figure><figcaption>(d) Плакат „Градски транспорт от тук“, A2 портрет (по 05-han-kubrat.ai)</figcaption>
+<section class="board board-poster" id="poster" lang="bg">
+<img class="bp-schema" src="../site/assets/schema/poster-han-kubrat-schema.svg" alt="">
+<img class="bp-schema-end" src="../site/assets/schema/poster-han-kubrat-schema-end.svg" alt="">
+<div class="bp-modes"><img src="../site/assets/icons/mode-tram.svg" style="left:0" alt=""><img src="../site/assets/icons/mode-trolleybus.svg" style="left:67.9pt" alt=""><img src="../site/assets/icons/mode-bus.svg" style="left:136pt" alt=""></div>
+<h1 class="bp-title"><span class="bg">Градски транспорт от тук</span><span class="en">Public transport from here</span></h1><div class="bp-rule"></div>
+<div class="bp-table"><div class="bp-head"><div class="c-stop">Спирка<span class="en">Stop</span></div><div class="c-exit">Изход<span class="en">Exit</span></div><div class="c-lines">Линии с направление<span class="en">Lines towards</span></div></div>
+<div class="bp-row"><span class="stop-letter">A</span><span class="code">2662</span><p class="stop-name"><span class="bg">МС Хан Кубрат</span><span class="en">Han Kubrat metro station</span></p><span class="exit">3</span><div class="lines">
+<div class="bp-item bus"><i class="mode"></i><b class="route-no">26</b><p class="dest"><span class="bg">ж.к. Обеля I</span><span class="en">zh.k. Obelya I</span></p></div>
+<div class="bp-item bus"><i class="mode"></i><b class="route-no">86</b><p class="dest"><span class="bg">ж.к. Свобода</span><span class="en">zh.k. Svoboda</span></p></div>
+<div class="bp-item bus"><i class="mode"></i><b class="route-no">285</b><p class="dest"><span class="bg">ж.к. Връбница II</span><span class="en">zh.k. Vrabnitsa II</span></p></div>
+<div class="bp-item bus night"><i class="mode"></i><b class="route-no">N2</b><p class="dest"><span class="bg">кв. Обеля</span><span class="en">kv. Obelya</span></p></div>
+</div></div>
+<div class="bp-row"><span class="stop-letter">B</span><span class="code">2661</span><p class="stop-name"><span class="bg">МС Хан Кубрат</span><span class="en">Han Kubrat metro station</span></p><span class="exit">4</span><div class="lines">
+<div class="bp-item bus"><i class="mode"></i><b class="route-no">26</b><p class="dest"><span class="bg">с. Гниляне</span><span class="en">Gnilyane</span></p></div>
+<div class="bp-item bus"><i class="mode"></i><b class="route-no">86</b><p class="dest"><span class="bg">АП Малашевци</span><span class="en">AP Malashevtsi</span></p></div>
+<div class="bp-item bus"><i class="mode"></i><b class="route-no">285</b><p class="dest"><span class="bg">ж.к. Хаджи Димитър</span><span class="en">zh.k. Hadzhi Dimitar</span></p></div>
+<div class="bp-item bus night"><i class="mode"></i><b class="route-no">N2</b><p class="dest"><span class="bg">Студентски град</span><span class="en">Studentski grad</span></p></div>
+</div></div>
+<div class="bp-row"><span class="stop-letter">C</span><span class="code">2477</span><p class="stop-name"><span class="bg">МС Хан Кубрат</span><span class="en">Han Kubrat metro station</span></p><span class="exit">4</span><div class="lines">
+<div class="bp-item tram"><i class="mode"></i><b class="route-no">7</b><p class="dest"><span class="bg">ж.к. Борово</span><span class="en">zh.k. Borovo</span></p></div>
+</div></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: shortened (BG), по стр. 19 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-shortened-bg" lang="bg">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Столична община</span><span><i class="cgm"></i>Център за градска мобилност</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode tram"></i><b class="route-no tram">7</b><b class="route-no tram">27</b></div>
+<h2>Скъсен маршрут</h2>
+<div class="card-text"><p>От 07.05.2026 до 01.01.2027:</p><p><b>до ж.к. Иван Вазов</b></p></div>
+<div class="card-extra"><i class="mode bus"></i><b class="route-no bus">7ТМ</b><p>Заместващ транспорт:<br><b>от бул. Пенчо Славейков</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: shortened (EN), по стр. 20 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-shortened-en" lang="en">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Sofia Municipality</span><span><i class="cgm"></i>Sofia Urban Mobility Center</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode tram"></i><b class="route-no tram">7</b><b class="route-no tram">27</b></div>
+<h2>Route alteration</h2>
+<div class="card-text"><p>From 07.05.2026 until 01.01.2027:</p><p><b>to Ivan Vazov</b></p></div>
+<div class="card-extra"><i class="mode bus"></i><b class="route-no bus">7ТМ</b><p>Replacement service:<br><b>from Pencho Slaveykov Blvd</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: replacement (BG), по стр. 21 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-replacement-bg" lang="bg">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Столична община</span><span><i class="cgm"></i>Център за градска мобилност</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode bus"></i><b class="route-no bus">7ТМ</b></div>
+<h2>Заместващ автобус</h2>
+<div class="card-text"><p>От 07.05.2026 до 01.01.2027:</p><p class="set"><b>Прехвърлете се на спирка бул. Пенчо<br>Славейков за линии</b></p></div>
+<div class="card-inline"><i class="mode tram"></i><b class="route-no tram">7</b><b class="route-no tram">27</b></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: replacement (EN), по стр. 22 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-replacement-en" lang="en">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Sofia Municipality</span><span><i class="cgm"></i>Sofia Urban Mobility Center</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode bus"></i><b class="route-no bus">7ТМ</b></div>
+<h2>Replacement service</h2>
+<div class="card-text"><p>From 07.05.2026 until 01.01.2027:</p><p class="set"><b>Change at Pencho Slaveykov Blvd<br>for replacement service on</b></p></div>
+<div class="card-inline"><i class="mode tram"></i><b class="route-no tram">7</b><b class="route-no tram">27</b></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: reroute (BG), по стр. 23 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-reroute-bg" lang="bg">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Столична община</span><span><i class="cgm"></i>Център за градска мобилност</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode tram"></i><b class="route-no tram">3</b></div>
+<h2>Маршрутни промени</h2>
+<div class="card-text"><p>От 07.05.2026 до 01.01.2027:</p><p class="set"><b>от Централна гара по бул. Княгиня<br>Мария Луиза до гара София-север</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: reroute (EN), по стр. 24 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-reroute-en" lang="en">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Sofia Municipality</span><span><i class="cgm"></i>Sofia Urban Mobility Center</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode tram"></i><b class="route-no tram">3</b></div>
+<h2>Route alteration</h2>
+<div class="card-text"><p>From 07.05.2026 until 01.01.2027:</p><p class="set"><b>from Central Railway station via<br>Knyaginya Maria Luisa Blvd to Sofia-<br>sever Railway Station</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: disrupted (BG), по стр. 25 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-disrupted-bg" lang="bg">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Столична община</span><span><i class="cgm"></i>Център за градска мобилност</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="metro-logo"></i><span class="bullet line-1">1</span><span class="bullet line-4">4</span></div>
+<h2>Нарушено движение</h2>
+<div class="card-text"><p>по линии М1 и М4 между станции</p><p class="set"><b>Опълченска и Стадион Васил<br>Левски</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: disrupted (EN), по стр. 26 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-disrupted-en" lang="en">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Sofia Municipality</span><span><i class="cgm"></i>Sofia Urban Mobility Center</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="metro-logo"></i><span class="bullet line-1">1</span><span class="bullet line-4">4</span></div>
+<h2>Disrupted service</h2>
+<div class="card-text"><p>Along M1 and M4 between</p><p class="set"><b>Opalchenska and Vasil Levski Stadium<br>metro stations</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: metro-replacement (BG), по стр. 27 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-metro-replacement-bg" lang="bg">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Столична община</span><span><i class="cgm"></i>Център за градска мобилност</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode bus"></i><b class="route-no bus">M1</b><b class="route-no bus">M4</b></div>
+<h2>Замества метро</h2>
+<div class="card-text"><p>До отстраняване на аварията:</p><p class="set"><b>Движат се вместо метро линии<br>М1 и М4</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: metro-replacement (EN), по стр. 28 от Приложение № 1</figcaption>
+<section class="board card alert r810" id="card-metro-replacement-en" lang="en">
+<div class="stripe hazard"></div>
+<header class="card-head"><span><i class="arms"></i>Sofia Municipality</span><span><i class="cgm"></i>Sofia Urban Mobility Center</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode bus"></i><b class="route-no bus">M1</b><b class="route-no bus">M4</b></div>
+<h2>Metro replacement</h2>
+<div class="card-text"><p>Until further notice:</p><p class="set"><b>Replacement bus service for metro<br>lines M1 and M4</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: new-line (BG), по стр. 29 от Приложение № 1</figcaption>
+<section class="board card news r810" id="card-new-line-bg" lang="bg">
+<div class="stripe"></div>
+<header class="card-head"><span><i class="arms"></i>Столична община</span><span><i class="cgm"></i>Център за градска мобилност</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode tram"></i><b class="route-no tram">15</b></div>
+<h2>Нова линия</h2>
+<div class="card-text"><p>От 07.05.2026 с маршрут:</p><p class="set"><b>ж.к. Бъкстон – пл. Македония –<br>пл. Журналист – МС Витоша</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: new-line (EN), по стр. 30 от Приложение № 1</figcaption>
+<section class="board card news r810" id="card-new-line-en" lang="en">
+<div class="stripe"></div>
+<header class="card-head"><span><i class="arms"></i>Sofia Municipality</span><span><i class="cgm"></i>Sofia Urban Mobility Center</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode tram"></i><b class="route-no tram">15</b></div>
+<h2>New line</h2>
+<div class="card-text"><p>Enters service from 07.05.2026:</p><p class="set"><b>Buxton – Macedonia Sq – Zhurnalist<br>Sq – Vitosha metro station</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: new-route (BG), по стр. 31 от Приложение № 1</figcaption>
+<section class="board card news r810" id="card-new-route-bg" lang="bg">
+<div class="stripe"></div>
+<header class="card-head"><span><i class="arms"></i>Столична община</span><span><i class="cgm"></i>Център за градска мобилност</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode bus"></i><b class="route-no bus">85</b></div>
+<h2>Нов маршрут</h2>
+<div class="card-text"><p>От 07.05.2026:</p><p class="set"><b>от ул. Бели Дунав по бул. Ломско<br>шосе до МС Ломско шосе</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: new-route (EN), по стр. 32 от Приложение № 1</figcaption>
+<section class="board card news r810" id="card-new-route-en" lang="en">
+<div class="stripe"></div>
+<header class="card-head"><span><i class="arms"></i>Sofia Municipality</span><span><i class="cgm"></i>Sofia Urban Mobility Center</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode bus"></i><b class="route-no bus">85</b></div>
+<h2>New permanent route</h2>
+<div class="card-text"><p>From 07.05.2026:</p><p class="set"><b>from Beli Dunav St via Lomsko shose<br>Blvd to Lomsko shose metro station</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: new-metro (BG), по стр. 33 от Приложение № 1</figcaption>
+<section class="board card news r810" id="card-new-metro-bg" lang="bg">
+<div class="stripe"></div>
+<header class="card-head"><span><i class="arms"></i>Столична община</span><span><i class="cgm"></i>Център за градска мобилност</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="metro-logo"></i><span class="bullet line-6">6</span></div>
+<h2>Нова метро линия</h2>
+<div class="card-text"><p>От 07.05.2026:</p><p class="set"><b>Линия М6 отваря врати с маршрут<br>от Красно село до Тракия</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: new-metro (EN), по стр. 34 от Приложение № 1</figcaption>
+<section class="board card news r810" id="card-new-metro-en" lang="en">
+<div class="stripe"></div>
+<header class="card-head"><span><i class="arms"></i>Sofia Municipality</span><span><i class="cgm"></i>Sofia Urban Mobility Center</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="metro-logo"></i><span class="bullet line-6">6</span></div>
+<h2>New metro line</h2>
+<div class="card-text"><p>From 07.05.2026:</p><p class="set"><b>Line M6 will operate between<br>Krasno Selo and Trakiya metro stations</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: renumber (BG), по стр. 35 от Приложение № 1</figcaption>
+<section class="board card news r810" id="card-renumber-bg" lang="bg">
+<div class="stripe"></div>
+<header class="card-head"><span><i class="arms"></i>Столична община</span><span><i class="cgm"></i>Център за градска мобилност</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode bus"></i><b class="route-no bus">5</b><i class="to"></i><i class="mode bus"></i><b class="route-no bus">185</b></div>
+<h2>Линия с нов номер</h2>
+<div class="card-text"><p>От 10.05.2026:</p><p class="set"><b>Автобусна линия 5 се преномерира<br>на линия 185</b></p></div>
+</div></section></figure>
+<figure><figcaption>(e) Карта в превозното средство: renumber (EN), по стр. 36 от Приложение № 1</figcaption>
+<section class="board card news r810" id="card-renumber-en" lang="en">
+<div class="stripe"></div>
+<header class="card-head"><span><i class="arms"></i>Sofia Municipality</span><span><i class="cgm"></i>Sofia Urban Mobility Center</span></header>
+<div class="card-body">
+<div class="card-lines"><i class="mode bus"></i><b class="route-no bus">5</b><i class="to"></i><i class="mode bus"></i><b class="route-no bus">185</b></div>
+<h2>Route renumbering</h2>
+<div class="card-text"><p>From 10.05.2026:</p><p><b>Bus line 5 will be renumbered 185</b></p></div>
+</div></section></figure>
+<figure><figcaption>(f) Екран в метрото: две посоки, по стр. 39 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-split" lang="bg"><div class="band line-1"></div><div class="panel"><div class="row"><i class="metro-logo"></i><span class="bullet line-1">1</span><p class="dest"><span class="bg">Сливница</span><span class="en">Slivnitsa</span></p><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p></div></div><div class="band line-4"></div><div class="panel"><div class="row"><i class="metro-logo"></i><span class="bullet line-4">4</span><p class="dest"><span class="bg">П. Владигеров</span><span class="en">Pancho Vladigerov</span></p><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p></div></div></section></figure>
+<figure><figcaption>(f) Екран в метрото: две посоки с бягащ текст, по стр. 43 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-split-ticker" lang="bg"><div class="band line-1"></div><div class="panel"><div class="row"><i class="metro-logo"></i><span class="bullet line-1">1</span><p class="dest"><span class="bg">Сливница</span><span class="en">Slivnitsa</span></p><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p></div></div><div class="band line-4"></div><div class="panel"><div class="row"><i class="metro-logo"></i><span class="bullet line-4">4</span><p class="dest"><span class="bg">П. Владигеров</span><span class="en">Pancho Vladigerov</span></p><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p></div></div><p class="ticker still"><span>Движението на влаковете по М3 е нарушено поради инцидент. Моля да ни извините за неудобството!&#x2003;Service on M3 is disrupted due to an incident. We apologise for the inconvenience!</span></p></section></figure>
+<figure><figcaption>(f) Екран в метрото: две посоки, втората завършва преди крайната, по стр. 41 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-split-terminate" lang="bg"><div class="band line-1"></div><div class="panel"><div class="row"><i class="metro-logo"></i><span class="bullet line-1">1</span><p class="dest"><span class="bg">Сливница</span><span class="en">Slivnitsa</span></p><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p></div></div><div class="band line-4"></div><div class="panel hazard-left"><div class="row"><i class="metro-logo"></i><span class="bullet line-4">4</span><p class="dest small"><span class="bg">до Искърско шосе</span><span class="en">trains terminate at</span><span class="en">Iskarsko shose</span></p><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p></div></div></section></figure>
+<figure><figcaption>(f) Екран в метрото: една посока, по стр. 40 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-single" lang="bg"><div class="band line-1"></div><div class="panel"><div class="big"><div class="marks"><i class="metro-logo"></i><span class="bullet line-1">1</span></div><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p><p class="dest"><span class="bg">Сливница</span><span class="en">Slivnitsa</span></p></div></div></section></figure>
+<figure><figcaption>(f) Екран в метрото: една посока с бягащ текст, по стр. 44 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-single-ticker" lang="bg"><div class="band line-1"></div><div class="panel"><div class="big"><div class="marks"><i class="metro-logo"></i><span class="bullet line-1">1</span></div><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p><p class="dest"><span class="bg">Сливница</span><span class="en">Slivnitsa</span></p></div></div><p class="ticker still" style="--shift:-14.6em"><span>Движението на влаковете по М3 е нарушено поради инцидент. Моля да ни извините за неудобството!&#x2003;Service on M3 is disrupted due to an incident. We apologise for the inconvenience!</span></p></section></figure>
+<figure><figcaption>(f) Екран в метрото: една посока, влакът завършва преди крайната, по стр. 42 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-single-terminate" lang="bg"><div class="band line-4"></div><div class="panel hazard-left"><div class="big"><div class="marks"><i class="metro-logo"></i><span class="bullet line-4">4</span></div><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p><p class="dest small"><span class="bg">до Искърско шосе</span><span class="en">trains terminate at</span><span class="en">Iskarsko shose</span></p></div></div></section></figure>
+<figure><figcaption>(f) Екран в метрото: пристигащ влак в едната посока, по стр. 45 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-incoming-split" lang="bg"><div class="band line-1"></div><div class="panel"><div class="row"><i class="metro-logo"></i><span class="bullet line-1">1</span><p class="dest"><span class="bg">Сливница</span><span class="en">Slivnitsa</span></p><p class="headway"><span class="num">12</span><span class="unit">мин/min</span></p></div></div><div class="band line-4"></div><div class="panel light"><div class="row"><i class="metro-logo"></i><span class="bullet line-4">4</span><p class="dest"><span class="bg">Пристигащ влак</span><span class="en">Train incoming</span></p></div></div></section></figure>
+<figure><figcaption>(f) Екран в метрото: пристигащ влак, един екран, по стр. 46 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-incoming" lang="bg"><div class="band line-1"></div><div class="panel light"><div class="big incoming"><div class="marks"><i class="metro-logo"></i><span class="bullet line-1">1</span></div><p class="dest"><span class="bg">Пристигащ влак</span><span class="en">Train incoming</span></p></div></div></section></figure>
+<figure><figcaption>(f) Екран в метрото: няма повече влакове в едната посока, по стр. 47 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-no-further" lang="bg"><div class="band line-1"></div><div class="panel"><div class="row"><i class="metro-logo"></i><span class="bullet line-1">1</span><p class="dest"><span class="bg">Сливница</span><span class="en">Slivnitsa</span></p><p class="headway"><span class="num">4</span><span class="unit">мин/min</span></p></div></div><div class="band line-4"></div><div class="panel dark"><div class="row"><i class="metro-logo"></i><span class="bullet line-4">4</span><p class="dest"><span class="bg">Няма повече влакове</span><span class="en">No further trains</span></p></div></div></section></figure>
+<figure><figcaption>(f) Екран в метрото: няма повече влакове, напуснете станцията, по стр. 48 от Приложение № 1</figcaption>
+<section class="board screen r810" id="screen-leave" lang="bg"><div class="band line-1"></div><div class="panel"><div class="message"><div class="marks"><i class="metro-logo"></i><span class="bullet line-1">1</span></div><span class="bg">Не се очакват повече влакове.</span><span class="bg">Моля, напуснете станцията!</span><span class="en">No further trains.</span><span class="en">Please leave the station!</span></div></div></section></figure>
+</body>
+</html>

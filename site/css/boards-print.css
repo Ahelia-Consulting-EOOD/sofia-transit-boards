@@ -1,0 +1,184 @@
+/*
+ * boards-print.css: additions of the static view (site/js/boards-static.js)
+ * to the board templates of boards.css: the dates of the day columns, the
+ * changes a real timetable needs (no stop letter, more departures per hour,
+ * long names), the board previews in the side panel, printing one board, and
+ * the single-board page opened with ?board=<id>.
+ */
+
+/* ---------- Stop board (a, b) ---------- */
+
+/* Without a stop letter (stops not linked to a metro station) the name moves left. */
+.board-stop.no-letter .bs-band .name { left: 23pt; width: 530pt; }
+.board-stop .bs-band .name { width: 463pt; }
+.board-stop .bs-line .dest { width: 367pt; }
+
+/* Real departures: more than 13 per hour, or hours outside 04 … 01. */
+.board-stop .bs-hours { grid-auto-rows: var(--rowh, 13.7pt); }
+.board-stop .bs-hours li { grid-template-columns: 15pt 1pt repeat(var(--cols, 13), var(--colw, 18.7pt)); }
+.board-stop .bs-hours li > span { padding-left: var(--minpad, 4.6pt); }
+
+/* The date behind each column: the chosen date, and the nearest date of the other day type. */
+.board-stop .bs-date {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 7.5pt;
+  line-height: 9.2pt;
+  color: var(--ink-2);
+}
+.board-stop .bs-date.chosen { color: var(--ink); font-weight: 700; }
+.board-stop .bs-day { position: relative; }
+.board-stop .bs-none {
+  position: absolute;
+  left: 16pt;
+  right: 0;
+  top: 120pt;
+  text-align: center;
+}
+.board-stop .bs-none .bg { display: block; font-weight: 700; font-size: 14pt; }
+.board-stop .bs-none .en { display: block; font-size: 10pt; }
+
+/* Route strip: very long routes hide the English names; "…" marks left-out stops. */
+.route-strip.no-en .stop-en { display: none; }
+.route-col li.gap::before { display: none; }
+.route-col li.gap .stop-name { font-size: 9pt; line-height: 1; }
+
+/* ---------- Metro board (c) ---------- */
+
+.board-metro .bm-line .dest { width: 299.5pt; }
+.board-metro .bm-date {
+  margin-left: 12pt;
+  font-size: 11pt;
+  color: var(--ink-2);
+}
+.board-metro .bm-date.chosen { color: var(--ink); font-weight: 700; }
+.board-metro .bm-none { border-top-color: var(--ink-2); }
+
+/* ---------- Poster (d) ---------- */
+
+.board-poster .bp-schema.generic { height: 960pt; }
+.board-poster .bp-row .stop-name { width: 133pt; }
+.board-poster .bp-item .dest { width: 113.7pt; }
+.board-poster .bp-item.night .dest { width: 212pt; }
+.board-poster .bp-item.last .dest { width: 212pt; }
+/* A connected stop without departures on the chosen day. */
+.board-poster .bp-none { position: absolute; left: 9pt; top: 7pt; margin: 0; color: var(--ink-2); white-space: nowrap; }
+.board-poster .bp-none .bg { font-size: 9pt; }
+.board-poster .bp-none .en { margin-left: 6pt; font-size: 7pt; }
+.board-poster .bp-station { position: absolute; left: 835pt; top: 975pt; width: 320pt; text-align: right; }
+.board-poster .bp-station .bg { display: block; font-weight: 700; font-size: 36pt; line-height: 1.1; color: var(--metro); }
+.board-poster .bp-station .en { display: block; font-size: 22pt; line-height: 1.25; }
+
+/* ---------- Validity line on every board (boards-static.js) ---------- */
+
+/* One line at the foot of the board, in the white margin under the artwork,
+   so that every printed copy says which timetable it shows. */
+.board .board-validity {
+  position: absolute;
+  left: 23pt;
+  right: 23pt;
+  bottom: 5pt;
+  font-size: 6.5pt;
+  line-height: 8pt;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.board-metro .board-validity, .board-poster .board-validity { left: 37pt; right: 37pt; bottom: 8pt; font-size: 8pt; line-height: 10pt; }
+
+/* ---------- Text fitting (render.js fitText) ---------- */
+
+.board [data-fit] { overflow: visible; white-space: nowrap; }
+.board .fit-in { display: inline-block; white-space: nowrap; }
+
+/* ---------- Side panel ---------- */
+
+.sb-item { margin: 0 0 18px; }
+.sb-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.sb-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.sb-print {
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid #2A3890;
+  border-radius: 4px;
+  background: #2A3890;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.sb-print:hover { background: #1E2A73; }
+.sb-full { flex: none; color: #2A3890; }
+.sb-zoom { width: max-content; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+.sb-zoom > .board { break-after: auto; }
+.board-slot:has(.sb-item) { overflow: visible; }
+.board-slot.sb-empty { display: none; }
+.sb-note { margin: 4px 0 0; font-size: 12px; color: #6b6b6b; }
+
+/* ---------- One board at full size (?board=<id>) ---------- */
+
+/* The notice band (.info) stays on screen: the page has its own address, so it
+   must say that the site is a prototype and carry the validity or expiry line.
+   app.css hides the band in print, so the printed board keeps its layout. */
+html.single-board body { display: block; height: auto; overflow: visible; background: #888; }
+html.single-board .info { margin: 0 0 24px; }
+html.single-board .bar,
+html.single-board #map,
+html.single-board .p-head,
+html.single-board .p-section > h3,
+html.single-board #p-lines,
+html.single-board #p-conn,
+html.single-board .p-day,
+html.single-board .sb-tools { display: none !important; }
+html.single-board .layout,
+html.single-board #panel,
+html.single-board .p-section {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  position: static;
+}
+html.single-board .board-slot { overflow: visible; }
+html.single-board .sb-item { margin: 0 auto 24px; width: max-content; }
+html.single-board .sb-zoom { zoom: 1 !important; }
+html.single-board .sb-note { margin: 0 auto 24px; max-width: 60em; color: #fff; }
+/* No board to show (for example after the end of the timetable): say why instead of an empty page. */
+html.single-board .sb-missing {
+  max-width: 40em; margin: 0 auto 24px; padding: 14px 18px; border-radius: 6px;
+  background: #fff; color: #7A1013; font: 700 16px/1.4 "Sofia Sans", system-ui, sans-serif;
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  .sb-tools, .sb-note { display: none !important; }
+  .sb-item { margin: 0; break-after: page; }
+  .board-slot .sb-item:last-child { break-after: auto; }
+  .sb-zoom { zoom: 1 !important; box-shadow: none; width: auto; }
+  html.single-board body { background: #fff; }
+  html.single-board .sb-item { margin: 0; width: auto; }
+  /* „Печат / PDF“ prints only the chosen board. */
+  html.print-one .sb-item:not(.print-target),
+  html.print-one .board-slot:not(:has(.print-target)) { display: none !important; }
+  html.print-one .sb-item.print-target { break-after: auto; }
+}
+
+/* An empty block before the first board (the panel section „Линии“) would
+   start a Letter page of its own before the board's named page. */
+@media print {
+  .p-section:not(:has(#boards)) { display: none !important; }
+}

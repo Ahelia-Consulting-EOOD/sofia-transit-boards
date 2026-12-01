@@ -1,0 +1,443 @@
+{
+ "source": "map-schema-source.ai, страница 3 (вариант 3 на схемата на Гергин Борисов); вариантът на линия 6 от страница 2 е в alternatives",
+ "note": "Координатите с approx: true са приблизителни, поставени по схемата и по познаване на града; линиите нямат разписание. Станциите със station са съществуващи станции от core.json.",
+ "lines": [
+  {
+   "id": "5",
+   "color": "#8B5D3B",
+   "text": "#FFFFFF",
+   "kind": "new",
+   "stations": [
+    {
+     "name": "Илиянци",
+     "nameEn": "Iliyantsi",
+     "lat": 42.746,
+     "lon": 23.3215,
+     "approx": true
+    },
+    {
+     "name": "Стадион Локомотив",
+     "nameEn": "Lokomotiv Stadium",
+     "lat": 42.7385,
+     "lon": 23.319,
+     "approx": true
+    },
+    {
+     "name": "Свобода",
+     "nameEn": "Svoboda",
+     "lat": 42.7315,
+     "lon": 23.3175,
+     "approx": true
+    },
+    {
+     "name": "Толстой",
+     "nameEn": "Tolstoy",
+     "lat": 42.7235,
+     "lon": 23.3165,
+     "approx": true
+    },
+    {
+     "name": "Княгиня Мария Луиза",
+     "nameEn": "Knyaginya Maria Luisa",
+     "lat": 42.71418,
+     "lon": 23.313011,
+     "approx": false,
+     "station": "M205St"
+    },
+    {
+     "name": "Централна гара",
+     "nameEn": "Central Railway Station",
+     "lat": 42.710167,
+     "lon": 23.322229,
+     "approx": false,
+     "station": "M206St"
+    },
+    {
+     "name": "Лъвов мост",
+     "nameEn": "Lavov most",
+     "lat": 42.704941,
+     "lon": 23.323761,
+     "approx": false,
+     "station": "M207St"
+    },
+    {
+     "name": "Сердика",
+     "nameEn": "Serdica",
+     "lat": 42.698746,
+     "lon": 23.322079,
+     "approx": false,
+     "station": "M208St"
+    },
+    {
+     "name": "Национален дворец на културата",
+     "nameEn": "National Palace of Culture",
+     "lat": 42.687881,
+     "lon": 23.318974,
+     "approx": false,
+     "station": "M209St"
+    },
+    {
+     "name": "Европейски съюз",
+     "nameEn": "European Union",
+     "lat": 42.678543,
+     "lon": 23.321791,
+     "approx": false,
+     "station": "M210St"
+    },
+    {
+     "name": "Джеймс Баучер",
+     "nameEn": "James Bourchier",
+     "lat": 42.672245,
+     "lon": 23.321278,
+     "approx": false,
+     "station": "M211St"
+    },
+    {
+     "name": "Витоша",
+     "nameEn": "Vitosha",
+     "lat": 42.659306,
+     "lon": 23.31646,
+     "approx": false,
+     "station": "M212St"
+    },
+    {
+     "name": "Кръстова вада",
+     "nameEn": "Krastova vada",
+     "lat": 42.651,
+     "lon": 23.32,
+     "approx": true
+    },
+    {
+     "name": "Стефан Савов",
+     "nameEn": "Stefan Savov",
+     "lat": 42.645,
+     "lon": 23.3275,
+     "approx": true
+    },
+    {
+     "name": "Симеоновско шосе",
+     "nameEn": "Simeonovsko shose",
+     "lat": 42.639,
+     "lon": 23.3345,
+     "approx": true
+    },
+    {
+     "name": "Малинова долина",
+     "nameEn": "Malinova dolina",
+     "lat": 42.6325,
+     "lon": 23.342,
+     "approx": true
+    },
+    {
+     "name": "Тодор Недков",
+     "nameEn": "Todor Nedkov",
+     "lat": 42.6265,
+     "lon": 23.349,
+     "approx": true
+    },
+    {
+     "name": "Бистришка",
+     "nameEn": "Bistrishka",
+     "lat": 42.6205,
+     "lon": 23.3555,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "color": "#673090",
+   "text": "#FFFFFF",
+   "kind": "new",
+   "stations": [
+    {
+     "name": "Бояна",
+     "nameEn": "Boyana",
+     "lat": 42.653,
+     "lon": 23.2735,
+     "approx": true
+    },
+    {
+     "name": "Бъкстон",
+     "nameEn": "Buxton",
+     "lat": 42.661,
+     "lon": 23.286,
+     "approx": true
+    },
+    {
+     "name": "Тодор Каблешков",
+     "nameEn": "Todor Kableshkov",
+     "lat": 42.667,
+     "lon": 23.2915,
+     "approx": true
+    },
+    {
+     "name": "Борово",
+     "nameEn": "Borovo",
+     "lat": 42.6725,
+     "lon": 23.296,
+     "approx": true
+    },
+    {
+     "name": "България",
+     "nameEn": "Bulgaria",
+     "lat": 42.679394,
+     "lon": 23.30098,
+     "approx": false,
+     "station": "M312St"
+    },
+    {
+     "name": "Медицински университет",
+     "nameEn": "Medical University",
+     "lat": 42.686775,
+     "lon": 23.310246,
+     "approx": false,
+     "station": "M311St"
+    },
+    {
+     "name": "Национален дворец на културата",
+     "nameEn": "National Palace of Culture",
+     "lat": 42.688957,
+     "lon": 23.318151,
+     "approx": false,
+     "station": "M310St"
+    },
+    {
+     "name": "Патриарх Евтимий",
+     "nameEn": "Patriarh Evtimiy",
+     "lat": 42.688118,
+     "lon": 23.327326,
+     "approx": false,
+     "station": "M309St"
+    },
+    {
+     "name": "СУ Св. Климент Охридски/Орлов мост",
+     "nameEn": "Sofia University Sveti Kliment Ohridski/Orlov most",
+     "lat": 42.690571,
+     "lon": 23.33618,
+     "approx": false,
+     "station": "OMSt"
+    },
+    {
+     "name": "Ситняково",
+     "nameEn": "Sitnyakovo",
+     "lat": 42.6925,
+     "lon": 23.346,
+     "approx": true
+    },
+    {
+     "name": "Гео Милев",
+     "nameEn": "Geo Milev",
+     "lat": 42.688,
+     "lon": 23.3565,
+     "approx": true
+    },
+    {
+     "name": "Слатина",
+     "nameEn": "Slatina",
+     "lat": 42.685,
+     "lon": 23.3675,
+     "approx": true
+    },
+    {
+     "name": "СК ЦСКА",
+     "nameEn": "CSKA Sports complex",
+     "lat": 42.683,
+     "lon": 23.3775,
+     "approx": true
+    },
+    {
+     "name": "Арена София",
+     "nameEn": "Sofia Arena",
+     "lat": 42.6845,
+     "lon": 23.389,
+     "approx": true
+    },
+    {
+     "name": "Тракия",
+     "nameEn": "Trakiya",
+     "lat": 42.68,
+     "lon": 23.399,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "1",
+   "color": "#ED1C24",
+   "text": "#FFFFFF",
+   "kind": "extension",
+   "stations": [
+    {
+     "name": "Люлин",
+     "nameEn": "Lyulin",
+     "lat": 42.718605,
+     "lon": 23.256783,
+     "approx": false,
+     "station": "M2St"
+    },
+    {
+     "name": "Царица Йоанна",
+     "nameEn": "Tsaritsa Yoanna",
+     "lat": 42.723,
+     "lon": 23.2445,
+     "approx": true
+    },
+    {
+     "name": "Добринова скала",
+     "nameEn": "Dobrinova skala",
+     "lat": 42.7285,
+     "lon": 23.2335,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "color": "#2175BC",
+   "text": "#FFFFFF",
+   "kind": "extension",
+   "stations": [
+    {
+     "name": "Обеля",
+     "nameEn": "Obelya",
+     "lat": 42.741081,
+     "lon": 23.276535,
+     "approx": false,
+     "station": "M0St"
+    },
+    {
+     "name": "Панчо Владигеров",
+     "nameEn": "Pancho Vladigerov",
+     "lat": 42.7385,
+     "lon": 23.2655,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "color": "#FED400",
+   "text": "#000000",
+   "kind": "extension",
+   "stations": [
+    {
+     "name": "Сливница",
+     "nameEn": "Slivnitsa",
+     "lat": 42.726608,
+     "lon": 23.261482,
+     "approx": false,
+     "station": "M1St"
+    },
+    {
+     "name": "Панчо Владигеров",
+     "nameEn": "Pancho Vladigerov",
+     "lat": 42.7385,
+     "lon": 23.2655,
+     "approx": true
+    }
+   ]
+  }
+ ],
+ "alternatives": [
+  {
+   "id": "6",
+   "color": "#673090",
+   "text": "#FFFFFF",
+   "kind": "new",
+   "page": 2,
+   "stations": [
+    {
+     "name": "Цар Борис III",
+     "nameEn": "Tsar Boris III",
+     "lat": 42.67878,
+     "lon": 23.284067,
+     "approx": false,
+     "station": "M314St"
+    },
+    {
+     "name": "България",
+     "nameEn": "Bulgaria",
+     "lat": 42.679394,
+     "lon": 23.30098,
+     "approx": false,
+     "station": "M312St"
+    },
+    {
+     "name": "Медицински университет",
+     "nameEn": "Medical University",
+     "lat": 42.686775,
+     "lon": 23.310246,
+     "approx": false,
+     "station": "M311St"
+    },
+    {
+     "name": "Национален дворец на културата",
+     "nameEn": "National Palace of Culture",
+     "lat": 42.688957,
+     "lon": 23.318151,
+     "approx": false,
+     "station": "M310St"
+    },
+    {
+     "name": "Патриарх Евтимий",
+     "nameEn": "Patriarh Evtimiy",
+     "lat": 42.688118,
+     "lon": 23.327326,
+     "approx": false,
+     "station": "M309St"
+    },
+    {
+     "name": "СУ Св. Климент Охридски/Орлов мост",
+     "nameEn": "Sofia University Sveti Kliment Ohridski/Orlov most",
+     "lat": 42.690571,
+     "lon": 23.33618,
+     "approx": false,
+     "station": "OMSt"
+    },
+    {
+     "name": "Ситняково",
+     "nameEn": "Sitnyakovo",
+     "lat": 42.6925,
+     "lon": 23.346,
+     "approx": true
+    },
+    {
+     "name": "Гео Милев",
+     "nameEn": "Geo Milev",
+     "lat": 42.688,
+     "lon": 23.3565,
+     "approx": true
+    },
+    {
+     "name": "Слатина",
+     "nameEn": "Slatina",
+     "lat": 42.685,
+     "lon": 23.3675,
+     "approx": true
+    },
+    {
+     "name": "СК ЦСКА",
+     "nameEn": "CSKA Sports complex",
+     "lat": 42.683,
+     "lon": 23.3775,
+     "approx": true
+    },
+    {
+     "name": "Арена София",
+     "nameEn": "Sofia Arena",
+     "lat": 42.6845,
+     "lon": 23.389,
+     "approx": true
+    },
+    {
+     "name": "Тракия",
+     "nameEn": "Trakiya",
+     "lat": 42.68,
+     "lon": 23.399,
+     "approx": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+File: umc.svg
+URL: https://www.sofiatraffic.bg/images/umc.svg
+Fetched: 2026-11-29 22:50 UTC (30 November 2026, Sofia time), curl with User-Agent "pt-prototype/0.1", HTTP 200, 3167 bytes.
+SHA-256: dff589b69288f3e0224d0a490598ae773a63760b166f4896c39c13d9e6866326
+What it is: the round logo of the Urban Mobility Centre (Център за градска мобилност), CorelDRAW 2021.5 vector, viewBox 500 x 500, top half #2D54A4, bottom half #0B265E, the C cut out (transparent).
+Terms: the site states no licence or terms of use in its page source (the site is a JavaScript application; the home page https://www.sofiatraffic.bg/bg/ was read on the same date). The general terms page of the site does state terms; see sources/licences/terms-checked.txt, entry 2.
+Correction of 1 December 2026: an earlier version of this record said that the logo is used under the permission to use the artwork of the boards. That was wrong, because the permission covers Gergin Borisov's graphics and not the Centre's logo. The project decided on 1 December 2026 that the logo stays on the site on condition that the Centre knows about the prototype; otherwise the logo is removed.
+Match: compared with the logo on the notice cards of Annex 1 to Decision No 810 of the Sofia Municipal Council (R810; page 19 of the scan, which is not part of the public repository, header right): same two-tone circle with the white C; used as the card logo.

@@ -1,0 +1,145 @@
+# Обновява разписанието и публикува сайта в GitHub Pages.
+#
+# Всичката логика е в pipeline/refresh.py, който върви еднакво на машината на разработчика.
+# Тук само се извиква, пускат се тестовете и се публикува. Ако една стъпка не мине,
+# deploy не се изпълнява и публикуваният сайт остава какъвто е бил.
+#
+# Изисква в настройките на хранилището: Settings → Pages → Build and deployment →
+# Source: „GitHub Actions“. Това се включва от собственика на хранилището, не от този файл.
+
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+    # само промени, които могат да сменят публикувания сайт; документите не пускат потока
+    paths:
+      - "site/**"
+      - "pipeline/**"
+      - "sources/**"
+      - "tests/**"
+      - ".github/workflows/pages.yml"
+  schedule:
+    # 04:47 в София всеки ден, зимно и лятно време. Градът прави архива наново около 03:33
+    # (датите на файловете в него); остава повече от час запас, преди сутрешния пик и не в
+    # началото на часа, когато GitHub по-често забавя планираните пускания.
+    - cron: "47 4 * * *"
+      timezone: "Europe/Sofia"
+  workflow_dispatch:
+    inputs:
+      allow_drop:
+        description: "Приеми спад на курсовете, спирките, връзките или преводите над допустимия (например при истинско съкращение)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: publish-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.refresh.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+
+      # адресът на публикувания сайт, за да се сравни с предишното публикуване;
+      # спира тук, ако Pages още не е включен
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - id: refresh
+        name: Refresh timetable
+        env:
+          PREVIOUS: ${{ steps.pages.outputs.base_url }}/data/refresh.json
+          EVENT: ${{ github.event_name }}
+          ALLOW_DROP: ${{ inputs.allow_drop }}
+        run: |
+          args=(--out _site --work "$RUNNER_TEMP/refresh" --previous "$PREVIOUS" --commit "$GITHUB_SHA")
+          if [ "$EVENT" = "schedule" ]; then args+=(--skip-unchanged); fi
+          if [ "$ALLOW_DROP" = "true" ]; then args+=(--allow-drop); fi
+          python3 -I pipeline/refresh.py "${args[@]}"
+
+      # тестовете проверяват кода срещу снимката на разписанието, ако тя е в хранилището;
+      # без нея проверките срещу суровия фийд се пропускат с посочена причина
+      - name: Unpack the timetable snapshot for the tests
+        if: steps.refresh.outputs.publish == 'true'
+        run: |
+          if [ -f sources/gtfs-static/static.zip ]; then
+            unzip -q sources/gtfs-static/static.zip -d sources/gtfs-static/feed
+          else
+            echo "sources/gtfs-static/static.zip is not in this repository; the tests against the raw feed are skipped."
+          fi
+
+      - name: Python tests
+        if: steps.refresh.outputs.publish == 'true'
+        run: python3 -m unittest discover -s tests
+
+      - name: Node tests
+        if: steps.refresh.outputs.publish == 'true'
+        run: node --test tests/
+
+      - name: Upload site
+        if: steps.refresh.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # GitHub спира планираните потоци в публично хранилище, в което 60 дни няма активност
+  # (docs.github.com, „Disabling and enabling a workflow“). Обновените данни не се записват
+  # в хранилището, затова ежедневното обновяване само по себе си не е активност. Когато
+  # последният commit на клона е по-стар от 45 дни, тази стъпка добавя празен commit
+  # (около 250 байта, без промяна на файловете): около 8 на година. Commit, направен с
+  # GITHUB_TOKEN, не пуска нов поток. Ако клонът е защитен и не приема commit от потока,
+  # стъпката пада и пускането се вижда като неуспешно в раздела Actions.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Keep the schedule active
+        run: |
+          age=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          echo "The last commit is $age days old."
+          if [ "$age" -ge 45 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Keep the daily timetable refresh scheduled (last commit $age days ago)"
+            git push
+          fi

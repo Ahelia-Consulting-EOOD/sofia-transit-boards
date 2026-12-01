@@ -1,0 +1,4 @@
+File: BG_Sofia_coa.commons-page.json
+URL: https://commons.wikimedia.org/w/api.php?action=query&titles=File:BG%20Sofia%20coa.svg&prop=imageinfo|revisions&iiprop=url|size|sha1|extmetadata&rvprop=content&rvslots=main&format=json
+Fetched: 2026-11-29 22:50 UTC, curl with User-Agent "pt-prototype/0.1".
+What it is: the file description page and licence metadata of BG_Sofia_coa.svg (LicenseShortName "Public domain", Restrictions "insignia"), kept as the record of the licence.

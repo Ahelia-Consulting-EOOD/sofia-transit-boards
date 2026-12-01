@@ -1,0 +1,8 @@
+sources/gtfs-static/feed/
+sources/osm/**/*.pbf
+__pycache__/
+.DS_Store
+out/tmp/
+out/compare/
+out/refresh/
+_site/

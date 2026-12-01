@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Градски транспорт София</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/boards.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/boards-print.css">
+  <link rel="stylesheet" href="css/rt.css">
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-view="static">
+  <header class="bar">
+    <h1 class="brand">
+      <span>Градски транспорт София</span>
+    </h1>
+
+    <div class="views" role="group" aria-label="Изглед">
+      <button type="button" data-view-btn="static" aria-pressed="true">Статичен</button>
+      <button type="button" data-view-btn="dynamic" aria-pressed="false">Динамичен</button>
+    </div>
+
+    <div class="day static-only">
+      <label for="date">Ден</label>
+      <select id="date" aria-describedby="day-note"></select>
+      <span id="daytype" class="daytype"></span>
+      <p id="day-note" class="day-note" role="status"></p>
+    </div>
+
+    <div class="now dynamic-only">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="clock"></span>
+      <span id="sim" class="sim" hidden>симулирано</span>
+    </div>
+
+    <div class="search">
+      <input id="search" type="search" placeholder="Спирка, код или метростанция" autocomplete="off"
+             role="combobox" aria-controls="search-results" aria-expanded="false" aria-label="Търсене на спирка">
+      <ul id="search-results" role="listbox" hidden></ul>
+    </div>
+  </header>
+
+  <!-- The notice and the validity line: a band under the header, never over the map or the panel; hidden in print. -->
+  <div class="info" role="note">
+    <p class="proto"><b class="proto-tag">Прототип</b> Това е прототип, а не официален сайт на Столичната община или на Центъра за градска мобилност. Номерата на изходите и буквените индекси на спирките са условни: поставили сме ги ние и те не са официални. Бъдещите метролинии 5 и 6 са показани приблизително.</p>
+    <p class="validity"><span id="validity"></span> <a href="sources.html">Източници и лицензи</a></p>
+  </div>
+
+  <main class="layout">
+    <div id="map" aria-label="Карта"></div>
+
+    <aside id="panel" hidden aria-live="polite">
+      <div class="p-head">
+        <div>
+          <div id="p-kind" class="p-kind"></div>
+          <h2 id="p-name"></h2>
+          <div id="p-name-en" class="p-en" lang="en"></div>
+          <div id="p-code" class="p-code"></div>
+        </div>
+        <button id="panel-close" type="button" class="close" aria-label="Затвори">×</button>
+      </div>
+      <div class="p-section">
+        <h3>Линии</h3>
+        <div id="p-lines" class="chips"></div>
+      </div>
+      <div id="p-conn" class="p-section"></div>
+      <div class="p-section">
+        <div id="p-day" class="p-day"></div>
+        <!-- The boards render here (site/js/boards.js); this is the only part that prints. -->
+        <div id="boards" class="boards" lang="bg"></div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

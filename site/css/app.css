@@ -1,0 +1,230 @@
+/* The site shell: header, map, side panel, legend, print. Fonts and colour
+   variables come from boards.css (Sofia Sans; --ink, --metro, --m1 … --m6). */
+
+:root {
+  --ui-bg: #fff;
+  --ui-line: #D1D3D4;
+  --ui-soft: #F1F1F2;
+  --ui-muted: #6D6E71;
+  --accent-ui: var(--metro, #2A3890);
+  --panel-w: 440px;
+  --bar-h: 56px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Sofia Sans", system-ui, sans-serif;
+  color: var(--ink, #231F20);
+  background: var(--ui-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- header ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: var(--bar-h);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--ui-line);
+  background: #fff;
+  flex-wrap: wrap;
+  position: relative;
+  /* Above Leaflet's controls (z-index 1000), so the search results cover them. */
+  z-index: 1100;
+}
+.brand { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 20px; font-weight: 800; white-space: nowrap; }
+.brand img { display: block; }
+
+.views { display: inline-flex; border: 2px solid var(--accent-ui); border-radius: 999px; overflow: hidden; }
+.views button {
+  font: inherit; font-weight: 700; font-size: 15px;
+  border: 0; padding: 6px 16px; background: #fff; color: var(--accent-ui); cursor: pointer;
+}
+.views button[aria-pressed="true"] { background: var(--accent-ui); color: #fff; }
+.views button:focus-visible { outline: 3px solid var(--m4, #FFDE17); outline-offset: -3px; }
+
+.day { display: flex; align-items: center; gap: 8px; }
+.day label { font-weight: 700; }
+.day select { font: inherit; font-size: 15px; padding: 5px 8px; border: 1px solid var(--ui-line); border-radius: 6px; background: #fff; max-width: 260px; }
+.day { flex-wrap: wrap; max-width: 520px; row-gap: 2px; }
+.day-note { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.3; color: var(--ui-muted); }
+.day-note.warn { color: #7A1013; font-weight: 700; }
+.daytype { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.daytype.work { background: #E7E8E9; color: var(--ink, #231F20); }
+.daytype.rest { background: #FBEFB1; color: #7A5B00; }
+
+.now { display: flex; align-items: center; gap: 8px; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 17px; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--m1, #EB2227); box-shadow: 0 0 0 3px #FBD2D3; }
+.sim { font-size: 12px; font-weight: 700; color: #7A5B00; background: #FBEFB1; padding: 2px 8px; border-radius: 999px; }
+body[data-view="static"] .dynamic-only { display: none; }
+body[data-view="dynamic"] .static-only { display: none; }
+body[data-view="static"] .now.dynamic-only { display: none; }
+
+.search { position: relative; margin-left: auto; width: min(360px, 100%); }
+.search input { width: 100%; font: inherit; font-size: 15px; padding: 7px 12px; border: 1px solid var(--ui-line); border-radius: 8px; }
+.search input:focus { outline: 2px solid var(--accent-ui); border-color: transparent; }
+#search-results {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 4px 0;
+  list-style: none; background: #fff; border: 1px solid var(--ui-line); border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .15); max-height: 60vh; overflow: auto;
+}
+#search-results li { display: flex; align-items: center; gap: 10px; padding: 6px 12px; cursor: pointer; }
+#search-results li.active, #search-results li:hover { background: var(--ui-soft); }
+.sr-kind { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 900; }
+.sr-kind.station { background: var(--accent-ui); color: #fff; }
+.sr-kind.stop { border: 2px solid var(--ui-muted); width: 12px; height: 12px; margin: 0 5px; }
+.sr-text { display: flex; flex-direction: column; min-width: 0; }
+.sr-name { font-weight: 700; }
+.sr-en { font-size: 12px; color: var(--ui-muted); }
+.sr-lines { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+.sr-lines .chip { font-size: 11px; padding: 0 5px; min-width: 1.8em; }
+.sr-lines:empty { display: none; }
+.sr-code { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ui-muted); font-weight: 700; }
+
+/* ---------- notice and validity line (under the header) ---------- */
+
+.info {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px;
+  padding: 5px 16px; border-bottom: 1px solid var(--ui-line); background: #FFF8DC;
+  font-size: 12.5px; line-height: 1.35; color: var(--ink, #231F20);
+}
+.info p { margin: 0; }
+.proto { flex: 1 1 560px; }
+.proto-tag {
+  display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 4px;
+  background: #7A5B00; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+}
+.validity { flex: 0 1 auto; color: var(--ink-2, #58595B); }
+.validity a { color: var(--accent-ui); font-weight: 700; white-space: nowrap; }
+#validity.expired { color: #7A1013; font-weight: 700; }
+.p-day.expired, .rt-expired { color: #7A1013; font-weight: 700; }
+.rt-expired { margin: 0 0 10px; }
+
+/* ---------- layout ---------- */
+
+.layout { flex: 1; display: flex; min-height: 0; position: relative; }
+#map { flex: 1; min-width: 0; background: #E9E5DC; }
+#panel {
+  width: var(--panel-w); flex: none; overflow: auto; border-left: 1px solid var(--ui-line);
+  background: #fff; padding: 16px 18px 32px;
+}
+#panel[hidden] { display: none; }
+
+.p-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.p-kind { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ui-muted); font-weight: 700; }
+#p-name { margin: 2px 0 0; font-size: 28px; font-weight: 800; line-height: 1.1; }
+.p-en { font-size: 18px; color: var(--ink-2, #58595B); margin-top: 2px; }
+.p-code { margin-top: 6px; font-size: 14px; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+.close { font-size: 28px; line-height: 1; border: 0; background: none; cursor: pointer; color: var(--ui-muted); padding: 0 4px; }
+.close:hover { color: var(--ink, #231F20); }
+
+.p-section { margin-top: 18px; }
+.p-section h3 { margin: 0 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--ui-muted); }
+.p-day { font-weight: 700; margin-bottom: 8px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  display: inline-block; min-width: 2.2em; padding: 2px 7px; border-radius: 5px; text-align: center;
+  font-weight: 800; font-size: 14px; line-height: 1.3;
+  background: var(--c, #BF1E2D); color: var(--tc, #fff); font-variant-numeric: tabular-nums;
+}
+.chip.t-metro { border-radius: 999px; min-width: 2.6em; }
+.chip.night { background: var(--p-night, #231F20); color: #fff; }
+
+ul.conn { list-style: none; margin: 0; padding: 0; }
+ul.conn li { padding: 6px 0; border-bottom: 1px solid var(--ui-soft); }
+ul.conn .chip { font-size: 12px; margin: 2px 2px 0 0; }
+.letter {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 4px;
+  background: var(--p-stop, #FFF200); color: var(--p-stop-ink, #006838); font-weight: 900; font-size: 13px;
+}
+button.link { font: inherit; font-weight: 700; color: var(--accent-ui); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button.link:hover { text-decoration: underline; }
+.muted { color: var(--ui-muted); }
+.small { font-size: 12px; }
+
+/* ---------- boards host ---------- */
+
+.boards { display: flex; flex-direction: column; gap: 16px; }
+.board-slot { overflow-x: auto; }
+
+/* ---------- map details ---------- */
+
+.legend {
+  background: rgb(255 255 255 / .94); padding: 10px 12px; border-radius: 8px; box-shadow: 0 1px 6px rgb(0 0 0 / .2);
+  font-family: "Sofia Sans", system-ui, sans-serif; font-size: 13px; line-height: 1.5; max-width: 230px; color: var(--ink, #231F20);
+}
+.legend-title { font-weight: 800; cursor: pointer; }
+.legend details[open] .legend-title { margin-bottom: 4px; }
+.legend .li { display: flex; align-items: center; gap: 8px; }
+.legend-note { margin-top: 6px; font-size: 11.5px; color: var(--ui-muted); line-height: 1.3; }
+.sw-line { width: 26px; height: 0; border-top: 5px solid var(--c); border-radius: 3px; flex: none; }
+.sw-line.future { border-top-style: dotted; }
+.sw-st { width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--ink, #231F20); background: #fff; flex: none; margin: 0 7px; }
+.sw-st.future { border-style: dashed; border-width: 2px; border-color: var(--m5, #8B5D3B); }
+.sw-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 1px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .15); flex: none; margin: 0 8px; }
+.leaflet-tooltip { font-family: "Sofia Sans", system-ui, sans-serif; font-size: 13px; }
+.tt-code { color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+.tt-note { color: var(--ui-muted); font-size: 12px; }
+.leaflet-container { font-family: "Sofia Sans", system-ui, sans-serif; }
+
+/* The first-look hint over the map (map.js); hidden once something is selected. */
+.map-hint {
+  position: absolute; z-index: 800; top: 10px; left: 50%; transform: translateX(-50%); width: max-content; max-width: min(460px, calc(100% - 140px));
+  display: flex; gap: 8px; align-items: flex-start; padding: 8px 8px 8px 12px; border-radius: 8px;
+  background: rgb(255 255 255 / .96); box-shadow: 0 1px 6px rgb(0 0 0 / .25); font-size: 13px; line-height: 1.35; color: var(--ink, #231F20);
+}
+.map-hint b { font-weight: 700; }
+.map-hint .close { flex: none; border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ui-muted); padding: 0 2px; }
+.has-selection .map-hint { display: none; }
+/* In the dynamic view the feed status box takes the top right corner. */
+body[data-view="dynamic"] .map-hint { left: 60px; transform: none; max-width: calc(100% - 340px); }
+
+.fatal { position: fixed; inset: auto 16px 16px 16px; background: #FDE8E9; color: #7A1013; padding: 12px 16px; border-radius: 8px; z-index: 2000; }
+
+/* ---------- narrow screens: the page scrolls ----------
+   On a phone the header and the prototype notice take about half of the
+   screen, so the map and the panel cannot share what is left. The page
+   becomes one column that scrolls: with nothing selected the map fills the
+   rest of the screen, and with a stop or station selected it keeps 45 % of the
+   screen height and the panel follows below it at full length. app.js scrolls
+   the map to the top of the screen when the user selects something. */
+
+@media (max-width: 800px) {
+  html, body { height: auto; }
+  body { min-height: 100vh; min-height: 100svh; }
+  .layout { flex: 1 0 auto; }
+  #map { flex: 1 0 auto; min-height: 320px; }
+  body.has-selection #map { flex: none; height: 45vh; height: 45svh; min-height: 260px; }
+  .bar { gap: 10px; padding: 8px 12px; }
+  .brand { font-size: 16px; }
+  .search { width: 100%; margin-left: 0; order: 10; }
+  .info { padding: 4px 12px; font-size: 11.5px; }
+  .proto { flex-basis: 100%; }
+  .layout { flex-direction: column; }
+  /* at least the rest of the screen, so that the map can scroll to the top */
+  #panel { width: auto; max-height: none; min-height: 55vh; min-height: 55svh; overflow: visible; border-left: 0; border-top: 1px solid var(--ui-line); }
+  .legend { max-width: 180px; font-size: 12px; }
+  .map-hint, body[data-view="dynamic"] .map-hint { left: 54px; right: 10px; transform: none; width: auto; max-width: none; font-size: 12px; }
+  body[data-view="dynamic"] .map-hint { top: 52px; }
+}
+
+/* ---------- print: only the boards ---------- */
+
+@media print {
+  body { display: block; height: auto; }
+  .bar, .info, #map, .p-head, .p-section > h3, #p-lines, #p-conn, .p-day { display: none !important; }
+  /* The dynamic boards carry no validity line of their own, so a print of
+     them keeps the notice band: the prototype statement and the validity. */
+  body[data-view="dynamic"] .info { display: block !important; padding: 0 0 8pt; border: 0; background: none; font-size: 9pt; }
+  body[data-view="dynamic"] .info p + p { margin-top: 3pt; }
+  .layout, #panel, .p-section { display: block; width: auto; max-height: none; overflow: visible; border: 0; padding: 0; margin: 0; }
+  #panel[hidden] { display: none; }
+  .boards { display: block; }
+  .board-slot { overflow: visible; break-after: page; }
+  .board-slot:last-child { break-after: auto; }
+}

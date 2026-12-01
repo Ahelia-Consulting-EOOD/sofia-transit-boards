@@ -1,0 +1,10 @@
+File: static.zip
+URL: https://gtfs.sofiatraffic.bg/api/v1/static
+Fetched: 2026-11-29T20:39:00Z
+Fetched (Sofia time): 29 November 2026, 22:39 (UTC+2).
+How: curl without extra options, HTTP 200, 19580887 bytes, content type application/zip. The file was first saved under another name and moved here unchanged seconds later.
+SHA-256: 801f26171bf0c54d3e3c9894025df1c077ce2aab37d50a92db54961d977d3d08
+Evidence for the date: the log of the download command (started at 2026-11-29T20:38:52Z, finished at 2026-11-29T20:39:00Z) and the file's modification time on the build machine (2026-11-29T22:39:00+02:00). The log is not part of this repository. The entries inside the zip are dated 29.11.2026 03:33, which is when the publisher built the file, not when it was downloaded.
+What it is: the GTFS Schedule of Sofia's public transport, published by the Urban Mobility Centre (Център за градска мобилност). feed_info.txt states version 1.2, valid from 20261129 to 20271129.
+Use: pipeline/build_data.py reads the "Fetched:" line above and writes it to site/data/core.json as feed.fetched. The site shows it in the validity line. If this file is missing, feed.fetched is omitted and the site says that the download date is not recorded.
+In the public repository: the archive itself is not included. This record stays because the code reads its URL and Fetched lines; pipeline/refresh.py downloads the current archive each time it runs.
