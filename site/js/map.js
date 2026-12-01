@@ -222,7 +222,7 @@ export function createMap(el, { core, future, futurePosters, metroRoutes, onSele
     const div = L.DomUtil.create('div', 'legend');
     const metro = core.routes.filter((r) => r.type === 'metro').sort((a, b) => a.short.localeCompare(b.short));
     const fut = (future?.lines ?? []).filter((l) => l.kind === 'new');
-    div.innerHTML = `<details${matchMedia('(max-width: 800px)').matches ? '' : ' open'}>
+    div.innerHTML = `<details${matchMedia('(max-width: 1100px)').matches ? '' : ' open'}>
       <summary class="legend-title">Легенда</summary>
       ${metro.map((r) => `<div class="li"><span class="sw-line" style="--c:#${r.color}"></span>Линия ${esc(r.short)}</div>`).join('')}
       ${fut.map((l) => `<div class="li"><span class="sw-line future" style="--c:${l.color}"></span>Линия ${esc(l.id)} (бъдеща)</div>`).join('')}

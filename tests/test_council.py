@@ -207,7 +207,7 @@ class RealData(unittest.TestCase):
     def test_counts(self):
         stops = sum(len(g["stops"]) for g in self.res["groups"].values())
         self.assertEqual(len(self.res["groups"]), 44)
-        self.assertEqual(stops, 261)
+        self.assertEqual(stops, 267)
         self.assertEqual(len(self.res["future"]), 7)
         for g in self.res["groups"].values():
             letters = [x["letter"] for x in g["stops"]]

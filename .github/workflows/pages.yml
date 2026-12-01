@@ -40,6 +40,8 @@ concurrency:
 
 jobs:
   build:
+    # The site is published only from the public repository.
+    if: github.repository == 'Ahelia-Consulting-EOOD/sofia-transit-boards'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -125,7 +127,7 @@ jobs:
   # GITHUB_TOKEN, не пуска нов поток. Ако клонът е защитен и не приема commit от потока,
   # стъпката пада и пускането се вижда като неуспешно в раздела Actions.
   keepalive:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' && github.repository == 'Ahelia-Consulting-EOOD/sofia-transit-boards'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
