@@ -176,6 +176,7 @@ export function stopBoards({ core, services, connect, files, routes, date, offer
       letter: letters.get(dir.stopId) ?? null,
       mode: modeClass(dir.route),
       night,
+      excursion: !!dir.route.excursion,
       route: dir.route,
       dest: { bg: dir.heads[0].head.bg, en: dir.heads[0].head.en },
       heads: dir.heads.map((h) => ({ bg: h.head.bg, en: h.head.en, count: h.count })),

@@ -1,9 +1,12 @@
 {
   "maxWalkM": 250,
+  "searchM": 1000,
   "walkSpeed": 1.3,
   "baseSeconds": 120,
+  "exitSpreadM": 350,
+  "exitGainM": 30,
+  "maxExits": 3,
   "osmFile": "sources/osm/geofabrik/bulgaria-261128.osm.pbf",
-  "posterGroups": [["SUSt", "OMSt"]],
   "networkFile": "sources/osm/walk-network.json.gz",
   "networkMarginM": 1500
 }

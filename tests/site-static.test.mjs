@@ -11,7 +11,7 @@ import { dayType, selectableDates } from '../site/js/schedule.js';
 import { otherDayDate, dayPair, dateLabel, modeClass, metroNumber, span, emptyColumnText } from '../site/js/static/common.js';
 import { stopBoards, hourRows, hourRange, STOP_LABELS } from '../site/js/static/stop-model.js';
 import { metroBoards, headwayText } from '../site/js/static/metro-model.js';
-import { posterModel, posterStopIds, posterSchema } from '../site/js/static/poster-model.js';
+import { posterModel, posterStopIds, posterSchema, posterEmptyNote } from '../site/js/static/poster-model.js';
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'site', 'data');
 const readJson = (p) => {
@@ -136,8 +136,9 @@ test('stop 0328: one board per line and direction, both day columns dated', asyn
   const tb6 = boards.find((b) => b.route.short === '6');
   assert.equal(tb6.mode, 'trolleybus');
   assert.equal(tb6.columns[0].times, '05:21 - 23:13');
-  const knyaz = tb6.strip.cols.flat().find((x) => x.name === 'ул. Княз Борис I');
-  assert.deepEqual(knyaz?.transfers, [2], 'the stop by Serdika II has a metro bullet of line 2');
+  // the council list renamed „ул. Княз Борис I“ to „пл. Лъвов мост“ and puts it at Lavov most
+  const lavov = tb6.strip.cols.flat().find((x) => x.name === 'пл. Лъвов мост');
+  assert.deepEqual(lavov?.transfers, [2], 'the stop by Lavov most has a metro bullet of line 2');
 });
 
 test('night stop 2662: N2 is a night board with one column', async () => {
@@ -149,7 +150,7 @@ test('night stop 2662: N2 is a night board with one column', async () => {
     assert.equal(b.columns[0].chosen, true);
     assert.ok(b.hours.from >= 20 && b.hours.to <= 31);
   }
-  assert.equal(boards[0].letter, 'D', 'the letter comes from connect.json');
+  assert.equal(boards[0].letter, 'A', 'the letter comes from connect.json (the council list)');
 });
 
 test('metro M1St: a departure board with M1 and M4 and a terminus board', async () => {
@@ -184,12 +185,101 @@ test('poster M204St: rows by letter with exits, codes and the lines of the day',
   const m = await posterOf('M204St');
   assert.equal(posterSchema('M204St').marked, true);
   assert.equal(posterSchema('M1St').marked, false);
-  assert.deepEqual(m.rows.map((r) => r.letter), ['A', 'B', 'C', 'D', 'E', 'F']);
-  assert.deepEqual(m.rows.map((r) => r.code), ['2810', '2808', '2663', '2662', '2661', '2477']);
-  assert.deepEqual(m.rows.map((r) => r.exits), [[4], [3], [2], [1], [2], [2]]);
-  const d = m.rows.find((r) => r.letter === 'D');
-  assert.deepEqual(d.items.map((i) => i.short), ['26', '86', '285', 'N2']);
-  assert.equal(d.items.at(-1).night, true);
-  assert.deepEqual(m.rows.find((r) => r.letter === 'F').items.map((i) => [i.short, i.mode]), [['7', 'tram']]);
+  // the council list: the same three stops and letters as Gergin Borisov's poster
+  assert.deepEqual(m.rows.map((r) => r.letter), ['A', 'B', 'C']);
+  assert.deepEqual(m.rows.map((r) => r.code), ['2662', '2661', '2477']);
+  // the exit numbers from Wikipedia are those of Gergin Borisov's poster
+  assert.deepEqual(m.rows.map((r) => r.exits), [[3], [4], [4]]);
+  assert.deepEqual(m.rows.map((r) => r.cond), [[], [], []]);
+  const a = m.rows.find((r) => r.letter === 'A');
+  assert.deepEqual(a.items.map((i) => i.short), ['26', '86', '285', 'N2']);
+  assert.equal(a.items.at(-1).night, true);
+  assert.deepEqual(m.rows.find((r) => r.letter === 'C').items.map((i) => [i.short, i.mode]), [['7', 'tram']]);
   assert.ok(m.scale > 0 && m.scale <= 1);
+});
+
+test('poster: several exits at a large station and conditional numbers', async () => {
+  // Gergin Borisov's answer 6: a stop of a large station may list more than one exit
+  const m = await posterOf('M7St');
+  assert.ok(m.rows.some((r) => r.exits.length > 1));
+  assert.ok(m.rows.every((r) => r.exits.length <= 3));
+  // НДК: Wikipedia names exits 8 and 9 alike, so their order is conditional
+  const ndk = await posterOf('M209St');
+  const cond = new Set(ndk.rows.flatMap((r) => r.cond));
+  assert.ok([...cond].every((n) => n === 8 || n === 9));
+});
+
+test('poster of a station without stops in the council list: the schema only', async () => {
+  // Musagenitsa (M12St) has no rows in Annex 2 to Decision 284 (Gergin Borisov's answer 3)
+  const m = await posterOf('M12St');
+  assert.deepEqual(m.rows, []);
+  assert.ok(m.schema.src);
+  assert.equal(m.station.name, 'Мусагеница');
+});
+
+test('shared posters of the transfer stations: same stops and one name for the group', async () => {
+  // Gergin Borisov's answer 7: Serdika, Sofia University (with Orlov most) and NDK share a poster
+  for (const [a, b, name] of [['M7St', 'M208St', 'Сердика'], ['SUSt', 'OMSt', 'СУ „Св. Климент Охридски“ / Орлов мост'],
+    ['M209St', 'M310St', 'Национален дворец на културата']]) {
+    const pa = await posterOf(a);
+    const pb = await posterOf(b);
+    assert.equal(pa.station.name, name);
+    assert.deepEqual(pb.station, pa.station);
+    assert.deepEqual(pa.group, [a, b]);
+    assert.deepEqual(pb.rows, pa.rows);
+    assert.ok(pa.rows.length > 5, a);
+  }
+  const single = await posterOf('M204St');
+  assert.equal(single.station.name, 'Хан Кубрат');
+  assert.deepEqual(single.group, ['M204St']);
+});
+
+test('a poster with the schema only says the true reason', () => {
+  const empty = Object.keys(connect.stations).filter((id) => !connect.stations[id].stops.length).sort();
+  assert.deepEqual(empty, ['M12St', 'M18St', 'M317St']);
+  // Мусагеница, Младост III and Овча купел II have no rows in the council's list
+  for (const id of ['M12St', 'M18St', 'M317St']) {
+    assert.equal(posterEmptyNote(connect, id),
+      'В списъка на Столичния общински съвет тази станция няма редове със спирки. Затова плакатът показва само схемата.');
+  }
+  // Искърско шосе has five rows whose codes lie far away; the right stops are added by a correction,
+  // so the poster has stops, and the note for the same rows without the correction still names them
+  const far = { stations: { M21St: { stops: [], setAside: connect.stations.M21St.setAside.filter((x) => x.kind === 'далечен код') } } };
+  const n = posterEmptyNote(far, 'M21St');
+  assert.match(n, /има 5 реда \(буквите A, B, C, D и E\)/);
+  assert.match(n, /0177, 0178, 0179, 0180 и 0181/);
+  assert.match(n, /на 1,7 до 5,2 км от станцията, а границата е 1 км/);
+  assert.doesNotMatch(n, /няма редове|няма наземни/);
+  for (const id of Object.keys(connect.stations)) if (!empty.includes(id)) assert.equal(posterEmptyNote(connect, id), null);
+});
+
+test('the poster note covers every reason a row can be set aside', () => {
+  const c = { stations: { X: { stops: [], setAside: [
+    { letter: 'A', code: '1', kind: 'кодът липсва' }, { letter: 'B', code: 'НОВ', kind: 'без код' },
+    { letter: 'C', code: '3', kind: 'повторен код' }, { letter: '---', code: '4', kind: 'без буква' },
+    { letter: 'E', code: '5', kind: 'махната с поправка' }, { letter: 'F', code: '6', kind: 'далечен код', m: 1500, limitM: 1000 }] } } };
+  const n = posterEmptyNote(c, 'X');
+  assert.match(n, /има 6 реда \(буквите A, B, C, E и F\)/);
+  for (const part of ['Кода 1 го няма', 'Редът няма код на спирка', 'Кодът 3 вече е на друг ред',
+    'Редът с кода 4 няма буква', 'Спирката с кода 5 е махната', 'Спирката с кода 6 в данните GTFS е на 1,5 км']) {
+    assert.ok(n.includes(part), part);
+  }
+});
+
+test('the future station Панчо Владигеров has a poster with the council stops and no exits', async () => {
+  const id = 'pancho-vladigerov';
+  assert.deepEqual(posterStopIds(connect, id), ['A2442', 'A2448', 'A2443']);
+  const m = await posterOf(id);
+  assert.equal(m.future, true);
+  assert.deepEqual(m.station, { name: 'Панчо Владигеров', nameEn: 'Pancho Vladigerov', parts: ['Панчо Владигеров'] });
+  assert.deepEqual(m.rows.map((r) => [r.letter, r.code]), [['A', '2442'], ['B', '2448'], ['C', '2443']]);
+  for (const r of m.rows) {
+    assert.deepEqual(r.exits, []);
+    assert.deepEqual(r.cond, []);
+    assert.ok(r.items.length > 0, r.code);   // today's lines at the stop
+  }
+  assert.equal(m.schema.marked, false);
+  assert.equal(posterEmptyNote(connect, id), null);
+  // a working station is not marked as future
+  assert.equal((await posterOf('M1St')).future, false);
 });

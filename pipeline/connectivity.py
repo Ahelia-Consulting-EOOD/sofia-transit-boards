@@ -1,4 +1,8 @@
-"""Връзки между метростанциите и наземните спирки по решение Р-1 (docs/decisions.md).
+"""Пътят пеша между метростанциите и наземните им спирки по решения Р-1 и Р-2 (docs/decisions.md).
+
+Кои спирки са към коя станция и буквите им идват от Приложение № 2 към Решение № 284 на
+Столичния общински съвет и от поправките (pipeline/council.py, Р-2). Тук се смятат само
+метрите, времето и изходът.
 
 Употреба (една команда преизчислява всичко):
   python3 -I pipeline/connectivity.py [config] [core.json] [connect.json]
@@ -8,17 +12,27 @@
   1. Пешеходната мрежа се чете от извадката на мрежата в хранилището (networkFile,
      sources/osm/walk-network.json.gz), направена от файла PBF на Geofabrik (osmFile) с
      pipeline/walk_extract.py, и се реже до правоъгълник около всички изходи плюс
-     maxWalkM + 100 м, както при четене направо от PBF.
+     searchM + 100 м, както при четене направо от PBF.
   2. Всеки изход (location_type 2) и всяка наземна спирка се закачат за най-близкия
      участък от най-голямата свързана част на мрежата.
-  3. От всеки изход се пуска алгоритъмът на Дейкстра до maxWalkM.
-  4. Спирката е свързана, когато пътят от най-близкия изход е най-много maxWalkM метра.
-     Времето е път / walkSpeed + baseSeconds.
+  3. От всеки изход се пуска алгоритъмът на Дейкстра до searchM.
+  4. Пътят до спирката е пътят от най-близкия изход на станцията или групата. Времето е
+     път / walkSpeed + baseSeconds. Спирка, до която мрежата не стига в searchM, получава
+     разстоянието по права до най-близкия изход и знак "straight". maxWalkM вече не избира
+     спирки; отчетът показва спирките от списъка, които са по-далеч.
+  5. Номерата на изходите са от Уикипедия (pipeline/wikipedia.py, решение Р-3); входовете
+     без номер оттам получават условен номер. При голяма станция спирката получава и други
+     изходи по правилото на Р-3 (exitSpreadM, exitGainM, maxExits).
+  6. Изходите от поправките (pipeline/overrides.json) заменят изчислените, които остават в
+     полето "auto". До connect.json се пише и editor.json с данните на редактора
+     site/editor.html.
 """
-import gzip, heapq, json, math, os, sys, time
+import gzip, heapq, json, math, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import osm_pbf  # noqa: E402
+import council  # noqa: E402
+import wikipedia  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R_EARTH = 6371008.8
@@ -235,15 +249,23 @@ def number_exits(stations, groups):
     return nums
 
 
-def letters(codes):
-    """Буква на спирка: свързаните спирки на таблото се подреждат по код на спирката
-    в намаляващ ред и получават A, B, C… Спирките с един и същ код (един стълб за
-    автобус и трамвай) получават една буква."""
-    uniq = sorted(set(codes), key=lambda c: (-int(c) if c.isdigit() else 0, c))
-    out = {}
-    for i, c in enumerate(uniq):
-        out[c] = (chr(65 + i) if i < 26 else chr(65 + i // 26 - 1) + chr(65 + i % 26))
-    return out
+def more_exits(by_num, pos, spread, cfg):
+    """Изходите на една спирка по правило Р-3. by_num: номер на изход -> метри пеша до
+    спирката; pos: номер -> точки на входовете му; spread: най-голямото разстояние между два
+    входа на станцията или групата.
+
+    Първият изход е най-близкият. Когато spread е поне exitSpreadM, се добавя всеки друг изход
+    e, за който пътникът, излязъл от e, пести поне exitGainM метра пред всеки друг изход f,
+    до който би стигнал под земята: път(e) + exitGainM <= път(f) + разстояние(e, f) по права.
+    Изходите са най-много maxExits, подредени по пътя пеша."""
+    first = min(by_num, key=lambda n: (by_num[n], n))
+    out = [first]
+    if spread < cfg["exitSpreadM"]:
+        return out
+    gap = lambda a, b: min(dist(p, q) for p in pos[a] for q in pos[b])
+    more = [(w, n) for n, w in by_num.items() if n != first and
+            all(w + cfg["exitGainM"] <= wf + gap(n, f) for f, wf in by_num.items() if f != n)]
+    return out + [n for _, n in sorted(more)[:cfg["maxExits"] - 1]]
 
 
 # ------------------------------------------------------------------ изчисление
@@ -316,82 +338,122 @@ def load_network(path, exits_ll, margin_m):
     return nodes, ways, bbox, head
 
 
-def compute(core, cfg, nodes, ways):
-    """Чистото изчисление, без файлове. nodes: osm id -> (lat, lon); ways: (id, refs, tags)."""
-    max_m, speed, base = cfg["maxWalkM"], cfg["walkSpeed"], cfg["baseSeconds"]
-    groups = cfg.get("posterGroups", [])
+def compute(core, cfg, nodes, ways, plan, numbering=None):
+    """Чистото изчисление, без файлове. nodes: osm id -> (lat, lon); ways: (id, refs, tags).
+
+    plan: id на група -> {"stations": [id на станция], "stops": [{"code", "stops", "letter",
+    по желание "exits"}]}. Кои спирки са към коя станция и буквите им идват от решението на
+    Столичния общински съвет и от поправките (pipeline/council.py). Тук правилото Р-1 дава само
+    пътя пеша: метрите, времето и най-близкия изход, а правилото Р-3 дава другите изходи при
+    голяма станция. numbering: id на вход -> {"num", "conditional"} (pipeline/wikipedia.py);
+    без него входовете се номерират по часовниковата стрелка и всички номера са условни.
+    Станция, която не е в plan, няма спирки."""
+    search, speed, base = cfg["searchM"], cfg["walkSpeed"], cfg["baseSeconds"]
     g = Graph({n: xy(*ll) for n, ll in nodes.items()}, [(w[1], snappable(w[2])) for w in ways])
     stations = core["stations"]
-    surface = [(i, s) for i, s in enumerate(core["stops"]) if not s["station"] and s["routes"]]
+    stop_by_id = {s["id"]: s for s in core["stops"]}
+    group_of = {}
+    for gid, grp in plan.items():
+        for sid in grp["stations"]:
+            group_of[sid] = gid
+    groups = [grp["stations"] for grp in plan.values() if len(grp["stations"]) > 1]
     exits = {e["id"]: (st["id"], e) for st in stations for e in st["entrances"]}
-    # точки за закачане: изходите и наземните спирки близо до някой изход
     ex_xy = {eid: xy(e["lat"], e["lon"]) for eid, (_, e) in exits.items()}
-    near = {}
-    cell = max_m
-    grid = {}
-    for eid, p in ex_xy.items():
-        grid.setdefault((int(p[0] // cell), int(p[1] // cell)), []).append(eid)
-    for i, s in surface:
-        p = xy(s["lat"], s["lon"])
-        cx, cy = int(p[0] // cell), int(p[1] // cell)
-        if any(dist(p, ex_xy[e]) <= max_m for a in (-1, 0, 1) for b in (-1, 0, 1)
-               for e in grid.get((cx + a, cy + b), ())):
-            near[s["id"]] = p
+    wanted = {sid for grp in plan.values() for x in grp["stops"] for sid in x["stops"]}
+    near = {sid: xy(stop_by_id[sid]["lat"], stop_by_id[sid]["lon"]) for sid in sorted(wanted)}
     points = {("e", k): v for k, v in ex_xy.items()}
     points.update({("s", k): v for k, v in near.items()})
     att = g.attach(points)
+    if numbering is None:
+        numbering = {k: {"num": n, "conditional": True} for k, n in number_exits(stations, groups).items()}
+    nums = {k: v["num"] for k, v in numbering.items()}
 
-    nums = number_exits(stations, groups)
-    group_of = {}
-    for grp in groups:
-        for sid in grp:
-            group_of[sid] = tuple(grp)
-    stop_by_id = {s["id"]: s for _, s in surface}
-
-    # най-краткият път от всеки изход до всяка близка спирка
-    best = {}   # (група, stop id) -> (метри, изход)
+    # пътят пеша от всеки изход на групата до всяка нейна спирка
+    walk = {}   # (група, stop id) -> {изход: метри}
     unattached = []
+    group_stops = {gid: {sid for x in grp["stops"] for sid in x["stops"]} for gid, grp in plan.items()}
     for eid in sorted(exits):
-        sid = exits[eid][0]
-        key_g = group_of.get(sid, (sid,))
         if ("e", eid) not in att:
             unattached.append(eid)
             continue
+        gid = group_of.get(exits[eid][0])
+        if gid is None:
+            continue
         v, off = att[("e", eid)]
-        dd = g.dijkstra(v, max_m)
-        for stop, p in near.items():
-            if ("s", stop) not in att:
-                continue
-            if dist(p, ex_xy[eid]) > max_m:
-                continue
-            u, off2 = att[("s", stop)]
-            if u in dd:
-                m = off + dd[u] + off2
-                k = (key_g, stop)
-                if m <= max_m and (k not in best or (m, nums[eid]) < (best[k][0], nums[best[k][1]])):
-                    best[k] = (m, eid)
+        dd = g.dijkstra(v, search)
+        for stop in group_stops[gid]:
+            if ("s", stop) in att and att[("s", stop)][0] in dd:
+                u, off2 = att[("s", stop)]
+                walk.setdefault((gid, stop), {})[eid] = off + dd[u] + off2
 
     out_st, out_stops = {}, {}
     for st in stations:
-        key_g = group_of.get(st["id"], (st["id"],))
+        gid = group_of.get(st["id"])
+        key_g = plan[gid]["stations"] if gid else [st["id"]]
         members = [x for x in stations if x["id"] in key_g]
         ex_list = sorted(((nums[e["id"]], e, x["id"]) for x in members for e in x["entrances"]),
                          key=lambda t: t[0])
-        conn = [(m, stop, eid) for (kg, stop), (m, eid) in best.items() if kg == key_g]
-        lt = letters([stop_by_id[s]["code"] or s for _, s, _ in conn])
-        conn.sort(key=lambda t: (lt[stop_by_id[t[1]]["code"] or t[1]], t[1]))
         entry = {"exits": [dict({"id": e["id"], "num": n, "name": e["name"]},
+                                **({"conditional": True} if numbering[e["id"]]["conditional"] else {}),
                                 **({"station": sid} if len(key_g) > 1 else {})) for n, e, sid in ex_list],
-                 "stops": [{"stop": s, "letter": lt[stop_by_id[s]["code"] or s], "exits": [nums[eid]],
-                            "walkM": round(m), "walkS": round(m / speed + base)} for m, s, eid in conn]}
+                 "stops": []}
+        pos = {}
+        for n, e, _ in ex_list:
+            pos.setdefault(n, []).append(ex_xy[e["id"]])
+        spread = max((dist(a, b) for ps in pos.values() for qs in pos.values() for a in ps for b in qs), default=0)
+        for x in (plan[gid]["stops"] if gid else []):
+            for stop in x["stops"]:
+                ways_m = walk.get((gid, stop), {})
+                if ways_m:
+                    by_num = {}
+                    for e, m in ways_m.items():
+                        by_num[nums[e]] = min(by_num.get(nums[e], math.inf), m)
+                    found = more_exits(by_num, pos, spread, cfg)
+                    m = by_num[found[0]]
+                else:   # няма път в мрежата до границата: разстоянието по права до най-близкия изход
+                    p = near[stop]
+                    m, num = min((dist(p, ex_xy[e["id"]]), n) for n, e, _ in ex_list) if ex_list else (0, None)
+                    found = [num] if num else []
+                rec = {"stop": stop, "letter": x["letter"],
+                       "exits": list(x["exits"]) if "exits" in x else found,
+                       "walkM": round(m), "walkS": round(m / speed + base)}
+                if "exits" in x:   # поправка от човек: изчислените изходи остават за редактора
+                    bad = [n for n in x["exits"] if n not in pos]
+                    if bad:
+                        raise ValueError("поправката дава на спирка %s изходи %s, които станция %s няма" % (
+                            x.get("code", stop), ", ".join(map(str, bad)), key_g[0]))
+                    if rec["exits"] != found:
+                        rec["auto"] = found
+                if not ways_m:
+                    rec["straight"] = True
+                entry["stops"].append(rec)
+                out_stops.setdefault(stop, [])
+                if st["id"] not in out_stops[stop]:
+                    out_stops[stop].append(st["id"])
         if len(key_g) > 1:
             entry["group"] = list(key_g)
+        if gid and plan[gid].get("setAside"):
+            # редовете на приложението, които не стигат до плаката, с причината (pipeline/council.py)
+            entry["setAside"] = [dict(x) for x in plan[gid]["setAside"]]
         out_st[st["id"]] = entry
-        for _, s, _ in conn:
-            out_stops.setdefault(s, [])
-            if st["id"] not in out_stops[s]:
-                out_stops[s].append(st["id"])
     return out_st, {k: sorted(v) for k, v in sorted(out_stops.items())}, unattached
+
+
+def future_entries(posters, future):
+    """Записите на бъдещите станции с плакат в connect.json (раздел "future"). posters е
+    резултатът на council.future_posters, а future е site/data/future.json, откъдето идват
+    английското име и линиите. Ключът е английското име с малки букви и тирета; изходи и
+    път пеша няма, защото станцията още не е построена."""
+    out = {}
+    for name, rows in posters.items():
+        lines = [l for l in future["lines"] if any(s["name"] == name and not s.get("station") for s in l["stations"])]
+        if not lines:
+            raise ValueError("бъдещата станция „%s“ я няма в site/data/future.json" % name)
+        st = next(s for s in lines[0]["stations"] if s["name"] == name)
+        key = re.sub(r"[^a-z0-9]+", "-", st["nameEn"].lower()).strip("-")
+        out[key] = {"name": name, "nameEn": st["nameEn"], "lines": [l["id"] for l in lines],
+                    "stops": [{"stop": sid, "letter": r["letter"]} for r in rows for sid in r["stops"]]}
+    return out
 
 
 def main(argv):
@@ -413,18 +475,35 @@ def run(cfg, core, out_path):
     Картата е тази, от която е направена извадката; заглавието ѝ дава датата и файла."""
     t0 = time.time()
     exits_ll = [(e["lat"], e["lon"]) for s in core["stations"] for e in s["entrances"]]
-    nodes, ways, _, head = load_network(os.path.join(ROOT, cfg["networkFile"]), exits_ll, cfg["maxWalkM"] + 100)
-    stations, stops, unattached = compute(core, cfg, nodes, ways)
+    nodes, ways, _, head = load_network(os.path.join(ROOT, cfg["networkFile"]), exits_ll, cfg["searchM"] + 100)
+    ccfg, rows, overrides = council.load()
+    plan = council.resolve(ccfg, rows, overrides, core["stops"], core["stations"])["groups"]
+    wcfg, pages = wikipedia.load()
+    groups = [g["stations"] for g in plan.values() if len(g["stations"]) > 1]
+    numbering, _ = wikipedia.exit_numbers(core["stations"], groups, wcfg, pages)
+    stations, stops, unattached = compute(core, cfg, nodes, ways, plan, numbering)
+    with open(os.path.join(os.path.dirname(out_path), "future.json"), encoding="utf-8") as f:
+        future = future_entries(council.future_posters(ccfg, rows, core["stops"]), json.load(f))
     src = head["source"]
-    params = {"maxWalkM": cfg["maxWalkM"], "walkSpeed": cfg["walkSpeed"], "baseSeconds": cfg["baseSeconds"],
+    params = {"maxWalkM": cfg["maxWalkM"], "searchM": cfg["searchM"], "walkSpeed": cfg["walkSpeed"], "baseSeconds": cfg["baseSeconds"],
+              "exitSpreadM": cfg["exitSpreadM"], "exitGainM": cfg["exitGainM"], "maxExits": cfg["maxExits"],
+              "exitSource": wcfg["articles"],
               "mapDate": src["mapDate"], "mapSource": os.path.basename(src["file"]),
               # страницата, от която pipeline/osm_fetch.py сваля извадката; самият файл PBF не е в хранилището
               "mapUrl": MAP_PAGE}
     with open(out_path, "w", encoding="utf-8") as f:
-        json.dump({"params": params, "stations": stations, "stops": stops}, f, ensure_ascii=False,
+        json.dump({"params": params, "stations": stations, "stops": stops, "future": future}, f, ensure_ascii=False,
                   separators=(",", ":"))
+    # данните на редактора site/editor.html: приложението без поправките и самите поправки
+    with open(os.path.join(os.path.dirname(out_path), "editor.json"), "w", encoding="utf-8") as f:
+        json.dump(council.editor_data(ccfg, rows, overrides, core["stops"], core["stations"]), f,
+                  ensure_ascii=False, separators=(",", ":"))
     pairs = sum(len(v["stops"]) for k, v in stations.items() if "group" not in v or v["group"][0] == k)
+    multi = sum(1 for k, v in stations.items() if "group" not in v or v["group"][0] == k
+                for x in v["stops"] if len(x["exits"]) > 1)
+    wiki = sum(1 for v in numbering.values() if not v["conditional"])
     return {"mapDate": src["mapDate"], "osmNodes": len(nodes), "osmWays": len(ways),
+            "entrances": len(numbering), "entrancesFromWikipedia": wiki, "stopsWithSeveralExits": multi,
             "stations": len(stations), "connectedStops": len(stops), "stationStopPairs": pairs,
             "unattachedExits": unattached, "seconds": round(time.time() - t0, 1)}
 

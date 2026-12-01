@@ -129,7 +129,7 @@ body[data-view="static"] .now.dynamic-only { display: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .chip {
   display: inline-block; min-width: 2.2em; padding: 2px 7px; border-radius: 5px; text-align: center;
-  font-weight: 800; font-size: 14px; line-height: 1.3;
+  font-family: "Lato", sans-serif; font-weight: 900; font-size: 14px; line-height: 1.3;
   background: var(--c, #BF1E2D); color: var(--tc, #fff); font-variant-numeric: tabular-nums;
 }
 .chip.t-metro { border-radius: 999px; min-width: 2.6em; }
@@ -139,8 +139,10 @@ ul.conn { list-style: none; margin: 0; padding: 0; }
 ul.conn li { padding: 6px 0; border-bottom: 1px solid var(--ui-soft); }
 ul.conn .chip { font-size: 12px; margin: 2px 2px 0 0; }
 .letter {
-  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 4px;
-  background: var(--p-stop, #FFF200); color: var(--p-stop-ink, #006838); font-weight: 900; font-size: 13px;
+  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%;
+  box-sizing: border-box; border: 1.5px solid var(--p-stop-ink, #006838);
+  background: var(--p-stop, #FFF200); color: var(--p-stop-ink, #006838);
+  font-family: "Lato", sans-serif; font-weight: 900; font-size: 12px;
 }
 button.link { font: inherit; font-weight: 700; color: var(--accent-ui); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 button.link:hover { text-decoration: underline; }

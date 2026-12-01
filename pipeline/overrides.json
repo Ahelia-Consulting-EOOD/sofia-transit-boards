@@ -1,0 +1,199 @@
+{
+ "format": 1,
+ "names": {
+  "0323": {
+   "nameEn": "Knyaginya Maria Luiza Blvd 03",
+   "note": "печатна грешка в приложението: „Knyginya“ вместо „Knyaginya“ (Княгиня)"
+  },
+  "0324": {
+   "nameEn": "Knyaginya Maria Luiza Blvd 04",
+   "note": "печатна грешка в приложението: „Knyginya“ вместо „Knyaginya“ (Княгиня)"
+  },
+  "0351": {
+   "nameEn": "Ovcha kupel metro station 02",
+   "note": "печатна грешка в приложението: „Ovha“ вместо „Ovcha“ (Овча)"
+  },
+  "0352": {
+   "nameEn": "Ovcha kupel metro station 01",
+   "note": "печатна грешка в приложението: „Ovha“ вместо „Ovcha“ (Овча)"
+  },
+  "0362": {
+   "nameEn": "Pette kyosheta 01",
+   "note": "транслитерацията на „кьо“ е „kyo“ по чл. 4 от Закона за транслитерацията"
+  },
+  "0363": {
+   "nameEn": "Pette kyosheta 02",
+   "note": "транслитерацията на „кьо“ е „kyo“ по чл. 4 от Закона за транслитерацията"
+  },
+  "0364": {
+   "nameEn": "Pette kyosheta 03",
+   "note": "транслитерацията на „кьо“ е „kyo“ по чл. 4 от Закона за транслитерацията"
+  },
+  "0365": {
+   "nameEn": "Pette kyosheta 04",
+   "note": "транслитерацията на „кьо“ е „kyo“ по чл. 4 от Закона за транслитерацията"
+  },
+  "0366": {
+   "nameEn": "Pette kyosheta 05",
+   "note": "транслитерацията на „кьо“ е „kyo“ по чл. 4 от Закона за транслитерацията"
+  },
+  "0909": {
+   "nameEn": "Vitosha metro station 03",
+   "note": "печатна грешка в приложението: „VItosha“ вместо „Vitosha“"
+  },
+  "0910": {
+   "nameEn": "Vitosha metro station 02",
+   "note": "печатна грешка в приложението: „VItosha“ вместо „Vitosha“"
+  },
+  "0911": {
+   "nameEn": "Vitosha metro station 08",
+   "note": "печатна грешка в приложението: „VItosha“ вместо „Vitosha“"
+  },
+  "0912": {
+   "nameEn": "Vitosha metro station 04",
+   "note": "печатна грешка в приложението: „VItosha“ вместо „Vitosha“"
+  },
+  "1113": {
+   "nameEn": "Knyaginya Maria Luiza metro station 06",
+   "note": "печатна грешка в приложението: „Knyginya“ вместо „Knyaginya“ (Княгиня)"
+  },
+  "1114": {
+   "nameEn": "Knyaginya Maria Luiza metro station 01",
+   "note": "печатна грешка в приложението: „Knyginya“ вместо „Knyaginya“ (Княгиня)"
+  },
+  "1628": {
+   "name": "МС Искърско шосе 03",
+   "nameEn": "Iskarsko shose metro station 03",
+   "note": "кодът в приложението (0181) сочи спирка на друго място; верният код е по името на спирката в GTFS, което носи същия цифров индекс и същата буква"
+  },
+  "1629": {
+   "name": "МС Искърско шосе 01",
+   "nameEn": "Iskarsko shose metro station 01",
+   "note": "кодът в приложението (0178) сочи спирка на друго място; верният код е по името на спирката в GTFS, което носи същия цифров индекс и същата буква"
+  },
+  "1630": {
+   "name": "МС Искърско шосе 04",
+   "nameEn": "Iskarsko shose metro station 04",
+   "note": "кодът в приложението (0180) сочи спирка на друго място; верният код е по името на спирката в GTFS, което носи същия цифров индекс и същата буква"
+  },
+  "1631": {
+   "name": "МС Искърско шосе 05",
+   "nameEn": "Iskarsko shose metro station 05",
+   "note": "кодът в приложението (0179) сочи спирка на друго място; верният код е по името на спирката в GTFS, което носи същия цифров индекс и същата буква"
+  },
+  "1632": {
+   "name": "МС Искърско шосе 02",
+   "nameEn": "Iskarsko shose metro station 02",
+   "note": "кодът в приложението (0177) сочи спирка на друго място; верният код е по името на спирката в GTFS, което носи същия цифров индекс и същата буква"
+  },
+  "1720": {
+   "nameEn": "Sadebna palata (Palace of Justice)",
+   "note": "печатна грешка в приложението: „Sabedna“ вместо „Sadebna“ (Съдебна)"
+  },
+  "1902": {
+   "nameEn": "General Yosif Gurko St",
+   "note": "печатна грешка в приложението: „Yodis“ вместо „Yosif“ (Йосиф)"
+  },
+  "1903": {
+   "nameEn": "General Yosif Gurko St",
+   "note": "печатна грешка в приложението: „Yodis“ вместо „Yosif“ (Йосиф)"
+  },
+  "2067": {
+   "nameEn": "Ovcha kupel metro station 05",
+   "note": "печатна грешка в приложението: „Ovha“ вместо „Ovcha“ (Овча)"
+  },
+  "2068": {
+   "nameEn": "Ovcha kupel metro station 06",
+   "note": "печатна грешка в приложението: „Ovha“ вместо „Ovcha“ (Овча)"
+  },
+  "2079": {
+   "nameEn": "Knyaginya Maria Luiza Blvd 02",
+   "note": "печатна грешка в приложението: „Knyginya“ вместо „Knyaginya“ (Княгиня)"
+  },
+  "2080": {
+   "nameEn": "Knyaginya Maria Luiza Blvd 01",
+   "note": "печатна грешка в приложението: „Knyginya“ вместо „Knyaginya“ (Княгиня)"
+  },
+  "2117": {
+   "nameEn": "Rodina garden",
+   "note": "печатна грешка в приложението: „gardem“ вместо „garden“"
+  },
+  "2390": {
+   "name": "Бизнес парк София",
+   "nameEn": "Business Park Sofia",
+   "note": "кодът в приложението (0176) сочи спирка на друго място; името на спирката в GTFS носи буквата H"
+  },
+  "2391": {
+   "name": "Бизнес парк София",
+   "nameEn": "Business Park Sofia",
+   "note": "кодът в приложението (0175) сочи спирка на друго място; това е другата спирка „Бизнес парк София“ до станцията"
+  },
+  "2654": {
+   "nameEn": "Vitosha metro station 09",
+   "note": "печатна грешка в приложението: „VItosha“ вместо „Vitosha“"
+  },
+  "2756": {
+   "nameEn": "Vitosha metro station 07",
+   "note": "печатна грешка в приложението: „VItosha“ вместо „Vitosha“"
+  },
+  "2780": {
+   "nameEn": "Vitosha metro station 06",
+   "note": "печатна грешка в приложението: „VItosha“ вместо „Vitosha“"
+  },
+  "2857": {
+   "nameEn": "Vitosha metro station 05",
+   "note": "печатна грешка в приложението: „VItosha“ вместо „Vitosha“"
+  },
+  "2860": {
+   "nameEn": "Vitosha metro station 01",
+   "note": "печатна грешка в приложението: „VItosha“ вместо „Vitosha“"
+  },
+  "6037": {
+   "nameEn": "Ovcha kupel metro station 03",
+   "note": "печатна грешка в приложението: „Ovha“ вместо „Ovcha“ (Овча)"
+  },
+  "6038": {
+   "nameEn": "Ovcha kupel metro station 04",
+   "note": "печатна грешка в приложението: „Ovha“ вместо „Ovcha“ (Овча)"
+  },
+  "6411": {
+   "nameEn": "Pette kyosheta 06",
+   "note": "транслитерацията на „кьо“ е „kyo“ по чл. 4 от Закона за транслитерацията"
+  },
+  "6430": {
+   "nameEn": "Knyaginya Maria Luiza metro station 05",
+   "note": "печатна грешка в приложението: „Knyginya“ вместо „Knyaginya“ (Княгиня)"
+  }
+ },
+ "stations": {
+  "M16St": {
+   "stops": {
+    "2390": {
+     "letter": "H"
+    },
+    "2391": {
+     "letter": "G"
+    }
+   }
+  },
+  "M21St": {
+   "stops": {
+    "1628": {
+     "letter": "E"
+    },
+    "1629": {
+     "letter": "B"
+    },
+    "1630": {
+     "letter": "D"
+    },
+    "1631": {
+     "letter": "C"
+    },
+    "1632": {
+     "letter": "A"
+    }
+   }
+  }
+ }
+}

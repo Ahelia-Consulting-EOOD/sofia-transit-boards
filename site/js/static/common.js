@@ -129,3 +129,21 @@ export function mainPattern(departures) {
   const [p, i] = best.split('|').map(Number);
   return { p, i };
 }
+
+/** Id prefixes of the three options of the metro board with the times: A, B and C. */
+export const METRO_OPTION_PREFIXES = ['metro-times-', 'metro-hourly-', 'metro-mixed-'];
+
+/**
+ * True when the board with this id is to be shown for the parameter ?board=
+ * (all boards without it): the id itself or an id prefix. The metro boards
+ * with the times (ids „metro-times-…“, „metro-hourly-…“ and „metro-mixed-…“)
+ * answer only a parameter that names their option, so that ?board=metro
+ * keeps showing the boards with the intervals and ?board=metro-mixed shows
+ * the boards of option C.
+ */
+export function wantedBoard(id, param) {
+  if (!param || id === param) return true;
+  if (!id.startsWith(param)) return false;
+  const prefix = METRO_OPTION_PREFIXES.find((p) => id.startsWith(p));
+  return !prefix || param.startsWith(prefix.slice(0, -1));
+}

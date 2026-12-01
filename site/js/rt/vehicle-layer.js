@@ -9,14 +9,14 @@
 // the surface vehicles are small dots without numbers.
 
 import { createTracker, DELAY_S } from './motion.js';
+import { surfaceColor } from '../mode-colors.js';
 
 const L = globalThis.L;
 export const SURFACE_LABEL_ZOOM = 14;
-const MODE_COLOR = { tram: '#F7931D', trolley: '#28AAE1', bus: '#BF1E2D', night: '#231F20' };
 
 function color(item) {
   if (item.type === 'metro') return '#' + (item.color ?? '777777');
-  return item.night ? MODE_COLOR.night : (MODE_COLOR[item.type] ?? MODE_COLOR.bus);
+  return surfaceColor(item);
 }
 function textColor(item) {
   if (item.type === 'metro') return '#' + (item.text ?? 'FFFFFF');
@@ -70,7 +70,7 @@ export function createVehicleLayer(map, { clock = () => Date.now() / 1000 } = {}
 
   function className(item) {
     const dim = focus && !focus.has(item.routeId);
-    return `rt-veh t-${item.type}${item.night ? ' night' : ''}${dim ? ' dim' : ''}`;
+    return `rt-veh t-${item.type}${item.night ? ' night' : ''}${item.excursion ? ' excursion' : ''}${dim ? ' dim' : ''}`;
   }
   function icon(item) {
     const metro = item.type === 'metro';

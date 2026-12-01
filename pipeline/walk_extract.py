@@ -61,7 +61,7 @@ def main(argv):
         f.write(json.dumps(net, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
     # проверка: извадката дава точно това, което connectivity.py би прочел от PBF
-    margin = cfg["maxWalkM"] + 100
+    margin = cfg["searchM"] + 100
     want_nodes, want_ways, _ = C.load_osm(pbf, exits_ll, margin)
     got_nodes, got_ways, _, _ = C.load_network(tmp, exits_ll, margin)
     strip = lambda ws: [(w, list(r), {k: t[k] for k in C.NETWORK_TAGS if k in t}) for w, r, t in ws]

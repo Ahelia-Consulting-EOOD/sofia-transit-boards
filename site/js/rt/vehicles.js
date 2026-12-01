@@ -25,7 +25,7 @@ export function vehicleItems(feed, core, { src = 'city' } = {}) {
     if (!v || e.is_deleted || !pos || !Number.isFinite(pos.latitude) || !Number.isFinite(pos.longitude)) continue;
     if (pos.latitude === 0 && pos.longitude === 0) continue;
     const routeId = v.trip?.route_id ?? null;
-    const r = routeId ? routeFor(core, routeId) : { short: '?', type: 'bus', night: false, color: null, text: null };
+    const r = routeId ? routeFor(core, routeId) : { short: '?', type: 'bus', night: false, excursion: false, color: null, text: null };
     out.push({
       key: v.vehicle?.id || v.trip?.trip_id || e.id,
       src,
@@ -35,6 +35,7 @@ export function vehicleItems(feed, core, { src = 'city' } = {}) {
       short: r.short,
       type: r.type,
       night: !!r.night,
+      excursion: !!r.excursion,
       color: r.color ?? null,
       text: r.text ?? null,
       status: v.current_status ?? null,

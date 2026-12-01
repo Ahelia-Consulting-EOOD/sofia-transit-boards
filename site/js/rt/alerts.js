@@ -154,7 +154,7 @@ export function periodLine(period, lang) {
 /**
  * Everything one card shows, in language `lang` ("bg" or "en").
  * Returns {kind: "alert" | "news", lang, lines [{routeId, short, type, night,
- * metro (1-4 or 0)}], modes [type], title, header (or ""), period, paragraphs,
+ * excursion, metro (1-4 or 0)}], modes [type], title, header (or ""), period, paragraphs,
  * cause (or null), url (or null), fallback (true when the feed had no text in
  * `lang` and another language is shown), effect, causeCode, current}.
  */
@@ -162,7 +162,7 @@ export function alertCardModel(m, core, lang) {
   const a = m.alert;
   const ix = indexCore(core);
   const lines = m.routeIds.map((id) => routeFor(core, id)).sort(compareRoutes).map((r) => ({
-    routeId: r.id, short: r.short, type: r.type, night: !!r.night, metro: r.type === 'metro' ? Number(/\d+/.exec(r.short)?.[0] ?? 0) : 0,
+    routeId: r.id, short: r.short, type: r.type, night: !!r.night, excursion: !!r.excursion, metro: r.type === 'metro' ? Number(/\d+/.exec(r.short)?.[0] ?? 0) : 0,
   }));
   const modes = [...new Set(lines.map((l) => l.type))];
   const has = (ts) => (ts?.translation ?? []).some((t) => t.language === lang && t.text && t.text.trim());

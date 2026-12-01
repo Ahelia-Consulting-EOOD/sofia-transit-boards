@@ -91,6 +91,10 @@
   --p-tram: #F7931D;
   --p-trolley: #28AAE1;
   --p-night: #231F20;
+  /* Excursion bus lines (X43, X50): dark green, Gergin Borisov's answer 12 of
+     1 December 2026. The value is the line colour in the city data and the
+     dark green of the stop letter on the poster. */
+  --p-excursion: #006838;
   --p-head: #D1D3D4;
   --p-row-a: #F1F1F2;
   --p-row-b: #E7E8E9;
@@ -217,8 +221,12 @@
 .r810 .bus, .r810.bus { --mode: var(--r-bus); }
 .r810 .tram, .r810.tram { --mode: var(--r-tram); }
 .r810 .night, .r810.night .bus { --mode: var(--p-night); }
+/* Excursion bus lines are dark green on every board, R810 included: Annex 1
+   has no colour of its own for them. */
+.excursion, .bus.excursion, .r810 .bus.excursion { --mode: var(--p-excursion); }
 
-/* Route number badge: rounded rectangle in the mode colour. */
+/* Route number badge: rounded rectangle in the mode colour. Every line
+   number is in Lato Black (Gergin Borisov's answer 10 of 1 December 2026). */
 .route-no {
   display: inline-flex;
   flex: none;
@@ -227,7 +235,8 @@
   border-radius: var(--radius, 5pt);
   background: var(--mode);
   color: #fff;
-  font-weight: 700;
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
   line-height: 1;
 }
 
@@ -439,6 +448,80 @@
 .board-metro .bm-terminus .en .metro-logo,
 .board-metro .bm-terminus .en .bullet { --size: 14.6pt; font-size: 7pt; vertical-align: -2pt; }
 
+/* Variant with the departure times by hour (Gergin Borisov's answer 13 of
+   1 December 2026, a trial next to the intervals): the minutes of each hour in
+   one row, as on the stop board. render.js sets --rowh, --cols and --colw from
+   metro-model.js timesGeometry, so that the hours of both day sections fit
+   above the validity line; the first/last train row is left out, because the
+   first and the last minute are in the rows. */
+.board-metro.times .bm-day.weekend { margin-top: 16.6pt; }
+.board-metro .bm-hours {
+  display: grid;
+  grid-auto-rows: var(--rowh, 13.7pt);
+  border-top: 1pt solid var(--ink-2);
+}
+.board-metro .weekend + .bm-grid .bm-hours { border-top-color: var(--accent); }
+.board-metro .bm-hours li {
+  display: grid;
+  grid-template-columns: 20pt 1pt repeat(var(--cols, 15), var(--colw, 30pt));
+  align-items: center;
+  font-family: "Lato", sans-serif;   /* timetable digits: Lato Black (answer 10) */
+  font-weight: 900;
+  font-size: min(9pt, calc(var(--rowh, 13.7pt) * 0.75));
+  line-height: 1;
+  background: linear-gradient(to right, transparent 21pt, var(--row-b) 21pt);
+}
+.board-metro .bm-hours li:nth-child(odd) {
+  background: linear-gradient(to right, transparent 21pt, var(--row-a) 21pt);
+}
+.board-metro .bm-hours li > b { grid-column: 1; text-align: right; padding-right: 3pt; }
+.board-metro .bm-hours li::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  background: var(--ink);
+}
+.board-metro .bm-hours li > span { padding-left: 4pt; }
+.board-metro .bm-hours li > span:first-of-type { grid-column: 3; }
+
+/* Option B keeps the row „Първи / Последен влак“ (.bm-fl, the same as on the
+   board with the intervals) above the hours; its rows stay at 13.7 pt, and
+   render.js puts each day type on a sheet of its own when both do not fit.
+   It needs no rules of its own. */
+
+/* Option C: a run of steady hours is one row, two hour rows high, with the
+   hour range and the interval in whole minutes. The digits are in Lato Black
+   and the words in Sofia Sans (answer 10). */
+.board-metro .bm-hours li.span {
+  grid-row: span 2;
+  grid-template-columns: 20pt 1pt auto auto auto auto 1fr;
+  column-gap: 0;
+}
+.board-metro .bm-hours li.span > .range {
+  grid-column: 3;
+  padding-left: 6pt;
+  font-size: min(11pt, calc(var(--rowh, 13.7pt) * 0.8));
+  letter-spacing: 0.3pt;
+  white-space: nowrap;
+}
+.board-metro .bm-hours li.span > .every,
+.board-metro .bm-hours li.span > .unit {
+  font-family: "Sofia Sans", sans-serif;
+  font-weight: 400;
+  font-size: min(8pt, calc(var(--rowh, 13.7pt) * 0.58));
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.board-metro .bm-hours li.span > .every { padding-left: 14pt; text-align: right; }
+.board-metro .bm-hours li.span > .every span,
+.board-metro .bm-hours li.span > .unit span { display: block; }
+.board-metro .bm-hours li.span > .headway {
+  padding: 0 4pt 0 5pt;
+  font-size: min(20pt, calc(var(--rowh, 13.7pt) * 1.46));
+  line-height: 1;
+}
+
 /* ======================================================================
    (a) Surface stop board, A4 portrait (R810 page 14) and (b) its night
    variant (page 15)
@@ -463,7 +546,11 @@
   background: var(--p-stop);
   border: calc(var(--size, 42pt) * 0.07) solid var(--p-stop-ink);
   color: var(--p-stop-ink);
-  font-weight: 700;
+  /* Чл. 12г, ал. 4 от Наредбата за именуване: зелена буква в жълт кръг със зелен контур.
+     Lato Black в тъмнозеления цвят на контура: Приложение № 3 към Решение № 284, т. 1, буква „d“;
+     така е и в 05-han-kubrat.ai. */
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
   font-size: calc(var(--size, 42pt) * 0.56);
   line-height: 1;
 }
@@ -530,7 +617,8 @@
   display: grid;
   grid-template-columns: 15pt 1pt repeat(13, 18.7pt);
   align-items: center;
-  font-weight: 700;
+  font-family: "Lato", sans-serif;   /* timetable digits: Lato Black (answer 10) */
+  font-weight: 900;
   font-size: 8.6pt;
   line-height: 1;
   background: linear-gradient(to right, transparent 16pt, var(--r-hour-b) 16pt);
@@ -540,10 +628,7 @@
 }
 .board-stop.night .bs-hours li { background: linear-gradient(to right, transparent 16pt, var(--r-night-b) 16pt); }
 .board-stop.night .bs-hours li:nth-child(odd) { background: linear-gradient(to right, transparent 16pt, var(--r-night-a) 16pt); }
-.board-stop .bs-hours li > b {
-  grid-column: 1;
-  font-weight: 700;
-}
+.board-stop .bs-hours li > b { grid-column: 1; }
 .board-stop .bs-hours li::before {
   content: "";
   grid-column: 2;
@@ -650,7 +735,8 @@
   height: var(--row);
   display: flex;
   align-items: center;
-  font-weight: 700;
+  font-family: "Lato", sans-serif;   /* minutes of the timetable: Lato Black (answer 10) */
+  font-weight: 900;
   font-size: 6.6pt;
 }
 .route-col .transfer {
@@ -772,6 +858,8 @@
   font-size: 14pt;
   line-height: 1;
 }
+/* A number Wikipedia does not confirm (decision Р-3): dashed outline. */
+.board-poster .bp-row .exit.cond { outline-style: dashed; }
 .board-poster .bp-row .lines { position: absolute; left: 276.7pt; top: 0; height: 39.9pt; width: 854pt; }
 .board-poster .bp-item { position: absolute; top: 11.9pt; height: 16.2pt; display: flex; align-items: center; white-space: nowrap; }
 .board-poster .bp-item .mode { --size: 16.2pt; }

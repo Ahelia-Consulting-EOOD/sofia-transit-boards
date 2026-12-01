@@ -134,6 +134,16 @@ class BuildAgainstFeed(unittest.TestCase):
         trips = {r["trip_id"] for r in rows("trips")} & with_times
         self.assertEqual(self.summary["trips"] + self.summary["trips_dropped_out_of_range"], len(trips))
 
+    def test_excursion_lines_are_the_dark_green_buses(self):
+        # отговор 12: излетните линии са тъмнозелени; в данните ги отличава само цветът
+        raw = {r["route_id"]: r for r in rows("routes")}
+        exc = sorted(r["short"] for r in self.core["routes"] if r["excursion"])
+        self.assertEqual(exc, sorted(r["route_short_name"] for r in raw.values()
+                                     if r["route_type"] == "3" and r["route_color"].upper() == "006838"))
+        self.assertEqual(exc, ["X43", "X50"])
+        self.assertFalse(any(r["excursion"] for r in self.core["routes"] if r["short"] in ("X1", "X9", "X10")))
+        self.assertFalse(any(r["excursion"] and r["night"] for r in self.core["routes"]))
+
     def test_integrity_shares_of_the_real_feed(self):
         # В истинския файл всички връзки между файловете са цели; refresh.py изисква поне 0,999.
         self.assertEqual(self.summary["integrity"], {"tripTimes": 1.0, "timeTrips": 1.0, "timeStops": 1.0,
@@ -210,6 +220,26 @@ class Names(unittest.TestCase):
         }
         for raw, want in cases.items():
             self.assertEqual(names.nice_en(names.nice(raw)), want, raw)
+        # Приложение № 1 към Наредбата за именуване и преименуване на общински обекти
+        annex = {
+            "кв. Орландовци": "Orlandovtsi",
+            "кв. Модерно предградие": "Moderno predgradie",
+            "Толева махала": "Toleva mahala",
+            "алея Ани и Явор": "Ani i Yavor Alley",
+            "Гара Подуяне": "Poduyane Railway Station",
+            "жп спирка Искърско шосе": "Iskarsko shose Railway Station",
+            "кв. Гара Искър": "Gara Iskar",
+            "Автогара Юг": "Yug Bus Station",
+            "Централна жп гара": "Central Railway Station",
+            "МС Опълченска": "Opalchenska metro station",
+            "пл. Сточна гара": "Stochna gara Sq",
+            "ул. Пиротска": "Pirotska St",
+            "бул. Цариградско шосе": "Tsarigradsko shose Blvd",
+        }
+        for bg, want in annex.items():
+            self.assertEqual(names.nice_en(bg), want, bg)
+        # правило от приложението има превес над превода в GTFS
+        self.assertEqual(names.nice_en("Автогара Юг", "Yug Bus station"), "Yug Bus Station")
         # истинският превод от GTFS се запазва, транслитерацията от GTFS се заменя
         self.assertEqual(names.nice_en("Летище София", "Sofia Airport"), "Sofia Airport")
         self.assertEqual(names.nice_en("ул. Хемус", "UL. HEMUS"), "Hemus St")

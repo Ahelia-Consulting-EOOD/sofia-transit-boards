@@ -36,7 +36,8 @@ function lineChip(r) {
 export const store = createStore();
 
 async function main() {
-  const [core, future] = await Promise.all([store.core(), store.future().catch(() => null)]);
+  const [core, future, connect0] = await Promise.all([store.core(), store.future().catch(() => null), store.connect()]);
+  const futurePosters = connect0.future ?? {};
   const ix = indexCore(core);
   const metroIds = core.routes.filter((r) => r.type === 'metro').map((r) => r.id);
   const metroRoutes = Object.fromEntries(await Promise.all(metroIds.map(async (id) => [id, await store.route(id)])));
@@ -58,6 +59,7 @@ async function main() {
   const validSel = (sel) => {
     if (!sel) return null;
     if (sel.kind === 'station') return ix.stations.has(sel.id) ? sel : null;
+    if (sel.kind === 'future') return Object.hasOwn(futurePosters, sel.id) ? sel : null;
     return ix.poles.has(sel.id) ? sel : null;
   };
   initState((s) => {
@@ -120,7 +122,7 @@ async function main() {
   setInterval(tick, 1000);
 
   // ---------------------------------------------------------------- map
-  const mapApi = createMap($('#map'), { core, future, metroRoutes, onSelect: (sel) => setState({ sel }) });
+  const mapApi = createMap($('#map'), { core, future, futurePosters, metroRoutes, onSelect: (sel) => setState({ sel }) });
 
   // ---------------------------------------------------------------- search
   const sIndex = buildSearchIndex(core, mapApi.poles);
@@ -193,6 +195,7 @@ async function main() {
       $('.layout').scrollIntoView({ block: 'start' });
     }
     lastSel = selKey;
+    if (s.sel.kind === 'future') { await renderFuture(s, token); return; }
     const ids = selectionStopIds(core, s.sel.kind, s.sel.id);
     const stops = ids.map((id) => ix.stops.get(id));
     const head = s.sel.kind === 'station' ? ix.stations.get(s.sel.id) : stops[0];
@@ -274,7 +277,7 @@ async function main() {
           ul.append(li);
         }
         conn.append(ul);
-        conn.append(el('p', 'muted small', 'По правило Р-1: до 250 м пеша от най-близкия изход. Номерата на изходите и буквите са условни.'));
+        conn.append(el('p', 'muted small', 'Спирките и буквите са по Решение № 284 на Столичния общински съвет; разстоянието е пътят пеша от най-близкия изход. Номерата на изходите са от Уикипедия.'));
       }
     }
 
@@ -295,6 +298,53 @@ async function main() {
     if (token !== panelToken) return;
     // The full-size page of one board (?board=) hides the panel around the
     // boards; when no board is shown it says why instead of staying empty.
+    if (single && s.view === 'static' && [...host.children].every((c) => c.classList.contains('sb-empty'))) {
+      host.append(el('p', 'sb-missing', expired
+        ? `${expiredText(core.feed)} Затова таблото не се показва.`
+        : 'За избрания ден няма табло с означението от адреса.'));
+    }
+  }
+
+  /**
+   * The panel of a future station with a poster (connect.json "future"): the
+   * council's stops with their letters and the poster. The station is not in
+   * GTFS, so there are no exits, walking times or metro timetables.
+   */
+  async function renderFuture(s, token) {
+    const f = futurePosters[s.sel.id];
+    $('#p-kind').textContent = 'Бъдеща метростанция';
+    $('#p-name').textContent = f.name;
+    $('#p-name-en').textContent = f.nameEn;
+    $('#p-code').textContent = 'Станцията се строи; мястото на картата е приблизително.';
+    const lines = $('#p-lines');
+    const ls = f.lines.map((l) => `M${l}`);
+    lines.replaceChildren(el('span', 'muted', `Бъдеща станция на ${ls.length > 1 ? 'линиите' : 'линия'} ${ls.join(' и ')}. Метрото тук още няма разписание.`));
+    const conn = $('#p-conn');
+    conn.replaceChildren(el('h3', null, 'Наземни спирки по списъка на съвета'));
+    const ul = el('ul', 'conn');
+    const seen = new Set();
+    for (const x of f.stops) {
+      const stop = ix.stops.get(x.stop);
+      if (!stop || seen.has(stop.code)) continue;
+      seen.add(stop.code);
+      const li = el('li');
+      li.append(el('span', 'letter', x.letter));
+      const a = el('button', 'link', stop.name);
+      a.addEventListener('click', () => { setState({ sel: { kind: 'stop', id: stop.code } }); mapApi.focus({ kind: 'stop', id: stop.code }); });
+      li.append(a, el('span', 'muted', ` ${stop.code}`), el('br'), ...linesAt(core, selectionStopIds(core, 'stop', stop.code)).map(lineChip));
+      ul.append(li);
+    }
+    conn.append(ul, el('p', 'muted small', 'Спирките и буквите са по Решение № 284 на Столичния общински съвет; новите имена на спирките важат от откриването на станцията. Изходите и пътят пеша още не са известни.'));
+    const pDay = $('#p-day');
+    pDay.classList.toggle('expired', expired && s.view === 'static');
+    if (s.view !== 'static') pDay.textContent = 'Таблата в реално време са само за работещите станции и спирки.';
+    else if (expired) pDay.textContent = expiredText(core.feed);
+    else pDay.textContent = s.date
+      ? `${WEEKDAYS[weekday(s.date)]} ${fmtDate(s.date)} · ${DAY_TYPE[dayType(core, s.date)]}`
+      : 'В следващите месеци няма валидно разписание.';
+    const host = $('#boards');
+    await renderBoards(host, { sel: s.sel, view: s.view, date: s.date, offered: dates, store, now, timetable: null });
+    if (token !== panelToken) return;
     if (single && s.view === 'static' && [...host.children].every((c) => c.classList.contains('sb-empty'))) {
       host.append(el('p', 'sb-missing', expired
         ? `${expiredText(core.feed)} Затова таблото не се показва.`

@@ -387,7 +387,7 @@ class Content(unittest.TestCase):
     def test_snapshot_passes(self):
         content, translated = self.stats()
         self.assertEqual(self.failing(content), [])
-        self.assertEqual(translated, 151)
+        self.assertEqual(translated, 152)
 
     def test_shapes_txt_with_only_its_header(self):
         def no_shapes(r):

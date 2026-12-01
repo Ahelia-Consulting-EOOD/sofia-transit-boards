@@ -279,26 +279,43 @@ def translit(s):
     return "".join(out)
 
 
-SUFFIX_EN = {"ул.": "St", "бул.": "Blvd", "пл.": "Sq"}
-PREFIX_EN = {"бл.": "bl.", "кв.": "kv.", "ж.к.": "", "с.": "", "гр.": "", "изход": "Exit", "асансьор": "Elevator",
+# Английските имена следват Приложение № 1 към Наредбата за именуване и преименуване на
+# общински обекти (Решение № 579 на Столичния общински съвет от 24.07.2025 г.,
+# sources/council/r-579-2025.pdf): ул./бул./пл. стават St/Blvd/Sq след името; кварталите,
+# жилищните комплекси, градовете и селата нямат съкращение на английски; „алея X“ е
+# „X Alley“; „гара X“ и „жп спирка X“ са „X Railway Station“; „автогара X“ е „X Bus Station“;
+# „МС X“ е „X metro station“; „Централна жп гара“ е „Central Railway Station“, а
+# „Летище София“ е „Sofia Airport“.
+SUFFIX_EN = {"ул.": "St", "бул.": "Blvd", "пл.": "Sq", "алея": "Alley", "гара": "Railway Station",
+             "автогара": "Bus Station", "мс": "metro station"}
+PREFIX_EN = {"бл.": "bl.", "кв.": "", "ж.к.": "", "с.": "", "гр.": "", "изход": "Exit", "асансьор": "Elevator",
              "вх.": "ent.", "яз.": "dam"}
 PHRASE_EN = [("по желание", "on request"), ("временна", "temporary")]
+# цели групи думи с превод от приложението; проверяват се в началото на групата
+WHOLE_EN = [(("централна", "жп", "гара"), "Central Railway Station"), (("централна", "гара"), "Central Railway Station"),
+            (("централна", "автогара"), "Central Bus Station"), (("летище", "софия"), "Sofia Airport"),
+            (("жп", "спирка"), None)]
+# имена, при които правило от приложението има превес над превода в GTFS
+ANNEX_SUFFIXES = {"Alley", "Railway Station", "Bus Station", "metro station"}
 
 
 def _en_group(words):
     """Една група думи (между разделители): „ул. X Y 4“ -> „X Y St 4“."""
+    low = [w.lower() for w in words]
+    for key, en in WHOLE_EN:
+        if tuple(low[:len(key)]) == key:
+            if en is None:   # „жп спирка X“ -> „X Railway Station“
+                return _en_group(["гара"] + words[len(key):])
+            return [en] + [translit(w) for w in words[len(key):]]
     out, suffix = [], None
-    for w in words:
+    for i, w in enumerate(words):
         lw = w.lower()
-        if lw in SUFFIX_EN and suffix is None and not out:
+        if lw in SUFFIX_EN and i == 0:   # „кв. Гара Искър“ е квартал, а не гара
             suffix = SUFFIX_EN[lw]
             continue
         if lw in PREFIX_EN:
             if PREFIX_EN[lw]:
                 out.append(PREFIX_EN[lw])
-            continue
-        if lw == "мс" and not out:
-            suffix = "metro station"
             continue
         out.append(translit(w))
     if suffix:
@@ -363,7 +380,8 @@ def nice_en(bg, translation=""):
             words.extend(_en_group(g))
     own = re.sub(r"\s+", " ", " ".join(w for w in words if w)).strip()
     own = own.replace("„", '"').replace("“", '"')
-    if translation:
+    annex = any(x in own for x in ANNEX_SUFFIXES) or own.startswith(("Central Railway Station", "Central Bus Station", "Sofia Airport"))
+    if translation and not annex:
         t = _clean_en(translation)
         # преводът се взема, когато не е просто транслитерация на българското име
         ratio = difflib.SequenceMatcher(None, _letters(t), _letters(translit(bg))).ratio()

@@ -65,6 +65,12 @@ class SourcesPage(unittest.TestCase):
         for ref in ["чл. 7, ал. 1", "чл. 7, ал. 2", "чл. 7, ал. 3", "Чл. 7, ал. 4", "Чл. 9, т. 2", "чл. 10, ал. 1"]:
             self.assertIn(ref, self.html)
 
+    def test_links_to_the_editor(self):
+        # a visible link with the sentence that the editor changes nothing on the site by itself
+        self.assertIn('<a href="editor.html">редактора на спирките</a>', self.html)
+        self.assertIn("сам не променя нищо в сайта", self.html)
+        self.assertTrue((SITE / "editor.html").exists())
+
     def test_does_not_rely_on_the_general_terms_of_sofiatraffic(self):
         self.assertNotIn("uslovia-za-polzvane", self.html)
         self.assertNotIn('class="none"', self.html.split("<h2>Графика")[0])

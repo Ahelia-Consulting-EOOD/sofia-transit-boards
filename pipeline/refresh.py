@@ -113,7 +113,7 @@ REQUIRED = ("agency", "calendar_dates", "feed_info", "routes", "shapes", "stop_t
             "translations")
 MAX_UNPACKED = 2 * 1024 ** 3   # разархивираният фийд от 29.11.2026 г. е около 100 MB
 # файловете в site/data/, които обновяването пише; всичко друго се копира от site/
-GENERATED = ("core.json", "services.json", "metro.json", "connect.json", "refresh.json", "stop", "route")
+GENERATED = ("core.json", "services.json", "metro.json", "connect.json", "editor.json", "refresh.json", "stop", "route")
 # броят, които не бива да спаднат под MIN_RATIO от предишното публикуване
 COMPARED = ("workDayTrips", "restDayTrips", "workDayMetroTrips", "restDayMetroTrips", "stops", "routes", "stations",
             "connections", "translatedNames")

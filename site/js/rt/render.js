@@ -53,11 +53,13 @@ const fmtDayHm = new Intl.DateTimeFormat('bg-BG', { timeZone: 'Europe/Sofia', da
 export const hm = (s) => fmtHm.format(new Date(s * 1000));
 export const dayHm = (s) => fmtDayHm.format(new Date(s * 1000)).replace(' г.', '');
 
-function modeIcon(type, night, size) {
-  return h(`i.mode.${MODE_CLASS[type] ?? 'bus'}${night ? '.night' : ''}`, size ? { style: { '--size': size } } : null);
+/** Colour class of a line besides its mode: night lines black, excursion lines dark green (answer 12). */
+const kindClass = (night, excursion) => (night ? '.night' : excursion ? '.excursion' : '');
+function modeIcon(type, night, size, excursion = false) {
+  return h(`i.mode.${MODE_CLASS[type] ?? 'bus'}${kindClass(night, excursion)}`, size ? { style: { '--size': size } } : null);
 }
 function routeNo(r) {
-  return h(`b.route-no.${MODE_CLASS[r.type] ?? 'bus'}${r.night ? '.night' : ''}`, r.short);
+  return h(`b.route-no.${MODE_CLASS[r.type] ?? 'bus'}${kindClass(r.night, r.excursion)}`, r.short);
 }
 
 // ---------------------------------------------------------------- departures
@@ -71,7 +73,7 @@ function routeNo(r) {
  */
 export function departureBoard({ stop, rows, refS, note, frozen, first = [] }) {
   const sched = h('i.clock', { title: 'по разписание', 'aria-label': 'по разписание' });
-  const line = (r) => [h('div.rt-line', modeIcon(r.route.type, r.route.night), routeNo(r.route)),
+  const line = (r) => [h('div.rt-line', modeIcon(r.route.type, r.route.night, undefined, r.route.excursion), routeNo(r.route)),
     h('p.rt-dest', h('span.bg', r.head.bg), h('span.en', r.head.en))];
   let list;
   if (rows.length) {

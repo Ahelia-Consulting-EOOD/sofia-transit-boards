@@ -1,0 +1,3162 @@
+[
+ {
+  "page": 7,
+  "code": "0059",
+  "station": "Обеля",
+  "letter": "A",
+  "digit": "5",
+  "name": "метростанция Обеля",
+  "latin": "Obelya metro station",
+  "old": "Метростанция Обеля"
+ },
+ {
+  "page": 7,
+  "code": "0060",
+  "station": "Обеля",
+  "letter": "B",
+  "digit": "6",
+  "name": "метростанция Обеля",
+  "latin": "Obelya metro station",
+  "old": "Метростанция Обеля"
+ },
+ {
+  "page": 7,
+  "code": "6241",
+  "station": "Обеля",
+  "letter": "C",
+  "digit": "1",
+  "name": "метростанция Обеля",
+  "latin": "Obelya metro station",
+  "old": "Метростанция Обеля"
+ },
+ {
+  "page": 7,
+  "code": "6240",
+  "station": "Обеля",
+  "letter": "D",
+  "digit": "2",
+  "name": "метростанция Обеля",
+  "latin": "Obelya metro station",
+  "old": "Метростанция Обеля"
+ },
+ {
+  "page": 7,
+  "code": "2444",
+  "station": "Обеля",
+  "letter": "E",
+  "digit": "3",
+  "name": "метростанция Обеля",
+  "latin": "Obelya metro station",
+  "old": "Метростанция Обеля"
+ },
+ {
+  "page": 7,
+  "code": "2445",
+  "station": "Обеля",
+  "letter": "F",
+  "digit": "4",
+  "name": "метростанция Обеля",
+  "latin": "Obelya metro station",
+  "old": "Метростанция Обеля"
+ },
+ {
+  "page": 7,
+  "code": "2442",
+  "station": "Панчо Владигеров",
+  "letter": "A",
+  "digit": "2",
+  "name": "метростанция Панчо Владигеров",
+  "latin": "Pancho Vladigerov metro station",
+  "old": "бл. ж.к. Обеля 119 1"
+ },
+ {
+  "page": 7,
+  "code": "2448",
+  "station": "Панчо Владигеров",
+  "letter": "B",
+  "digit": "3",
+  "name": "метростанция Панчо Владигеров",
+  "latin": "Pancho Vladigerov metro station",
+  "old": "бл. ж.к. Обеля 119 1"
+ },
+ {
+  "page": 7,
+  "code": "2443",
+  "station": "Панчо Владигеров",
+  "letter": "C",
+  "digit": "1",
+  "name": "метростанция Панчо Владигеров",
+  "latin": "Pancho Vladigerov metro station",
+  "old": "бл. ж.к. Обеля 119 1"
+ },
+ {
+  "page": 7,
+  "code": "1059",
+  "station": "Сливница",
+  "letter": "A",
+  "digit": "5",
+  "name": "метростанция Сливница",
+  "latin": "Slivnitsa metro station",
+  "old": "Метростанция Сливница"
+ },
+ {
+  "page": 7,
+  "code": "1060",
+  "station": "Сливница",
+  "letter": "B",
+  "digit": "2",
+  "name": "метростанция Сливница",
+  "latin": "Slivnitsa metro station",
+  "old": "Метростанция Сливница"
+ },
+ {
+  "page": 7,
+  "code": "1062",
+  "station": "Сливница",
+  "letter": "C",
+  "digit": "1",
+  "name": "метростанция Сливница",
+  "latin": "Slivnitsa metro station",
+  "old": "Метростанция Сливница"
+ },
+ {
+  "page": 7,
+  "code": "1061",
+  "station": "Сливница",
+  "letter": "D",
+  "digit": "4",
+  "name": "метростанция Сливница",
+  "latin": "Slivnitsa metro station",
+  "old": "Метростанция Сливница"
+ },
+ {
+  "page": 7,
+  "code": "1063",
+  "station": "Сливница",
+  "letter": "E",
+  "digit": "3",
+  "name": "метростанция Сливница",
+  "latin": "Slivnitsa metro station",
+  "old": "Метростанция Сливница"
+ },
+ {
+  "page": 7,
+  "code": "1055",
+  "station": "Люлин",
+  "letter": "A",
+  "digit": "5",
+  "name": "метростанция Люлин",
+  "latin": "Lyulin metro station",
+  "old": "Метростанция Люлин"
+ },
+ {
+  "page": 7,
+  "code": "1056",
+  "station": "Люлин",
+  "letter": "B",
+  "digit": "6",
+  "name": "метростанция Люлин",
+  "latin": "Lyulin metro station",
+  "old": "Метростанция Люлин"
+ },
+ {
+  "page": 7,
+  "code": "1054",
+  "station": "Люлин",
+  "letter": "C",
+  "digit": "4",
+  "name": "метростанция Люлин",
+  "latin": "Lyulin metro station",
+  "old": "Метростанция Люлин"
+ },
+ {
+  "page": 7,
+  "code": "1057",
+  "station": "Люлин",
+  "letter": "D",
+  "digit": "3",
+  "name": "метростанция Люлин",
+  "latin": "Lyulin metro station",
+  "old": "Метростанция Люлин"
+ },
+ {
+  "page": 7,
+  "code": "2306",
+  "station": "Люлин",
+  "letter": "E",
+  "digit": "2",
+  "name": "метростанция Люлин",
+  "latin": "Lyulin metro station",
+  "old": "Хипермаркет Била"
+ },
+ {
+  "page": 7,
+  "code": "2681",
+  "station": "Люлин",
+  "letter": "F",
+  "digit": "1",
+  "name": "метростанция Люлин",
+  "latin": "Lyulin metro station",
+  "old": "Хипермаркет Била"
+ },
+ {
+  "page": 7,
+  "code": "1048",
+  "station": "Западен парк",
+  "letter": "A",
+  "digit": "5",
+  "name": "метростанция Западен парк",
+  "latin": "Zapaden park metro station",
+  "old": "Метростанция Западен парк"
+ },
+ {
+  "page": 7,
+  "code": "1049",
+  "station": "Западен парк",
+  "letter": "B",
+  "digit": "4",
+  "name": "метростанция Западен парк",
+  "latin": "Zapaden park metro station",
+  "old": "Метростанция Западен парк"
+ },
+ {
+  "page": 7,
+  "code": "2419",
+  "station": "Западен парк",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Западен парк",
+  "latin": "Zapaden park metro station",
+  "old": "бул. Царица Йоанна"
+ },
+ {
+  "page": 7,
+  "code": "2418",
+  "station": "Западен парк",
+  "letter": "D",
+  "digit": "3",
+  "name": "метростанция Западен парк",
+  "latin": "Zapaden park metro station",
+  "old": "бул. Царица Йоанна"
+ },
+ {
+  "page": 7,
+  "code": "6461",
+  "station": "Западен парк",
+  "letter": "E",
+  "digit": "1",
+  "name": "метростанция Западен парк",
+  "latin": "Zapaden park metro station",
+  "old": "бул. Д-р Петър Дертлиев"
+ },
+ {
+  "page": 7,
+  "code": "6452",
+  "station": "Западен парк",
+  "letter": "F",
+  "digit": "4",
+  "name": "метростанция Западен парк",
+  "latin": "Zapaden park metro station",
+  "old": "бул. Д-р Петър Дертлиев"
+ },
+ {
+  "page": 7,
+  "code": "2572",
+  "station": "Вардар",
+  "letter": "A",
+  "digit": "6",
+  "name": "метростанция Вардар",
+  "latin": "Vardar metro station",
+  "old": "Метростанция Вардар"
+ },
+ {
+  "page": 7,
+  "code": "1047",
+  "station": "Вардар",
+  "letter": "B",
+  "digit": "1",
+  "name": "метростанция Вардар",
+  "latin": "Vardar metro station",
+  "old": "Метростанция Вардар"
+ },
+ {
+  "page": 7,
+  "code": "1044",
+  "station": "Вардар",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Вардар",
+  "latin": "Vardar metro station",
+  "old": "Метростанция Вардар"
+ },
+ {
+  "page": 7,
+  "code": "1045",
+  "station": "Вардар",
+  "letter": "D",
+  "digit": "4",
+  "name": "метростанция Вардар",
+  "latin": "Vardar metro station",
+  "old": "Метростанция Вардар"
+ },
+ {
+  "page": 8,
+  "code": "1046",
+  "station": "Вардар",
+  "letter": "E",
+  "digit": "5",
+  "name": "метростанция Вардар",
+  "latin": "Vardar metro station",
+  "old": "Вардар"
+ },
+ {
+  "page": 8,
+  "code": "6158",
+  "station": "Вардар",
+  "letter": "F",
+  "digit": "7",
+  "name": "метростанция Вардар",
+  "latin": "Vardar metro station",
+  "old": "Метростанция Вардар"
+ },
+ {
+  "page": 8,
+  "code": "6453",
+  "station": "Вардар",
+  "letter": "G",
+  "digit": "3",
+  "name": "метростанция Вардар",
+  "latin": "Vardar metro station",
+  "old": "Метростанция Вардар"
+ },
+ {
+  "page": 8,
+  "code": "1050",
+  "station": "Константин Величков",
+  "letter": "A",
+  "digit": "3",
+  "name": "метростанция Константин Величков",
+  "latin": "Konstantin Velichkov metro station",
+  "old": "Метростанция Константин Величков"
+ },
+ {
+  "page": 8,
+  "code": "1051",
+  "station": "Константин Величков",
+  "letter": "B",
+  "digit": "4",
+  "name": "метростанция Константин Величков",
+  "latin": "Konstantin Velichkov metro station",
+  "old": "Метростанция Константин Величков"
+ },
+ {
+  "page": 8,
+  "code": "0097",
+  "station": "Константин Величков",
+  "letter": "I",
+  "digit": "1",
+  "name": "метростанция Константин Величков",
+  "latin": "Konstantin Velichkov metro station",
+  "old": "бул. Константин Величков"
+ },
+ {
+  "page": 8,
+  "code": "0098",
+  "station": "Константин Величков",
+  "letter": "J",
+  "digit": "2",
+  "name": "метростанция Константин Величков",
+  "latin": "Konstantin Velichkov metro station",
+  "old": "бул. Константин Величков"
+ },
+ {
+  "page": 8,
+  "code": "0326",
+  "station": "Константин Величков",
+  "letter": "C",
+  "digit": "",
+  "name": "парк Европа",
+  "latin": "Europa park",
+  "old": "бул. Константин Величков"
+ },
+ {
+  "page": 8,
+  "code": "0327",
+  "station": "Константин Величков",
+  "letter": "D",
+  "digit": "",
+  "name": "парк Европа",
+  "latin": "Europa park",
+  "old": "бул. Константин Величков"
+ },
+ {
+  "page": 8,
+  "code": "1927",
+  "station": "Константин Величков",
+  "letter": "E",
+  "digit": "",
+  "name": "пазар Димитър Петков",
+  "latin": "Dimitar Petkov market",
+  "old": "ул. Димитър Петков"
+ },
+ {
+  "page": 8,
+  "code": "1928",
+  "station": "Константин Величков",
+  "letter": "F",
+  "digit": "",
+  "name": "пазар Димитър Петков",
+  "latin": "Dimitar Petkov market",
+  "old": "ул. Димитър Петков"
+ },
+ {
+  "page": 8,
+  "code": "0095",
+  "station": "Константин Величков",
+  "letter": "G",
+  "digit": "",
+  "name": "ул. Димитър Петков",
+  "latin": "Dimitar Petkov St",
+  "old": "ул. Димитър Петков"
+ },
+ {
+  "page": 8,
+  "code": "0096",
+  "station": "Константин Величков",
+  "letter": "H",
+  "digit": "",
+  "name": "ул. Димитър Петков",
+  "latin": "Dimitat Petkov St",
+  "old": "ул. Димитър Петков"
+ },
+ {
+  "page": 8,
+  "code": "2111",
+  "station": "Опълченска",
+  "letter": "A",
+  "digit": "4",
+  "name": "храм Св. Николай Софийски",
+  "latin": "Sveti Nikolay Sofiyski Church",
+  "old": "ул. Пиротска"
+ },
+ {
+  "page": 8,
+  "code": "2114",
+  "station": "Опълченска",
+  "letter": "B",
+  "digit": "1",
+  "name": "храм Св. Николай Софийски",
+  "latin": "Sveti Nikolay Sofiyski Church",
+  "old": "ул. Пиротска"
+ },
+ {
+  "page": 8,
+  "code": "2083",
+  "station": "Опълченска",
+  "letter": "C",
+  "digit": "2",
+  "name": "храм Св. Николай Софийски",
+  "latin": "Sveti Nikolay Sofiyski Church",
+  "old": "ул. Опълченска"
+ },
+ {
+  "page": 8,
+  "code": "2086",
+  "station": "Опълченска",
+  "letter": "D",
+  "digit": "3",
+  "name": "храм Св. Николай Софийски",
+  "latin": "Sveti Nikolay Sofiyski Church",
+  "old": "ул. Опълченска"
+ },
+ {
+  "page": 8,
+  "code": "0284",
+  "station": "Опълченска",
+  "letter": "E",
+  "digit": "4",
+  "name": "метростанция Опълченска",
+  "latin": "Opalchenska metro station",
+  "old": "бул. Ал. Стамболийски"
+ },
+ {
+  "page": 8,
+  "code": "0283",
+  "station": "Опълченска",
+  "letter": "F",
+  "digit": "6",
+  "name": "метростанция Опълченска",
+  "latin": "Opalchenska metro station",
+  "old": "бул. Ал. Стамболийски"
+ },
+ {
+  "page": 8,
+  "code": "2085",
+  "station": "Опълченска",
+  "letter": "G",
+  "digit": "5",
+  "name": "метростанция Опълченска",
+  "latin": "Opalchenska metro station",
+  "old": "ул. Опълченска"
+ },
+ {
+  "page": 8,
+  "code": "2084",
+  "station": "Опълченска",
+  "letter": "H",
+  "digit": "7",
+  "name": "метростанция Опълченска",
+  "latin": "Opalchenska metro station",
+  "old": "ул. Опълченска"
+ },
+ {
+  "page": 8,
+  "code": "1058",
+  "station": "Опълченска",
+  "letter": "I",
+  "digit": "3",
+  "name": "метростанция Опълченска",
+  "latin": "Opalchenska metro station",
+  "old": "метростанция Опълченска"
+ },
+ {
+  "page": 8,
+  "code": "6407",
+  "station": "Опълченска",
+  "letter": "J",
+  "digit": "1",
+  "name": "метростанция Опълченска",
+  "latin": "Opalchenska metro station",
+  "old": "ул. Опълченска"
+ },
+ {
+  "page": 8,
+  "code": "2085",
+  "station": "Опълченска",
+  "letter": "K",
+  "digit": "2",
+  "name": "метростанция Опълченска",
+  "latin": "Opalchenska metro station",
+  "old": "ул. Опълченска"
+ },
+ {
+  "page": 8,
+  "code": "2337",
+  "station": "Сердика / Сердика II",
+  "letter": "A",
+  "digit": "1",
+  "name": "Централни хали",
+  "latin": "Central Market Hall",
+  "old": "Централни хали"
+ },
+ {
+  "page": 8,
+  "code": "2336",
+  "station": "Сердика / Сердика II",
+  "letter": "B",
+  "digit": "4",
+  "name": "Централни хали",
+  "latin": "Central Market Hall",
+  "old": "Централни хали"
+ },
+ {
+  "page": 8,
+  "code": "2335",
+  "station": "Сердика / Сердика II",
+  "letter": "C",
+  "digit": "2",
+  "name": "Централни хали",
+  "latin": "Central Market Hall",
+  "old": "Централни хали"
+ },
+ {
+  "page": 8,
+  "code": "2334",
+  "station": "Сердика / Сердика II",
+  "letter": "D",
+  "digit": "3",
+  "name": "Централни хали",
+  "latin": "Central Market Hall",
+  "old": "Централни хали"
+ },
+ {
+  "page": 8,
+  "code": "1073",
+  "station": "Сердика / Сердика II",
+  "letter": "E",
+  "digit": "",
+  "name": "Младежки театър",
+  "latin": "Mladezhki theatre",
+  "old": "Младежки театър"
+ },
+ {
+  "page": 8,
+  "code": "1074",
+  "station": "Сердика / Сердика II",
+  "letter": "F",
+  "digit": "",
+  "name": "Младежки театър",
+  "latin": "Mladezhki theatre",
+  "old": "Младежки театър"
+ },
+ {
+  "page": 8,
+  "code": "1308",
+  "station": "Сердика / Сердика II",
+  "letter": "G",
+  "digit": "",
+  "name": "пл. Св. Неделя",
+  "latin": "Sveta Nedelya Sq",
+  "old": "пл. Св. Неделя"
+ },
+ {
+  "page": 9,
+  "code": "1307",
+  "station": "Сердика / Сердика II",
+  "letter": "H",
+  "digit": "",
+  "name": "пл. Св. Неделя",
+  "latin": "Sveta Nedelya Sq",
+  "old": "пл. Св. Неделя"
+ },
+ {
+  "page": 9,
+  "code": "1720",
+  "station": "Сердика / Сердика II",
+  "letter": "I",
+  "digit": "",
+  "name": "Съдебна палата",
+  "latin": "Sabedna palata (Palace of Justice)",
+  "old": "Съдебна палата"
+ },
+ {
+  "page": 9,
+  "code": "6458",
+  "station": "Сердика / Сердика II",
+  "letter": "J",
+  "digit": "1",
+  "name": "пл. Княз Александър I",
+  "latin": "Knyaz Aleksandar I Sq",
+  "old": "пл. Княз Александър I"
+ },
+ {
+  "page": 9,
+  "code": "6436",
+  "station": "Сердика / Сердика II",
+  "letter": "K",
+  "digit": "2",
+  "name": "пл. Княз Александър I",
+  "latin": "Knyaz Aleksandar I Sq",
+  "old": "пл. Княз Александър I"
+ },
+ {
+  "page": 9,
+  "code": "6435",
+  "station": "Сердика / Сердика II",
+  "letter": "L",
+  "digit": "3",
+  "name": "пл. Княз Александър I",
+  "latin": "Knyaz Aleksandar I Sq",
+  "old": "пл. Княз Александър I"
+ },
+ {
+  "page": 9,
+  "code": "6455",
+  "station": "Сердика / Сердика II",
+  "letter": "M",
+  "digit": "4",
+  "name": "пл. Княз Александър I",
+  "latin": "Knyaz Aleksandar I Sq",
+  "old": "пл. Княз Александър I"
+ },
+ {
+  "page": 9,
+  "code": "6459",
+  "station": "Сердика / Сердика II",
+  "letter": "N",
+  "digit": "",
+  "name": "метростанция Сердика",
+  "latin": "Serdica metro station",
+  "old": "метростанция Сердика"
+ },
+ {
+  "page": 9,
+  "code": "6454",
+  "station": "Сердика / Сердика II",
+  "letter": "O",
+  "digit": "",
+  "name": "метростанция Сердика",
+  "latin": "Serdica metro station",
+  "old": "метростанция Сердика"
+ },
+ {
+  "page": 9,
+  "code": "1903",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "A",
+  "digit": "",
+  "name": "ул. Ген. Йосиф Гурко",
+  "latin": "General Yodis Gurko St",
+  "old": "ул. Ген. Йосиф Гурко"
+ },
+ {
+  "page": 9,
+  "code": "1902",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "B",
+  "digit": "",
+  "name": "ул. Ген. Йосиф Гурко",
+  "latin": "General Yodis Gurko St",
+  "old": "ул. Ген. Йосиф Гурко"
+ },
+ {
+  "page": 9,
+  "code": "2827",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "C",
+  "digit": "",
+  "name": "метростанция СУ Св. Климент Охридски",
+  "latin": "Sofia University Sveti Kliment Ohridski metro",
+  "old": "метростанция СУ Св. Климент Охридски"
+ },
+ {
+  "page": 9,
+  "code": "1700",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "G",
+  "digit": "",
+  "name": "метростанция СУ Св. Климент Охридски",
+  "latin": "Sofia University Sveti Kliment Ohridski metro",
+  "old": "метростанция СУ Св. Климент Охридски"
+ },
+ {
+  "page": 9,
+  "code": "1698",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "D",
+  "digit": "1",
+  "name": "Софийски университет \"Св.",
+  "latin": "Sofia University Sveti Kliment Ohridski",
+  "old": "Софийски университет \"Св."
+ },
+ {
+  "page": 9,
+  "code": "1699",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "E",
+  "digit": "2",
+  "name": "Софийски университет \"Св.",
+  "latin": "Sofia University Sveti Kliment Ohridski",
+  "old": "Софийски университет \"Св."
+ },
+ {
+  "page": 9,
+  "code": "1697",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "F",
+  "digit": "3",
+  "name": "Софийски университет \"Св.",
+  "latin": "Sofia University Sveti Kliment Ohridski",
+  "old": "Софийски университет \"Св."
+ },
+ {
+  "page": 9,
+  "code": "1289",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "H",
+  "digit": "4",
+  "name": "пл. Орлов мост",
+  "latin": "Orlov most Sq",
+  "old": "пл. Орлов мост"
+ },
+ {
+  "page": 9,
+  "code": "1290",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "I",
+  "digit": "1",
+  "name": "пл. Орлов мост",
+  "latin": "Orlov most Sq",
+  "old": "пл. Орлов мост"
+ },
+ {
+  "page": 9,
+  "code": "1287",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "J",
+  "digit": "3",
+  "name": "пл. Орлов мост",
+  "latin": "Orlov most Sq",
+  "old": "пл. Орлов мост"
+ },
+ {
+  "page": 9,
+  "code": "1288",
+  "station": "Софийски университет \"Св. Климент Охридски\" / Орлов мост",
+  "letter": "K",
+  "digit": "2",
+  "name": "пл. Орлов мост",
+  "latin": "Orlov most Sq",
+  "old": "пл. Орлов мост"
+ },
+ {
+  "page": 9,
+  "code": "1913",
+  "station": "Национален стадион \"Васил Левски\"",
+  "letter": "A",
+  "digit": "",
+  "name": "метростанция Национален стадион",
+  "latin": "Vasil Levski National Stadium metro station",
+  "old": "ул. Граф Игнатиев"
+ },
+ {
+  "page": 9,
+  "code": "1914",
+  "station": "Национален стадион \"Васил Левски\"",
+  "letter": "B",
+  "digit": "",
+  "name": "метростанция Национален стадион",
+  "latin": "Vasil Levski National Stadium metro station",
+  "old": "ул. Граф Игнатиев"
+ },
+ {
+  "page": 9,
+  "code": "0138",
+  "station": "Национален стадион \"Васил Левски\"",
+  "letter": "C",
+  "digit": "",
+  "name": "УАСГ",
+  "latin": "University of Architecture, Civil",
+  "old": "УАСГ"
+ },
+ {
+  "page": 9,
+  "code": "0139",
+  "station": "Национален стадион \"Васил Левски\"",
+  "letter": "D",
+  "digit": "",
+  "name": "УАСГ",
+  "latin": "University of Architecture, Civil",
+  "old": "ул. Граф Игнатиев"
+ },
+ {
+  "page": 9,
+  "code": "1109",
+  "station": "Фр. Жолио-Кюри",
+  "letter": "A",
+  "digit": "",
+  "name": "Автогара Юг",
+  "latin": "Yug Bus station",
+  "old": "СТЦ Интерпред"
+ },
+ {
+  "page": 9,
+  "code": "1112",
+  "station": "Фр. Жолио-Кюри",
+  "letter": "B",
+  "digit": "",
+  "name": "Автогара Юг",
+  "latin": "Yug Bus station",
+  "old": "СТЦ Интерпред"
+ },
+ {
+  "page": 9,
+  "code": "2882",
+  "station": "Фр. Жолио-Кюри",
+  "letter": "C",
+  "digit": "",
+  "name": "метростанция Фр. Жолио-Кюри",
+  "latin": "Frédéric Joliot-Curie metro station",
+  "old": "метростанция Фр. Жолио-Кюри"
+ },
+ {
+  "page": 9,
+  "code": "2542",
+  "station": "Г. М. Димитров",
+  "letter": "A",
+  "digit": "",
+  "name": "метростанция Г. М. Димитров",
+  "latin": "G. M. Dimitrov metro station",
+  "old": "НСБАЛ ПО ОНКОЛОГИЯ"
+ },
+ {
+  "page": 9,
+  "code": "2679",
+  "station": "Г. М. Димитров",
+  "letter": "B",
+  "digit": "",
+  "name": "метростанция Г. М. Димитров",
+  "latin": "G. M. Dimitrov metro station",
+  "old": "метростанция Г. М. Димитров"
+ },
+ {
+  "page": 9,
+  "code": "0764",
+  "station": "Г. М. Димитров",
+  "letter": "C",
+  "digit": "",
+  "name": "Онкологична болница",
+  "latin": "Oncology Hospital",
+  "old": "НСБАЛ ПО ОНКОЛОГИЯ"
+ },
+ {
+  "page": 9,
+  "code": "0761",
+  "station": "Г. М. Димитров",
+  "letter": "D",
+  "digit": "",
+  "name": "Онкологична болница",
+  "latin": "Oncology Hospital",
+  "old": "НСБАЛ ПО ОНКОЛОГИЯ"
+ },
+ {
+  "page": 10,
+  "code": "2471",
+  "station": "Младост I",
+  "letter": "A",
+  "digit": "4",
+  "name": "метростанция Младост I",
+  "latin": "Mladost I metro station",
+  "old": "ул. Йерусалим"
+ },
+ {
+  "page": 10,
+  "code": "0447",
+  "station": "Младост I",
+  "letter": "B",
+  "digit": "1",
+  "name": "метростанция Младост I",
+  "latin": "Mladost I metro station",
+  "old": "ул. Йерусалим"
+ },
+ {
+  "page": 10,
+  "code": "0969",
+  "station": "Младост I",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Младост I",
+  "latin": "Mladost I metro station",
+  "old": "пазара Младост I"
+ },
+ {
+  "page": 10,
+  "code": "0968",
+  "station": "Младост I",
+  "letter": "D",
+  "digit": "3",
+  "name": "метростанция Младост I",
+  "latin": "Mladost I metro station",
+  "old": "пазара Младост I"
+ },
+ {
+  "page": 10,
+  "code": "0234",
+  "station": "Александър Малинов",
+  "letter": "A",
+  "digit": "2",
+  "name": "метростанция Александър Малинов",
+  "latin": "Aleksandar Malinov metro station",
+  "old": "метростанция Александър Малинов"
+ },
+ {
+  "page": 10,
+  "code": "0233",
+  "station": "Александър Малинов",
+  "letter": "B",
+  "digit": "1",
+  "name": "метростанция Александър Малинов",
+  "latin": "Aleksandar Malinov metro station",
+  "old": "метростанция Александър Малинов"
+ },
+ {
+  "page": 10,
+  "code": "0170",
+  "station": "Александър Малинов",
+  "letter": "C",
+  "digit": "3",
+  "name": "метростанция Александър Малинов",
+  "latin": "Aleksandar Malinov metro station",
+  "old": "метростанция Александър Малинов"
+ },
+ {
+  "page": 10,
+  "code": "2742",
+  "station": "Александър Малинов",
+  "letter": "D",
+  "digit": "5",
+  "name": "метростанция Александър Малинов",
+  "latin": "Aleksandar Malinov metro station",
+  "old": "метростанция Александър Малинов"
+ },
+ {
+  "page": 10,
+  "code": "0169",
+  "station": "Александър Малинов",
+  "letter": "E",
+  "digit": "4",
+  "name": "метростанция Александър Малинов",
+  "latin": "Aleksandar Malinov metro station",
+  "old": "метростанция Александър Малинов"
+ },
+ {
+  "page": 10,
+  "code": "1016",
+  "station": "Интер Експо Център - Цариградско шосе",
+  "letter": "A",
+  "digit": "",
+  "name": "метростанция Интер Експо Център -",
+  "latin": "Inter Expo Centre - Tsarigradsko shose",
+  "old": "метростанция Интер Експо Център -"
+ },
+ {
+  "page": 10,
+  "code": "1017",
+  "station": "Интер Експо Център - Цариградско шосе",
+  "letter": "B",
+  "digit": "",
+  "name": "метростанция Интер Експо Център -",
+  "latin": "Inter Expo Centre - Tsarigradsko shose",
+  "old": "метростанция Интер Експо Център -"
+ },
+ {
+  "page": 10,
+  "code": "1919",
+  "station": "акад. Александър Теодоров-Балан",
+  "letter": "A",
+  "digit": "4",
+  "name": "метростанция акад. Александър Теодоров-",
+  "latin": "akademik Aleksandar Teodorov-Balan metro",
+  "old": "метростанция акад. Александър Теодоров-"
+ },
+ {
+  "page": 10,
+  "code": "0157",
+  "station": "акад. Александър Теодоров-Балан",
+  "letter": "B",
+  "digit": "5",
+  "name": "метростанция акад. Александър Теодоров-",
+  "latin": "akademik Aleksandar Teodorov-Balan metro",
+  "old": "бл. ж.к. Младост 205 II"
+ },
+ {
+  "page": 10,
+  "code": "1918",
+  "station": "акад. Александър Теодоров-Балан",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция акад. Александър Теодоров-",
+  "latin": "akademik Aleksandar Teodorov-Balan metro",
+  "old": "метростанция акад. Александър Теодоров-"
+ },
+ {
+  "page": 10,
+  "code": "1917",
+  "station": "акад. Александър Теодоров-Балан",
+  "letter": "D",
+  "digit": "1",
+  "name": "метростанция акад. Александър Теодоров-",
+  "latin": "akademik Aleksandar Teodorov-Balan metro",
+  "old": "метростанция акад. Александър Теодоров-"
+ },
+ {
+  "page": 10,
+  "code": "2752",
+  "station": "акад. Александър Теодоров-Балан",
+  "letter": "E",
+  "digit": "3",
+  "name": "метростанция акад. Александър Теодоров-",
+  "latin": "akademik Aleksandar Teodorov-Balan metro",
+  "old": "метростанция акад. Александър Теодоров-"
+ },
+ {
+  "page": 10,
+  "code": "0236",
+  "station": "Дружба",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция Дружба",
+  "latin": "Druzhba metro station",
+  "old": "метростанция Дружба"
+ },
+ {
+  "page": 10,
+  "code": "0235",
+  "station": "Дружба",
+  "letter": "B",
+  "digit": "2",
+  "name": "метростанция Дружба",
+  "latin": "Druzhba metro station",
+  "old": "метростанция Дружба"
+ },
+ {
+  "page": 10,
+  "code": "2740",
+  "station": "Дружба",
+  "letter": "C",
+  "digit": "3",
+  "name": "метростанция Дружба",
+  "latin": "Druzhba metro station",
+  "old": "метростанция Дружба"
+ },
+ {
+  "page": 10,
+  "code": "2739",
+  "station": "Дружба",
+  "letter": "D",
+  "digit": "4",
+  "name": "метростанция Дружба",
+  "latin": "Druzhba metro station",
+  "old": "метростанция Дружба"
+ },
+ {
+  "page": 10,
+  "code": "2373",
+  "station": "Бизнес парк",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция Бизнес парк",
+  "latin": "Business Park metro station",
+  "old": "метростанция Бизнес парк"
+ },
+ {
+  "page": 10,
+  "code": "2490",
+  "station": "Бизнес парк",
+  "letter": "B",
+  "digit": "4",
+  "name": "метростанция Бизнес парк",
+  "latin": "Business Park metro station",
+  "old": "метростанция Бизнес парк"
+ },
+ {
+  "page": 10,
+  "code": "2374",
+  "station": "Бизнес парк",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Бизнес парк",
+  "latin": "Business Park metro station",
+  "old": "метростанция Бизнес парк"
+ },
+ {
+  "page": 10,
+  "code": "2491",
+  "station": "Бизнес парк",
+  "letter": "F",
+  "digit": "3",
+  "name": "метростанция Бизнес парк",
+  "latin": "Business Park metro station",
+  "old": "метростанция Бизнес парк"
+ },
+ {
+  "page": 10,
+  "code": "0220",
+  "station": "Бизнес парк",
+  "letter": "D",
+  "digit": "",
+  "name": "ул. Самара",
+  "latin": "Samara St",
+  "old": "бл. ж.к. Младост 437 IV"
+ },
+ {
+  "page": 10,
+  "code": "0219",
+  "station": "Бизнес парк",
+  "letter": "E",
+  "digit": "",
+  "name": "ул. Самара",
+  "latin": "Samara St",
+  "old": "бл. ж.к. Младост 437 IV"
+ },
+ {
+  "page": 10,
+  "code": "0175",
+  "station": "Бизнес парк",
+  "letter": "G",
+  "digit": "",
+  "name": "Бизнес парк София",
+  "latin": "Business Park Sofia",
+  "old": "Бизнес парк София"
+ },
+ {
+  "page": 10,
+  "code": "0176",
+  "station": "Бизнес парк",
+  "letter": "H",
+  "digit": "",
+  "name": "Бизнес парк София",
+  "latin": "Business Park Sofia",
+  "old": "Бизнес парк София"
+ },
+ {
+  "page": 10,
+  "code": "0177",
+  "station": "Искърско шосе",
+  "letter": "A",
+  "digit": "2",
+  "name": "метростанция Искърско шосе",
+  "latin": "Iskarsko shose metro station",
+  "old": "бул. Кръстьо Пастухов"
+ },
+ {
+  "page": 10,
+  "code": "0178",
+  "station": "Искърско шосе",
+  "letter": "B",
+  "digit": "1",
+  "name": "метростанция Искърско шосе",
+  "latin": "Iskarsko shose metro station",
+  "old": "бул. Кръстьо Пастухов"
+ },
+ {
+  "page": 11,
+  "code": "0179",
+  "station": "Искърско шосе",
+  "letter": "C",
+  "digit": "5",
+  "name": "метростанция Искърско шосе",
+  "latin": "Iskarsko shose metro station",
+  "old": "бул. Кръстьо Пастухов"
+ },
+ {
+  "page": 11,
+  "code": "0180",
+  "station": "Искърско шосе",
+  "letter": "D",
+  "digit": "4",
+  "name": "метростанция Искърско шосе",
+  "latin": "Iskarsko shose metro station",
+  "old": "бул. Кръстьо Пастухов"
+ },
+ {
+  "page": 11,
+  "code": "0181",
+  "station": "Искърско шосе",
+  "letter": "E",
+  "digit": "3",
+  "name": "метростанция Искърско шосе",
+  "latin": "Iskarsko shose metro station",
+  "old": "бул. Кръстьо Пастухов"
+ },
+ {
+  "page": 11,
+  "code": "2741",
+  "station": "Софийска Света гора",
+  "letter": "A",
+  "digit": "",
+  "name": "метростанция Софийска Света гора",
+  "latin": "Sofiyska Sveta gora metro station",
+  "old": "метростанция Софийска Света гора"
+ },
+ {
+  "page": 11,
+  "code": "2790",
+  "station": "Софийска Света гора",
+  "letter": "B",
+  "digit": "",
+  "name": "метростанция Софийска Света гора",
+  "latin": "Sofiyska Sveta gora metro station",
+  "old": "метростанция Софийска Света гора"
+ },
+ {
+  "page": 11,
+  "code": "2454",
+  "station": "Летище София",
+  "letter": "A",
+  "digit": "",
+  "name": "Летище София Терминал 2 -",
+  "latin": "Sofia Airport Terminal 2 Departures",
+  "old": "Летище София Терминал 2"
+ },
+ {
+  "page": 11,
+  "code": "2455",
+  "station": "Летище София",
+  "letter": "B",
+  "digit": "",
+  "name": "Летище София Терминал 2 -",
+  "latin": "Sofia Airport Terminal 2 Arrivals",
+  "old": "Летище София Терминал 2"
+ },
+ {
+  "page": 11,
+  "code": "2659",
+  "station": "Ломско шосе",
+  "letter": "A",
+  "digit": "",
+  "name": "метростанция Ломско шосе",
+  "latin": "Lomsko shose metro station",
+  "old": "метростанция Ломско шосе"
+ },
+ {
+  "page": 11,
+  "code": "2660",
+  "station": "Ломско шосе",
+  "letter": "B",
+  "digit": "",
+  "name": "метростанция Ломско шосе",
+  "latin": "Lomsko shose metro station",
+  "old": "метростанция Ломско шосе"
+ },
+ {
+  "page": 11,
+  "code": "6215",
+  "station": "Бели Дунав",
+  "letter": "A",
+  "digit": "5",
+  "name": "метростанция Бели Дунав",
+  "latin": "метростанция Бели Дунав",
+  "old": "бул. Ломско шосе"
+ },
+ {
+  "page": 11,
+  "code": "0333",
+  "station": "Бели Дунав",
+  "letter": "B",
+  "digit": "1",
+  "name": "метростанция Бели Дунав",
+  "latin": "метростанция Бели Дунав",
+  "old": "бул. Ломско шосе"
+ },
+ {
+  "page": 11,
+  "code": "2576",
+  "station": "Бели Дунав",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Бели Дунав",
+  "latin": "метростанция Бели Дунав",
+  "old": "бул. Ломско шосе"
+ },
+ {
+  "page": 11,
+  "code": "0330",
+  "station": "Бели Дунав",
+  "letter": "D",
+  "digit": "7",
+  "name": "метростанция Бели Дунав",
+  "latin": "метростанция Бели Дунав",
+  "old": "бул. Ломско шосе"
+ },
+ {
+  "page": 11,
+  "code": "0334",
+  "station": "Бели Дунав",
+  "letter": "E",
+  "digit": "6",
+  "name": "метростанция Бели Дунав",
+  "latin": "метростанция Бели Дунав",
+  "old": "бул. Ломско шосе"
+ },
+ {
+  "page": 11,
+  "code": "6707",
+  "station": "Бели Дунав",
+  "letter": "F",
+  "digit": "4",
+  "name": "метростанция Бели Дунав",
+  "latin": "метростанция Бели Дунав",
+  "old": "бул. Ломско шосе"
+ },
+ {
+  "page": 11,
+  "code": "6708",
+  "station": "Бели Дунав",
+  "letter": "G",
+  "digit": "3",
+  "name": "метростанция Бели Дунав",
+  "latin": "метростанция Бели Дунав",
+  "old": "бул. Ломско шосе"
+ },
+ {
+  "page": 11,
+  "code": "2299",
+  "station": "Надежда",
+  "letter": "A",
+  "digit": "",
+  "name": "метростанция Надежда",
+  "latin": "Nadezhda metro station",
+  "old": "Търговски к-с Надежда"
+ },
+ {
+  "page": 11,
+  "code": "2298",
+  "station": "Надежда",
+  "letter": "B",
+  "digit": "",
+  "name": "метростанция Надежда",
+  "latin": "Nadezhda metro station",
+  "old": "Търговски к-с Надежда"
+ },
+ {
+  "page": 11,
+  "code": "2662",
+  "station": "Хан Кубрат",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция Хан Кубрат",
+  "latin": "Han Kubrat metro station",
+  "old": "метростанция Хан Кубрат"
+ },
+ {
+  "page": 11,
+  "code": "2661",
+  "station": "Хан Кубрат",
+  "letter": "B",
+  "digit": "3",
+  "name": "метростанция Хан Кубрат",
+  "latin": "Han Kubrat metro station",
+  "old": "метростанция Хан Кубрат"
+ },
+ {
+  "page": 11,
+  "code": "2477",
+  "station": "Хан Кубрат",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Хан Кубрат",
+  "latin": "Han Kubrat metro station",
+  "old": "метростанция Хан Кубрат"
+ },
+ {
+  "page": 11,
+  "code": "1114",
+  "station": "Княгиня Мария Луиза",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция Княгиня Мария Луиза",
+  "latin": "Knyginya Maria Luiza metro station",
+  "old": "надлез Надежда"
+ },
+ {
+  "page": 11,
+  "code": "6430",
+  "station": "Княгиня Мария Луиза",
+  "letter": "B",
+  "digit": "5",
+  "name": "метростанция Княгиня Мария Луиза",
+  "latin": "Knyginya Maria Luiza metro station",
+  "old": "метростанция Княгиня Мария Луиза"
+ },
+ {
+  "page": 11,
+  "code": "1113",
+  "station": "Княгиня Мария Луиза",
+  "letter": "C",
+  "digit": "6",
+  "name": "метростанция Княгиня Мария Луиза",
+  "latin": "Knyginya Maria Luiza metro station",
+  "old": "надлез Надежда"
+ },
+ {
+  "page": 11,
+  "code": "1256",
+  "station": "Княгиня Мария Луиза",
+  "letter": "D",
+  "digit": "3",
+  "name": "Пета градска болница",
+  "latin": "Fifth Municipal Hospital",
+  "old": "Пета градска болница"
+ },
+ {
+  "page": 11,
+  "code": "1255",
+  "station": "Княгиня Мария Луиза",
+  "letter": "E",
+  "digit": "1",
+  "name": "Пета градска болница",
+  "latin": "Fifth Municipal Hospital",
+  "old": "Пета градска болница"
+ },
+ {
+  "page": 11,
+  "code": "1254",
+  "station": "Княгиня Мария Луиза",
+  "letter": "F",
+  "digit": "2",
+  "name": "Пета градска болница",
+  "latin": "Fifth Municipal Hospital",
+  "old": "Пета градска болница"
+ },
+ {
+  "page": 11,
+  "code": "2080",
+  "station": "Княгиня Мария Луиза",
+  "letter": "G",
+  "digit": "1",
+  "name": "бул. Княгиня Мария Луиза",
+  "latin": "Knyginya Maria Luiza Blvd",
+  "old": "ул. Опълченска"
+ },
+ {
+  "page": 11,
+  "code": "2079",
+  "station": "Княгиня Мария Луиза",
+  "letter": "H",
+  "digit": "2",
+  "name": "бул. Княгиня Мария Луиза",
+  "latin": "Knyginya Maria Luiza Blvd",
+  "old": "ул. Опълченска"
+ },
+ {
+  "page": 11,
+  "code": "0324",
+  "station": "Княгиня Мария Луиза",
+  "letter": "I",
+  "digit": "4",
+  "name": "бул. Княгиня Мария Луиза",
+  "latin": "Knyginya Maria Luiza Blvd",
+  "old": "бул. Княгиня Мария Луиза"
+ },
+ {
+  "page": 11,
+  "code": "0323",
+  "station": "Княгиня Мария Луиза",
+  "letter": "J",
+  "digit": "3",
+  "name": "бул. Княгиня Мария Луиза",
+  "latin": "Knyginya Maria Luiza Blvd",
+  "old": "бул. Княгиня Мария Луиза"
+ },
+ {
+  "page": 12,
+  "code": "1333",
+  "station": "Централна жп гара",
+  "letter": "A",
+  "digit": "5",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "6220",
+  "station": "Централна жп гара",
+  "letter": "B",
+  "digit": "6",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "1328",
+  "station": "Централна жп гара",
+  "letter": "C",
+  "digit": "9",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "1330",
+  "station": "Централна жп гара",
+  "letter": "D",
+  "digit": "7",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "1331",
+  "station": "Централна жп гара",
+  "letter": "E",
+  "digit": "8",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "1332",
+  "station": "Централна жп гара",
+  "letter": "F",
+  "digit": "4",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "1329",
+  "station": "Централна жп гара",
+  "letter": "G",
+  "digit": "3",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "1327",
+  "station": "Централна жп гара",
+  "letter": "H",
+  "digit": "2",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "2830",
+  "station": "Централна жп гара",
+  "letter": "I",
+  "digit": "10",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "2829",
+  "station": "Централна жп гара",
+  "letter": "J",
+  "digit": "1",
+  "name": "Централна гара",
+  "latin": "Central Railway Station",
+  "old": "Централна гара"
+ },
+ {
+  "page": 12,
+  "code": "2665",
+  "station": "Централна жп гара",
+  "letter": "K",
+  "digit": "",
+  "name": "Централна автогара",
+  "latin": "Central Bus Station",
+  "old": "Централна автогара"
+ },
+ {
+  "page": 12,
+  "code": "1275",
+  "station": "Лъвов мост",
+  "letter": "A",
+  "digit": "",
+  "name": "пл. Лъвов мост",
+  "latin": "Lavov most Sq",
+  "old": "пл. Лъвов мост"
+ },
+ {
+  "page": 12,
+  "code": "1278",
+  "station": "Лъвов мост",
+  "letter": "B",
+  "digit": "",
+  "name": "пл. Лъвов мост",
+  "latin": "Lavov most Sq",
+  "old": "пл. Лъвов мост"
+ },
+ {
+  "page": 12,
+  "code": "1998",
+  "station": "Лъвов мост",
+  "letter": "C",
+  "digit": "",
+  "name": "пл. Лъвов мост",
+  "latin": "Lavov most Sq",
+  "old": "ул. Княз Борис I"
+ },
+ {
+  "page": 12,
+  "code": "1999",
+  "station": "Лъвов мост",
+  "letter": "D",
+  "digit": "",
+  "name": "пл. Лъвов мост",
+  "latin": "Lavov most Sq",
+  "old": "ул. Княз Борис I"
+ },
+ {
+  "page": 12,
+  "code": "1277",
+  "station": "Лъвов мост",
+  "letter": "E",
+  "digit": "",
+  "name": "пл. Лъвов мост",
+  "latin": "Lavov most Sq",
+  "old": "пл. Лъвов мост"
+ },
+ {
+  "page": 12,
+  "code": "1276",
+  "station": "Лъвов мост",
+  "letter": "F",
+  "digit": "",
+  "name": "пл. Лъвов мост",
+  "latin": "Lavov most Sq",
+  "old": "пл. Лъвов мост"
+ },
+ {
+  "page": 12,
+  "code": "1136",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "A",
+  "digit": "1",
+  "name": "Национален дворец на културата",
+  "latin": "National Palace of Culture",
+  "old": "Национален дворец на културата"
+ },
+ {
+  "page": 12,
+  "code": "1139",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "B",
+  "digit": "2",
+  "name": "Национален дворец на културата",
+  "latin": "National Palace of Culture",
+  "old": "Национален дворец на културата"
+ },
+ {
+  "page": 12,
+  "code": "1134",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "C",
+  "digit": "3",
+  "name": "Национален дворец на културата",
+  "latin": "National Palace of Culture",
+  "old": "Национален дворец на културата"
+ },
+ {
+  "page": 12,
+  "code": "1135",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "D",
+  "digit": "4",
+  "name": "Национален дворец на културата",
+  "latin": "National Palace of Culture",
+  "old": "Национален дворец на културата"
+ },
+ {
+  "page": 12,
+  "code": "0362",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "E",
+  "digit": "1",
+  "name": "Петте кьошета",
+  "latin": "Pette kiosheta",
+  "old": "бул. Прага"
+ },
+ {
+  "page": 12,
+  "code": "0363",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "F",
+  "digit": "2",
+  "name": "Петте кьошета",
+  "latin": "Pette kiosheta",
+  "old": "бул. Прага"
+ },
+ {
+  "page": 12,
+  "code": "0364",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "G",
+  "digit": "3",
+  "name": "Петте кьошета",
+  "latin": "Pette kiosheta",
+  "old": "бул. Прага"
+ },
+ {
+  "page": 12,
+  "code": "0365",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "H",
+  "digit": "4",
+  "name": "Петте кьошета",
+  "latin": "Pette kiosheta",
+  "old": "бул. Прага"
+ },
+ {
+  "page": 12,
+  "code": "6411",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "I",
+  "digit": "6",
+  "name": "Петте кьошета",
+  "latin": "Pette kiosheta",
+  "old": "бул. Прага"
+ },
+ {
+  "page": 12,
+  "code": "0366",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "K",
+  "digit": "5",
+  "name": "Петте кьошета",
+  "latin": "Pette kiosheta",
+  "old": "бул. Прага"
+ },
+ {
+  "page": 12,
+  "code": "6331",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "L",
+  "digit": "",
+  "name": "бул. Проф. Фритьоф Нансен",
+  "latin": "Prof. Fridtjof Nansen Blvd",
+  "old": "бул. Проф. Фритьоф Нансен"
+ },
+ {
+  "page": 12,
+  "code": "0396",
+  "station": "Национален дворец на културата / Национален дворец на културата II",
+  "letter": "M",
+  "digit": "",
+  "name": "бул. Проф. Фритьоф Нансен",
+  "latin": "Prof. Fridtjof Nansen Blvd",
+  "old": "хотел Хилтън"
+ },
+ {
+  "page": 12,
+  "code": "2330",
+  "station": "Европейски съюз",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция Европейски съюз",
+  "latin": "European Union metro station",
+  "old": "хотел Хемус"
+ },
+ {
+  "page": 12,
+  "code": "2329",
+  "station": "Европейски съюз",
+  "letter": "B",
+  "digit": "2",
+  "name": "метростанция Европейски съюз",
+  "latin": "European Union metro station",
+  "old": "хотел Хемус"
+ },
+ {
+  "page": 13,
+  "code": "1322",
+  "station": "Европейски съюз",
+  "letter": "C",
+  "digit": "3",
+  "name": "метростанция Европейски съюз",
+  "latin": "European Union metro station",
+  "old": "хотел Хемус"
+ },
+ {
+  "page": 13,
+  "code": "1324",
+  "station": "Европейски съюз",
+  "letter": "D",
+  "digit": "4",
+  "name": "метростанция Европейски съюз",
+  "latin": "European Union metro station",
+  "old": "хотел Хемус"
+ },
+ {
+  "page": 13,
+  "code": "1325",
+  "station": "Европейски съюз",
+  "letter": "E",
+  "digit": "5",
+  "name": "метростанция Европейски съюз",
+  "latin": "European Union metro station",
+  "old": "хотел Хемус"
+ },
+ {
+  "page": 13,
+  "code": "0922",
+  "station": "Джеймс Баучер",
+  "letter": "A",
+  "digit": "",
+  "name": "метростанция Джеймс Баучер",
+  "latin": "James Bourchier metro station",
+  "old": "Читалище Пенчо П. Славейков 1912"
+ },
+ {
+  "page": 13,
+  "code": "0923",
+  "station": "Джеймс Баучер",
+  "letter": "B",
+  "digit": "",
+  "name": "метростанция Джеймс Баучер",
+  "latin": "James Bourchier metro station",
+  "old": "Читалище Пенчо П. Славейков 1913"
+ },
+ {
+  "page": 13,
+  "code": "2039",
+  "station": "Джеймс Баучер",
+  "letter": "C",
+  "digit": "",
+  "name": "ул. Люботрън",
+  "latin": "Lyubotran St",
+  "old": "ул. Люботрън"
+ },
+ {
+  "page": 13,
+  "code": "2038",
+  "station": "Джеймс Баучер",
+  "letter": "D",
+  "digit": "",
+  "name": "ул. Люботрън",
+  "latin": "Lyubotran St",
+  "old": "ул. Люботрън"
+ },
+ {
+  "page": 13,
+  "code": "2654",
+  "station": "Витоша",
+  "letter": "A",
+  "digit": "9",
+  "name": "метростанция Витоша",
+  "latin": "VItosha metro station",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "2860",
+  "station": "Витоша",
+  "letter": "B",
+  "digit": "1",
+  "name": "метростанция Витоша",
+  "latin": "VItosha metro station",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "0910",
+  "station": "Витоша",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Витоша",
+  "latin": "VItosha metro station",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "0911",
+  "station": "Витоша",
+  "letter": "D",
+  "digit": "8",
+  "name": "метростанция Витоша",
+  "latin": "VItosha metro station",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "0912",
+  "station": "Витоша",
+  "letter": "E",
+  "digit": "4",
+  "name": "метростанция Витоша",
+  "latin": "VItosha metro station",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "0909",
+  "station": "Витоша",
+  "letter": "F",
+  "digit": "3",
+  "name": "метростанция Витоша",
+  "latin": "VItosha metro station",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "2756",
+  "station": "Витоша",
+  "letter": "G",
+  "digit": "7",
+  "name": "метростанция Витоша",
+  "latin": "VItosha metro station",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "2780",
+  "station": "Витоша",
+  "letter": "H",
+  "digit": "6",
+  "name": "метростанция Витоша",
+  "latin": "VItosha metro station",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "2857",
+  "station": "Витоша",
+  "letter": "I",
+  "digit": "5",
+  "name": "метростанция Витоша",
+  "latin": "VItosha metro station",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "2755",
+  "station": "Витоша",
+  "letter": "J",
+  "digit": "",
+  "name": "кв. Хладилника",
+  "latin": "Hladilnika",
+  "old": "метростанция Витоша"
+ },
+ {
+  "page": 13,
+  "code": "2763",
+  "station": "Витоша",
+  "letter": "K",
+  "digit": "",
+  "name": "кв. Хладилника",
+  "latin": "Hladilnika",
+  "old": "бул. Черни връх"
+ },
+ {
+  "page": 13,
+  "code": "0683",
+  "station": "Горна баня",
+  "letter": "A",
+  "digit": "4",
+  "name": "метростанция Горна баня",
+  "latin": "Gorna banya metro station",
+  "old": "метростанция Горна баня"
+ },
+ {
+  "page": 13,
+  "code": "0685",
+  "station": "Горна баня",
+  "letter": "B",
+  "digit": "3",
+  "name": "метростанция Горна баня",
+  "latin": "Gorna banya metro station",
+  "old": "метростанция Горна баня"
+ },
+ {
+  "page": 13,
+  "code": "2846",
+  "station": "Горна баня",
+  "letter": "C",
+  "digit": "5",
+  "name": "метростанция Горна баня",
+  "latin": "Gorna banya metro station",
+  "old": "метростанция Горна баня"
+ },
+ {
+  "page": 13,
+  "code": "6702",
+  "station": "Горна баня",
+  "letter": "D",
+  "digit": "6",
+  "name": "метростанция Горна баня",
+  "latin": "Gorna banya metro station",
+  "old": "метростанция Горна баня"
+ },
+ {
+  "page": 13,
+  "code": "1708",
+  "station": "Горна баня",
+  "letter": "E",
+  "digit": "2",
+  "name": "метростанция Горна баня",
+  "latin": "Gorna banya metro station",
+  "old": "пазара Овча купел"
+ },
+ {
+  "page": 13,
+  "code": "1706",
+  "station": "Горна баня",
+  "letter": "F",
+  "digit": "1",
+  "name": "метростанция Горна баня",
+  "latin": "Gorna banya metro station",
+  "old": "пазара Овча купел"
+ },
+ {
+  "page": 13,
+  "code": "0684",
+  "station": "Горна баня",
+  "letter": "G",
+  "digit": "",
+  "name": "ж.к. Овча купел II",
+  "latin": "Ovcha kupel II",
+  "old": "ж.к. Овча купел II"
+ },
+ {
+  "page": 13,
+  "code": "0682",
+  "station": "Горна баня",
+  "letter": "H",
+  "digit": "",
+  "name": "ж.к. Овча купел II",
+  "latin": "Ovcha kupel II",
+  "old": "ж.к. Овча купел II"
+ },
+ {
+  "page": 13,
+  "code": "6089",
+  "station": "Мизия",
+  "letter": "A",
+  "digit": "1",
+  "name": "пл. Мизия",
+  "latin": "Moesia Sq",
+  "old": "метростанция Мизия"
+ },
+ {
+  "page": 13,
+  "code": "0361",
+  "station": "Мизия",
+  "letter": "B",
+  "digit": "2",
+  "name": "пл. Мизия",
+  "latin": "Moesia Sq",
+  "old": "метростанция Мизия"
+ },
+ {
+  "page": 13,
+  "code": "0813",
+  "station": "Мизия",
+  "letter": "C",
+  "digit": "3",
+  "name": "пл. Мизия",
+  "latin": "Moesia Sq",
+  "old": "метростанция Мизия"
+ },
+ {
+  "page": 13,
+  "code": "0812",
+  "station": "Мизия",
+  "letter": "D",
+  "digit": "4",
+  "name": "пл. Мизия",
+  "latin": "Moesia Sq",
+  "old": "метростанция Мизия"
+ },
+ {
+  "page": 14,
+  "code": "0352",
+  "station": "Овча купел",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция Овча купел",
+  "latin": "Ovha kupel metro station",
+  "old": "метростанция Овча купел"
+ },
+ {
+  "page": 14,
+  "code": "0351",
+  "station": "Овча купел",
+  "letter": "B",
+  "digit": "2",
+  "name": "метростанция Овча купел",
+  "latin": "Ovha kupel metro station",
+  "old": "метростанция Овча купел"
+ },
+ {
+  "page": 14,
+  "code": "6037",
+  "station": "Овча купел",
+  "letter": "C",
+  "digit": "3",
+  "name": "метростанция Овча купел",
+  "latin": "Ovha kupel metro station",
+  "old": "метростанция Овча купел"
+ },
+ {
+  "page": 14,
+  "code": "6038",
+  "station": "Овча купел",
+  "letter": "D",
+  "digit": "4",
+  "name": "метростанция Овча купел",
+  "latin": "Ovha kupel metro station",
+  "old": "метростанция Овча купел"
+ },
+ {
+  "page": 14,
+  "code": "2067",
+  "station": "Овча купел",
+  "letter": "E",
+  "digit": "5",
+  "name": "метростанция Овча купел",
+  "latin": "Ovha kupel metro station",
+  "old": "метростанция Овча купел"
+ },
+ {
+  "page": 14,
+  "code": "2068",
+  "station": "Овча купел",
+  "letter": "F",
+  "digit": "6",
+  "name": "метростанция Овча купел",
+  "latin": "Ovha kupel metro station",
+  "old": "метростанция Овча купел"
+ },
+ {
+  "page": 14,
+  "code": "0639",
+  "station": "Красно село",
+  "letter": "A",
+  "digit": "3",
+  "name": "ж.к. Красно село",
+  "latin": "Krasno selo",
+  "old": "метростанция Красно село"
+ },
+ {
+  "page": 14,
+  "code": "0640",
+  "station": "Красно село",
+  "letter": "B",
+  "digit": "5",
+  "name": "ж.к. Красно село",
+  "latin": "Krasno selo",
+  "old": "метростанция Красно село"
+ },
+ {
+  "page": 14,
+  "code": "0641",
+  "station": "Красно село",
+  "letter": "C",
+  "digit": "1",
+  "name": "ж.к. Красно село",
+  "latin": "Krasno selo",
+  "old": "метростанция Красно село"
+ },
+ {
+  "page": 14,
+  "code": "0637",
+  "station": "Красно село",
+  "letter": "D",
+  "digit": "4",
+  "name": "ж.к. Красно село",
+  "latin": "Krasno selo",
+  "old": "метростанция Красно село"
+ },
+ {
+  "page": 14,
+  "code": "0638",
+  "station": "Красно село",
+  "letter": "E",
+  "digit": "6",
+  "name": "ж.к. Красно село",
+  "latin": "Krasno selo",
+  "old": "метростанция Красно село"
+ },
+ {
+  "page": 14,
+  "code": "0636",
+  "station": "Красно село",
+  "letter": "F",
+  "digit": "2",
+  "name": "ж.к. Красно село",
+  "latin": "Krasno selo",
+  "old": "метростанция Красно село"
+ },
+ {
+  "page": 14,
+  "code": "0311",
+  "station": "Красно село",
+  "letter": "G",
+  "digit": "1",
+  "name": "ж.к. Белите брези",
+  "latin": "Belite brezi",
+  "old": "бул. Гоце Делчев"
+ },
+ {
+  "page": 14,
+  "code": "2136",
+  "station": "Красно село",
+  "letter": "H",
+  "digit": "4",
+  "name": "ж.к. Белите брези",
+  "latin": "Belite brezi",
+  "old": "бул. Гоце Делчев"
+ },
+ {
+  "page": 14,
+  "code": "2135",
+  "station": "Красно село",
+  "letter": "---",
+  "digit": "2",
+  "name": "ж.к. Белите брези",
+  "latin": "Belite brezi",
+  "old": "ул. Проф. Д. Атанасов"
+ },
+ {
+  "page": 14,
+  "code": "2134",
+  "station": "Красно село",
+  "letter": "---",
+  "digit": "3",
+  "name": "ж.к. Белите брези",
+  "latin": "Belite brezi",
+  "old": "ул. Проф. Д. Атанасов"
+ },
+ {
+  "page": 14,
+  "code": "2804",
+  "station": "България",
+  "letter": "A",
+  "digit": "8",
+  "name": "метростанция България",
+  "latin": "Bulgaria metro station",
+  "old": "бул. акад. И. Е.Гешов"
+ },
+ {
+  "page": 14,
+  "code": "2805",
+  "station": "България",
+  "letter": "B",
+  "digit": "7",
+  "name": "метростанция България",
+  "latin": "Bulgaria metro station",
+  "old": "бул. акад. И. Е.Гешов"
+ },
+ {
+  "page": 14,
+  "code": "0275",
+  "station": "България",
+  "letter": "C",
+  "digit": "6",
+  "name": "метростанция България",
+  "latin": "Bulgaria metro station",
+  "old": "бул. акад. И. Е.Гешов"
+ },
+ {
+  "page": 14,
+  "code": "0268",
+  "station": "България",
+  "letter": "D",
+  "digit": "3",
+  "name": "метростанция България",
+  "latin": "Bulgaria metro station",
+  "old": "бул. акад. И. Е.Гешов"
+ },
+ {
+  "page": 14,
+  "code": "0271",
+  "station": "България",
+  "letter": "E",
+  "digit": "5",
+  "name": "метростанция България",
+  "latin": "Bulgaria metro station",
+  "old": "бул. акад. И. Е.Гешов"
+ },
+ {
+  "page": 14,
+  "code": "0272",
+  "station": "България",
+  "letter": "F",
+  "digit": "2",
+  "name": "метростанция България",
+  "latin": "Bulgaria metro station",
+  "old": "бул. акад. И. Е.Гешов"
+ },
+ {
+  "page": 14,
+  "code": "0269",
+  "station": "България",
+  "letter": "G",
+  "digit": "1",
+  "name": "метростанция България",
+  "latin": "Bulgaria metro station",
+  "old": "бул. акад. И. Е.Гешов"
+ },
+ {
+  "page": 14,
+  "code": "0270",
+  "station": "България",
+  "letter": "H",
+  "digit": "4",
+  "name": "метростанция България",
+  "latin": "Bulgaria metro station",
+  "old": "бул. акад. И. Е.Гешов"
+ },
+ {
+  "page": 14,
+  "code": "0625",
+  "station": "България",
+  "letter": "I",
+  "digit": "",
+  "name": "ж.к. Иван Вазов",
+  "latin": "Ivan Vazov",
+  "old": "ж.к. Иван Вазов"
+ },
+ {
+  "page": 14,
+  "code": "0358",
+  "station": "Медицински университет",
+  "letter": "A",
+  "digit": "",
+  "name": "метростанция Медицински",
+  "latin": "Medical University metro station",
+  "old": "бул. Пенчо Славейков"
+ },
+ {
+  "page": 14,
+  "code": "0355",
+  "station": "Медицински университет",
+  "letter": "B",
+  "digit": "",
+  "name": "метростанция Медицински",
+  "latin": "Medical University metro station",
+  "old": "бул. Пенчо Славейков"
+ },
+ {
+  "page": 14,
+  "code": "1034",
+  "station": "Медицински университет",
+  "letter": "C",
+  "digit": "",
+  "name": "Александровска болница",
+  "latin": "Aleksandrovska Hospital",
+  "old": "УМБАЛ Александорвска"
+ },
+ {
+  "page": 14,
+  "code": "1035",
+  "station": "Медицински университет",
+  "letter": "D",
+  "digit": "",
+  "name": "Александровска болница",
+  "latin": "Aleksandrovska Hospital",
+  "old": "УМБАЛ Александорвска"
+ },
+ {
+  "page": 14,
+  "code": "0443",
+  "station": "Медицински университет",
+  "letter": "E",
+  "digit": "",
+  "name": "Болница Св. Екатерина",
+  "latin": "Sveta Ekaterina Hospital",
+  "old": "УМБАЛ Св. Екатерина"
+ },
+ {
+  "page": 14,
+  "code": "0444",
+  "station": "Медицински университет",
+  "letter": "F",
+  "digit": "",
+  "name": "Болница Св. Екатерина",
+  "latin": "Sveta Ekaterina Hospital",
+  "old": "УМБАЛ Св. Екатерина"
+ },
+ {
+  "page": 15,
+  "code": "0926",
+  "station": "Патриарх Евтимий",
+  "letter": "A",
+  "digit": "1",
+  "name": "пл. Патриарх Евтимий",
+  "latin": "Patriarh Evtimiy Sq",
+  "old": "кино Одеон"
+ },
+ {
+  "page": 15,
+  "code": "0927",
+  "station": "Патриарх Евтимий",
+  "letter": "B",
+  "digit": "2",
+  "name": "пл. Патриарх Евтимий",
+  "latin": "Patriarh Evtimiy Sq",
+  "old": "кино Одеон"
+ },
+ {
+  "page": 15,
+  "code": "0299",
+  "station": "Патриарх Евтимий",
+  "letter": "C",
+  "digit": "3",
+  "name": "пл. Патриарх Евтимий",
+  "latin": "Patriarh Evtimiy Sq",
+  "old": "бул. Васил Левски"
+ },
+ {
+  "page": 15,
+  "code": "0300",
+  "station": "Патриарх Евтимий",
+  "letter": "D",
+  "digit": "4",
+  "name": "пл. Патриарх Евтимий",
+  "latin": "Patriarh Evtimiy Sq",
+  "old": "бул. Васил Левски"
+ },
+ {
+  "page": 15,
+  "code": "1726",
+  "station": "Театрална",
+  "letter": "A",
+  "digit": "",
+  "name": "театър София",
+  "latin": "Sofia theatre",
+  "old": "театър София"
+ },
+ {
+  "page": 15,
+  "code": "1727",
+  "station": "Театрална",
+  "letter": "B",
+  "digit": "",
+  "name": "театър София",
+  "latin": "Sofia theatre",
+  "old": "театър София"
+ },
+ {
+  "page": 15,
+  "code": "1725",
+  "station": "Театрална",
+  "letter": "C",
+  "digit": "1",
+  "name": "метростанция Театрална",
+  "latin": "Teatralna metro station",
+  "old": "театър София"
+ },
+ {
+  "page": 15,
+  "code": "1728",
+  "station": "Театрална",
+  "letter": "D",
+  "digit": "2",
+  "name": "метростанция Театрална",
+  "latin": "Teatralna metro station",
+  "old": "театър София"
+ },
+ {
+  "page": 15,
+  "code": "1724",
+  "station": "Театрална",
+  "letter": "E",
+  "digit": "3",
+  "name": "метростанция Театрална",
+  "latin": "Teatralna metro station",
+  "old": "театър София"
+ },
+ {
+  "page": 15,
+  "code": "2108",
+  "station": "Хаджи Димитър",
+  "letter": "A",
+  "digit": "2",
+  "name": "метростанция Хаджи Димитър",
+  "latin": "Hadzhi Dimitar metro station",
+  "old": "метростанция Хаджи Димитър"
+ },
+ {
+  "page": 15,
+  "code": "0303",
+  "station": "Хаджи Димитър",
+  "letter": "B",
+  "digit": "4",
+  "name": "метростанция Хаджи Димитър",
+  "latin": "Hadzhi Dimitar metro station",
+  "old": "метростанция Хаджи Димитър"
+ },
+ {
+  "page": 15,
+  "code": "2821",
+  "station": "Хаджи Димитър",
+  "letter": "C",
+  "digit": "3",
+  "name": "метростанция Хаджи Димитър",
+  "latin": "Hadzhi Dimitar metro station",
+  "old": "метростанция Хаджи Димитър"
+ },
+ {
+  "page": 15,
+  "code": "2041",
+  "station": "Хаджи Димитър",
+  "letter": "D",
+  "digit": "1",
+  "name": "метростанция Хаджи Димитър",
+  "latin": "Hadzhi Dimitar metro station",
+  "old": "ул. Макгахан"
+ },
+ {
+  "page": 15,
+  "code": "2100",
+  "station": "Хаджи Димитър",
+  "letter": "E",
+  "digit": "",
+  "name": "ул. Острово",
+  "latin": "Ostrovo St",
+  "old": "ул. Острово"
+ },
+ {
+  "page": 15,
+  "code": "2107",
+  "station": "Хаджи Димитър",
+  "letter": "F",
+  "digit": "",
+  "name": "ул. Острово",
+  "latin": "Ostrovo St",
+  "old": "метростанция Хаджи Димитър"
+ },
+ {
+  "page": 15,
+  "code": "2117",
+  "station": "Хаджи Димитър",
+  "letter": "G",
+  "digit": "",
+  "name": "градина Родина",
+  "latin": "Rodina gardem",
+  "old": "ул. Подуенска"
+ },
+ {
+  "page": 15,
+  "code": "2117",
+  "station": "Хаджи Димитър",
+  "letter": "H",
+  "digit": "",
+  "name": "градина Родина",
+  "latin": "Rodina garden",
+  "old": "ул. Подуенска"
+ },
+ {
+  "page": 15,
+  "code": "1863",
+  "station": "Стадион Георги Аспарухов",
+  "letter": "A",
+  "digit": "3",
+  "name": "метростанция Стадион Георги",
+  "latin": "Georgi Asparuhov Stadium metro station",
+  "old": "ул. Васил Кънчев"
+ },
+ {
+  "page": 15,
+  "code": "1862",
+  "station": "Стадион Георги Аспарухов",
+  "letter": "B",
+  "digit": "4",
+  "name": "метростанция Стадион Георги",
+  "latin": "Georgi Asparuhov Stadium metro station",
+  "old": "ул. Васил Кънчев"
+ },
+ {
+  "page": 15,
+  "code": "2822",
+  "station": "Стадион Георги Аспарухов",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Стадион Георги",
+  "latin": "Georgi Asparuhov Stadium metro station",
+  "old": "ул. Васил Кънчев"
+ },
+ {
+  "page": 15,
+  "code": "1826",
+  "station": "Стадион Георги Аспарухов",
+  "letter": "D",
+  "digit": "1",
+  "name": "метростанция Стадион Георги",
+  "latin": "Georgi Asparuhov Stadium metro station",
+  "old": "ул. Васил Кънчев"
+ },
+ {
+  "page": 15,
+  "code": "1753",
+  "station": "Витиня",
+  "letter": "A",
+  "digit": "3",
+  "name": "метростанция Витиня",
+  "latin": "Vitinya metro station",
+  "old": "ул. Витиня"
+ },
+ {
+  "page": 15,
+  "code": "1754",
+  "station": "Витиня",
+  "letter": "B",
+  "digit": "4",
+  "name": "метростанция Витиня",
+  "latin": "Vitinya metro station",
+  "old": "ул. Витиня"
+ },
+ {
+  "page": 15,
+  "code": "6332",
+  "station": "Витиня",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Витиня",
+  "latin": "Vitinya metro station",
+  "old": "ул. Витиня временна -"
+ },
+ {
+  "page": 15,
+  "code": "2482",
+  "station": "Витиня",
+  "letter": "D",
+  "digit": "1",
+  "name": "метростанция Витиня",
+  "latin": "Vitinya metro station",
+  "old": "ул. Витиня"
+ },
+ {
+  "page": 15,
+  "code": "1842",
+  "station": "Витиня",
+  "letter": "E",
+  "digit": "",
+  "name": "ул. Бесарабия",
+  "latin": "Besarabia St",
+  "old": "ул. Бесарабия"
+ },
+ {
+  "page": 15,
+  "code": "1840",
+  "station": "Витиня",
+  "letter": "F",
+  "digit": "",
+  "name": "ул. Бесарабия",
+  "latin": "Besarabia St",
+  "old": "ул. Бесарабия"
+ },
+ {
+  "page": 15,
+  "code": "0130",
+  "station": "Генерал Владимир Вазов",
+  "letter": "A",
+  "digit": "3",
+  "name": "метростанция Генерал Владимир",
+  "latin": "General Vladimir Vazov metro station",
+  "old": "бл. ж.к. Левски-Г 11,"
+ },
+ {
+  "page": 15,
+  "code": "0131",
+  "station": "Генерал Владимир Вазов",
+  "letter": "B",
+  "digit": "4",
+  "name": "метростанция Генерал Владимир",
+  "latin": "General Vladimir Vazov metro station",
+  "old": "бл. ж.к. Левски-Г 11,"
+ },
+ {
+  "page": 15,
+  "code": "НОВ НОМЕ",
+  "station": "Генерал Владимир Вазов",
+  "letter": "C",
+  "digit": "1",
+  "name": "метростанция Генерал Владимир",
+  "latin": "General Vladimir Vazov metro station",
+  "old": "ул. Станислав Доспевски"
+ },
+ {
+  "page": 15,
+  "code": "2182",
+  "station": "Генерал Владимир Вазов",
+  "letter": "D",
+  "digit": "2",
+  "name": "метростанция Генерал Владимир",
+  "latin": "General Vladimir Vazov metro station",
+  "old": "ул. Станислав Доспевски"
+ },
+ {
+  "page": 16,
+  "code": "0092",
+  "station": "Ситняково",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция Ситняково",
+  "latin": "Sitnyakovo metro station",
+  "old": "СУЧЕМ 31-во"
+ },
+ {
+  "page": 16,
+  "code": "0093",
+  "station": "Ситняково",
+  "letter": "B",
+  "digit": "2",
+  "name": "метростанция Ситняково",
+  "latin": "Sitnyakovo metro station",
+  "old": "СУЧЕМ 31-во"
+ },
+ {
+  "page": 16,
+  "code": "1489",
+  "station": "Ситняково",
+  "letter": "C",
+  "digit": "3",
+  "name": "метростанция Ситняково",
+  "latin": "Sitnyakovo metro station",
+  "old": "Румънско посолство"
+ },
+ {
+  "page": 16,
+  "code": "1492",
+  "station": "Ситняково",
+  "letter": "D",
+  "digit": "6",
+  "name": "метростанция Ситняково",
+  "latin": "Sitnyakovo metro station",
+  "old": "Румънско посолство"
+ },
+ {
+  "page": 16,
+  "code": "1490",
+  "station": "Ситняково",
+  "letter": "E",
+  "digit": "4",
+  "name": "метростанция Ситняково",
+  "latin": "Sitnyakovo metro station",
+  "old": "Румънско посолство"
+ },
+ {
+  "page": 16,
+  "code": "1491",
+  "station": "Ситняково",
+  "letter": "F",
+  "digit": "5",
+  "name": "метростанция Ситняково",
+  "latin": "Sitnyakovo metro station",
+  "old": "Румънско посолство"
+ },
+ {
+  "page": 16,
+  "code": "НОВ НОМЕ",
+  "station": "Ситняково",
+  "letter": "G",
+  "digit": "6",
+  "name": "метростанция Ситняково",
+  "latin": "Sitnyakovo metro station",
+  "old": "нова спирка на ул. Черковна преди"
+ },
+ {
+  "page": 16,
+  "code": "2061",
+  "station": "Гео Милев",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция Гео Милев",
+  "latin": "Geo Milev metro station",
+  "old": "ул. Николай Коперник"
+ },
+ {
+  "page": 16,
+  "code": "2058",
+  "station": "Гео Милев",
+  "letter": "B",
+  "digit": "2",
+  "name": "метростанция Гео Милев",
+  "latin": "Geo Milev metro station",
+  "old": "ул. Николай Коперник"
+ },
+ {
+  "page": 16,
+  "code": "1904",
+  "station": "Гео Милев",
+  "letter": "D",
+  "digit": "3",
+  "name": "метростанция Гео Милев",
+  "latin": "Geo Milev metro station",
+  "old": "ул. Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "1905",
+  "station": "Гео Милев",
+  "letter": "C",
+  "digit": "4",
+  "name": "метростанция Гео Милев",
+  "latin": "Geo Milev metro station",
+  "old": "ул. Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "0689",
+  "station": "Слатина",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция Слатина",
+  "latin": "Slatina metro station",
+  "old": "ж.к. Слатина"
+ },
+ {
+  "page": 16,
+  "code": "0690",
+  "station": "Слатина",
+  "letter": "B",
+  "digit": "3",
+  "name": "метростанция Слатина",
+  "latin": "Slatina metro station",
+  "old": "ж.к. Слатина"
+ },
+ {
+  "page": 16,
+  "code": "0688",
+  "station": "Слатина",
+  "letter": "C",
+  "digit": "2",
+  "name": "метростанция Слатина",
+  "latin": "Slatina metro station",
+  "old": "ж.к. Слатина"
+ },
+ {
+  "page": 16,
+  "code": "0687",
+  "station": "Слатина",
+  "letter": "D",
+  "digit": "4",
+  "name": "метростанция Слатина",
+  "latin": "Slatina metro station",
+  "old": "ж.к. Слатина"
+ },
+ {
+  "page": 16,
+  "code": "6709",
+  "station": "Слатина",
+  "letter": "E",
+  "digit": "1",
+  "name": "ж.к. Гео Милев",
+  "latin": "Geo Milev",
+  "old": "Автостанция Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "6710",
+  "station": "Слатина",
+  "letter": "F",
+  "digit": "9",
+  "name": "ж.к. Гео Милев",
+  "latin": "Geo Milev",
+  "old": "Автостанция Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "0052",
+  "station": "Слатина",
+  "letter": "G",
+  "digit": "2",
+  "name": "ж.к. Гео Милев",
+  "latin": "Geo Milev",
+  "old": "Автостанция Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "0053",
+  "station": "Слатина",
+  "letter": "H",
+  "digit": "3",
+  "name": "ж.к. Гео Милев",
+  "latin": "Geo Milev",
+  "old": "Автостанция Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "2595",
+  "station": "Слатина",
+  "letter": "I",
+  "digit": "4",
+  "name": "ж.к. Гео Милев",
+  "latin": "Geo Milev",
+  "old": "ж.к. Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "0596",
+  "station": "Слатина",
+  "letter": "J",
+  "digit": "8",
+  "name": "ж.к. Гео Милев",
+  "latin": "Geo Milev",
+  "old": "ж.к. Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "0597",
+  "station": "Слатина",
+  "letter": "K",
+  "digit": "6",
+  "name": "ж.к. Гео Милев",
+  "latin": "Geo Milev",
+  "old": "ж.к. Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "0595",
+  "station": "Слатина",
+  "letter": "L",
+  "digit": "5",
+  "name": "ж.к. Гео Милев",
+  "latin": "Geo Milev",
+  "old": "ж.к. Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "6020",
+  "station": "Слатина",
+  "letter": "M",
+  "digit": "7",
+  "name": "ж.к. Гео Милев",
+  "latin": "Geo Milev",
+  "old": "ж.к. Гео Милев"
+ },
+ {
+  "page": 16,
+  "code": "1155",
+  "station": "СК ЦСКА",
+  "letter": "A",
+  "digit": "1",
+  "name": "метростанция СК ЦСКА",
+  "latin": "SK CSKA metro station",
+  "old": "СК на ЦСКА"
+ },
+ {
+  "page": 16,
+  "code": "1152",
+  "station": "СК ЦСКА",
+  "letter": "B",
+  "digit": "3",
+  "name": "метростанция СК ЦСКА",
+  "latin": "SK CSKA metro station",
+  "old": "СК на ЦСКА"
+ },
+ {
+  "page": 16,
+  "code": "1151",
+  "station": "СК ЦСКА",
+  "letter": "C",
+  "digit": "4",
+  "name": "метростанция СК ЦСКА",
+  "latin": "SK CSKA metro station",
+  "old": "СК на ЦСКА"
+ },
+ {
+  "page": 16,
+  "code": "1154",
+  "station": "СК ЦСКА",
+  "letter": "D",
+  "digit": "5",
+  "name": "метростанция СК ЦСКА",
+  "latin": "SK CSKA metro station",
+  "old": "СК на ЦСКА"
+ },
+ {
+  "page": 16,
+  "code": "1153",
+  "station": "СК ЦСКА",
+  "letter": "E",
+  "digit": "2",
+  "name": "метростанция СК ЦСКА",
+  "latin": "SK CSKA metro station",
+  "old": "СК на ЦСКА"
+ },
+ {
+  "page": 16,
+  "code": "2616",
+  "station": "Арена София",
+  "letter": "A",
+  "digit": "",
+  "name": "метростанция Арена София",
+  "latin": "Sofia Arena metro station",
+  "old": "Спортна зала Арена Армеец"
+ },
+ {
+  "page": 16,
+  "code": "1615",
+  "station": "Арена София",
+  "letter": "B",
+  "digit": "",
+  "name": "метростанция Арена София",
+  "latin": "Sofia Arena metro station",
+  "old": "Спортна зала Арена Армеец"
+ },
+ {
+  "page": 17,
+  "code": "1260",
+  "station": "Арена София",
+  "letter": "C",
+  "digit": "1",
+  "name": "Площад на авиацията",
+  "latin": "Ploshtad na aviatsiyata Sq",
+  "old": "Площад на авиацията"
+ },
+ {
+  "page": 17,
+  "code": "1259",
+  "station": "Арена София",
+  "letter": "D",
+  "digit": "3",
+  "name": "Площад на авиацията",
+  "latin": "Ploshtad na aviatsiyata Sq",
+  "old": "Площад на авиацията"
+ },
+ {
+  "page": 17,
+  "code": "1258",
+  "station": "Арена София",
+  "letter": "E",
+  "digit": "4",
+  "name": "Площад на авиацията",
+  "latin": "Ploshtad na aviatsiyata Sq",
+  "old": "Площад на авиацията"
+ },
+ {
+  "page": 17,
+  "code": "1257",
+  "station": "Арена София",
+  "letter": "F",
+  "digit": "2",
+  "name": "Площад на авиацията",
+  "latin": "Ploshtad na aviatsiyata Sq",
+  "old": "Площад на авиацията"
+ },
+ {
+  "page": 17,
+  "code": "1196",
+  "station": "Тракия",
+  "letter": "A",
+  "digit": "1",
+  "name": "пл. Тракия",
+  "latin": "Thrace Sq",
+  "old": "УМБАЛ Св. Анна"
+ },
+ {
+  "page": 17,
+  "code": "1194",
+  "station": "Тракия",
+  "letter": "B",
+  "digit": "6",
+  "name": "пл. Тракия",
+  "latin": "Thrace Sq",
+  "old": "УМБАЛ Св. Анна"
+ },
+ {
+  "page": 17,
+  "code": "1193",
+  "station": "Тракия",
+  "letter": "C",
+  "digit": "3",
+  "name": "пл. Тракия",
+  "latin": "Thrace Sq",
+  "old": "УМБАЛ Св. Анна"
+ },
+ {
+  "page": 17,
+  "code": "1195",
+  "station": "Тракия",
+  "letter": "D",
+  "digit": "4",
+  "name": "пл. Тракия",
+  "latin": "Thrace Sq",
+  "old": "УМБАЛ Св. Анна"
+ },
+ {
+  "page": 17,
+  "code": "1192",
+  "station": "Тракия",
+  "letter": "E",
+  "digit": "5",
+  "name": "пл. Тракия",
+  "latin": "Thrace Sq",
+  "old": "УМБАЛ Св. Анна"
+ },
+ {
+  "page": 17,
+  "code": "0367",
+  "station": "Тракия",
+  "letter": "F",
+  "digit": "2",
+  "name": "пл. Тракия",
+  "latin": "Thrace Sq",
+  "old": "Хермес парк"
+ }
+]

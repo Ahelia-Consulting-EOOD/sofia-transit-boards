@@ -7,6 +7,7 @@
 // Leaflet is loaded by index.html as the global L (site/vendor/leaflet/).
 
 import { indexCore, linesAt } from './schedule.js';
+import { MODE_COLOR, surfaceKind, surfaceColor } from './mode-colors.js';
 
 const L = globalThis.L;
 
@@ -14,16 +15,18 @@ export const STOPS_MIN_ZOOM = 11;
 /** From this zoom the stop points are full size, with a white rim, over the metro lines. */
 export const STOPS_FULL_ZOOM = 14;
 const CENTER = [42.6977, 23.3219];
-// Colours of the modes on Gergin Borisov's poster (site/css/boards.css, --p-*).
-const MODE_COLOR = { tram: '#F7931D', trolley: '#28AAE1', bus: '#BF1E2D', night: '#231F20' };
-const MODE_ORDER = ['tram', 'trolley', 'bus', 'night'];
+const POLE_ORDER = ['tram', 'trolley', 'bus', 'excursion'];
 
-/** Main mode of a pole for its colour: tram, trolley, bus, or night when only night lines stop there. */
+/**
+ * Main kind of a pole for its colour (mode-colors.js): tram, trolley, bus,
+ * excursion when only excursion lines stop there by day, or night when only
+ * night lines stop there.
+ */
 function poleMode(core, stops) {
   const routes = stops.flatMap((s) => s.routes).map((i) => core.routes[i]);
-  const day = routes.filter((r) => !r.night);
+  const day = routes.filter((r) => !r.night).map(surfaceKind);
   if (!day.length) return 'night';
-  return MODE_ORDER.find((m) => day.some((r) => r.type === m)) ?? 'bus';
+  return POLE_ORDER.find((m) => day.includes(m)) ?? 'bus';
 }
 
 /**
@@ -44,8 +47,8 @@ export function servedPoles(core) {
 /**
  * The courses of the lines that call at a selection, for drawing on the map:
  * for every surface line with a route file, the shapes of its patterns that
- * call at one of `stopIds` (each shape once), in the colour of the line's mode
- * on Gergin Borisov's poster. Metro lines are left out (the map always shows
+ * call at one of `stopIds` (each shape once), in the colour of the line on
+ * Gergin Borisov's poster (mode-colors.js). Metro lines are left out (the map always shows
  * them). Returns [{route, color, shapes: [[[lat, lon], …], …]}] in line order.
  */
 export function selectionRoutes(core, routeFiles, stopIds) {
@@ -57,7 +60,7 @@ export function selectionRoutes(core, routeFiles, stopIds) {
     if (route.type === 'metro' || !file) continue;
     const ids = new Set(file.patterns.filter((p) => p.stops.some((i) => want.has(i))).map((p) => p.shape));
     const shapes = [...ids].map((id) => file.shapes[id]).filter((pts) => pts && pts.length > 1);
-    if (shapes.length) out.push({ route, color: route.night ? MODE_COLOR.night : (MODE_COLOR[route.type] ?? MODE_COLOR.bus), shapes });
+    if (shapes.length) out.push({ route, color: surfaceColor(route), shapes });
   }
   return out;
 }
@@ -71,14 +74,21 @@ function esc(s) {
  *
  * core, future      parsed core.json and future.json (future may be null)
  * metroRoutes       {routeId: parsed route/<id>.json} for the metro lines
- * onSelect(sel)     called with {kind: 'stop', id: code} or {kind: 'station', id}
+ * onSelect(sel)     called with {kind: 'stop', id: code}, {kind: 'station', id}
+ *                   or {kind: 'future', id} for a future station with a poster
+ * futurePosters     {id: {name}} from connect.json "future": the future stations
+ *                   whose marker opens the poster (may be absent)
  *
  * Returns {map, poles, highlight(sel), focus(sel), showRoutes(list)}; list is
  * from selectionRoutes, or null to clear.
  */
-export function createMap(el, { core, future, metroRoutes, onSelect }) {
+export function createMap(el, { core, future, futurePosters, metroRoutes, onSelect }) {
   const map = L.map(el, { center: CENTER, zoom: 12, minZoom: 10, maxZoom: 19, zoomControl: false, preferCanvas: false });
   L.control.zoom({ position: 'topleft', zoomInTitle: 'Приближи', zoomOutTitle: 'Отдалечи' }).addTo(map);
+  // The map's box changes when the side panel opens or closes and when the
+  // window is resized. Leaflet measures its box only when told to, so without
+  // this the newly uncovered part stays grey, with no tiles and no routes.
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => map.invalidateSize()).observe(el);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -86,13 +96,15 @@ export function createMap(el, { core, future, metroRoutes, onSelect }) {
   }).addTo(map);
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
-  for (const [name, z] of [['future', 410], ['metro', 420], ['routes', 425], ['stops', 430], ['stations', 440], ['selection', 450]]) {
+  for (const [name, z] of [['future', 410], ['metro', 420], ['routes', 425], ['stops', 430], ['futureStations', 435], ['stations', 440], ['selection', 450]]) {
     map.createPane(name).style.zIndex = z;
   }
   const ix = indexCore(core);
 
   // Future lines first, so that the existing lines are drawn over them.
   const futureLayer = L.layerGroup().addTo(map);
+  const posterOf = new Map(Object.entries(futurePosters ?? {}).map(([id, f]) => [f.name, id]));
+  const futurePos = new Map(); // id of a future station with a poster -> [lat, lon]
   for (const line of future?.lines ?? []) {
     const pts = line.stations.map((s) => [s.lat, s.lon]);
     const label = line.kind === 'extension' ? `Удължение на линия ${line.id}` : `Линия ${line.id}`;
@@ -101,9 +113,16 @@ export function createMap(el, { core, future, metroRoutes, onSelect }) {
       .addTo(futureLayer);
     for (const s of line.stations) {
       if (s.station && ix.stations.has(s.station)) continue; // existing station, drawn with the metro
-      L.circleMarker([s.lat, s.lon], { pane: 'future', radius: 5, color: line.color, weight: 2, dashArray: '2 3', fillColor: '#fff', fillOpacity: 1 })
-        .bindTooltip(`<b>${esc(s.name)}</b><br>${esc(s.nameEn)}<br><span class="tt-note">${esc(label)}, бъдеща станция; мястото е приблизително</span>`)
+      const id = posterOf.get(s.name);
+      // The stations sit above the canvas of the surface stops, which would
+      // otherwise take their hover and click.
+      const m = L.circleMarker([s.lat, s.lon], { pane: 'futureStations', radius: 5, color: line.color, weight: 2, dashArray: '2 3', fillColor: '#fff', fillOpacity: 1 })
+        .bindTooltip(`<b>${esc(s.name)}</b><br>${esc(s.nameEn)}<br><span class="tt-note">${esc(label)}, бъдеща станция; мястото е приблизително${id ? '. Щракнете за плаката със спирките' : ''}</span>`)
         .addTo(futureLayer);
+      if (id) {
+        futurePos.set(id, [s.lat, s.lon]);
+        m.on('click', () => onSelect({ kind: 'future', id }));
+      }
     }
   }
 
@@ -213,6 +232,7 @@ export function createMap(el, { core, future, metroRoutes, onSelect }) {
       <div class="li"><span class="sw-dot" style="--c:${MODE_COLOR.tram}"></span>Трамвай</div>
       <div class="li"><span class="sw-dot" style="--c:${MODE_COLOR.trolley}"></span>Тролейбус</div>
       <div class="li"><span class="sw-dot" style="--c:${MODE_COLOR.bus}"></span>Автобус</div>
+      <div class="li"><span class="sw-dot" style="--c:${MODE_COLOR.excursion}"></span>Само излетни линии</div>
       <div class="li"><span class="sw-dot" style="--c:${MODE_COLOR.night}"></span>Само нощни линии</div>
       <div class="legend-note">Бъдещите линии и станции са приблизителни и нямат разписание.</div></details>`;
     L.DomEvent.disableClickPropagation(div);
@@ -246,6 +266,7 @@ export function createMap(el, { core, future, metroRoutes, onSelect }) {
   function position(sel) {
     if (!sel) return null;
     if (sel.kind === 'station') { const s = ix.stations.get(sel.id); return s ? [s.lat, s.lon] : null; }
+    if (sel.kind === 'future') return futurePos.get(sel.id) ?? null;
     const m = poleMarkers.get(sel.id);
     return m ? m.getLatLng() : null;
   }

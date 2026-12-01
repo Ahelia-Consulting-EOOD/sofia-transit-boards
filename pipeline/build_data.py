@@ -13,9 +13,15 @@ import collections, csv, datetime, json, os, shutil, statistics, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names  # noqa: E402
+import council  # noqa: E402
 from names import nice, nice_en  # noqa: E402
 
 TYPE = {"0": "tram", "1": "metro", "3": "bus", "11": "trolley"}
+# Излетните автобусни линии (X43 до Банкя и X50 до Врана) се отличават в данните на
+# града само по цвета си: route_type е 3 като на всеки автобус, route_desc е празно, а
+# X1, X9 и X10 също започват с X, но са в червения цвят на автобусите. Отговор 12 на
+# Гергин Борисов от 1 декември 2026 г. ги иска в тъмнозелено.
+EXCURSION_COLOR = "006838"
 
 
 def rows(feed, name):
@@ -118,6 +124,7 @@ def build(feed, out):
         routes.append({"id": r["route_id"], "short": short, "long": nice(r["route_long_name"]),
                        "longEn": en("routes", "route_long_name", r["route_long_name"]),
                        "type": TYPE.get(r["route_type"], "bus"), "night": short.upper().startswith("N"),
+                       "excursion": r["route_type"] == "3" and r["route_color"].upper() == EXCURSION_COLOR,
                        "color": r["route_color"], "text": r["route_text_color"]})
 
     stops, sidx, stations = [], {}, {}
@@ -233,6 +240,9 @@ def build(feed, out):
     fetched = fetched_at(feed)
     if fetched:
         feed_meta["fetched"] = fetched
+    # новите имена на спирките при метростанциите (Решение № 284 на СОС, Приложение № 2)
+    cfg, annex, overrides = council.load()
+    renamed = council.apply_names(stops, council.resolve(cfg, annex, overrides, stops, list(stations.values())))
     dump(os.path.join(out, "core.json"), {
         "feed": feed_meta,
         "dates": dates, "dayType": [daytype[d] for d in dates], "routes": routes, "stops": stops,
@@ -269,6 +279,7 @@ def build(feed, out):
         "shapes": {p["shape"]: decimate(shapes[p["shape"]], 0.00005) for p in metro_pats if p["shape"] in shapes},
         "trips": metro_trips})
     return {"routes": len(routes), "stops": len(stops), "stations": len(stations), "dates": len(dates),
+            "councilNames": renamed,
             "first_date": dates[0], "last_date": dates[-1],
             "services": len(services), "trips": len(st), "trips_dropped_out_of_range": dropped,
             "metro_trips": len(metro_trips),

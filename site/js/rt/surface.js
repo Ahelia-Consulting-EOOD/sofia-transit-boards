@@ -23,7 +23,7 @@ export function routeFor(core, routeId) {
   const i = indexCore(core).routes.get(routeId);
   if (i !== undefined) return routeInfo(core, i);
   const type = MODE_BY_PREFIX.find(([p]) => String(routeId).startsWith(p))?.[1] ?? 'bus';
-  return { id: routeId, short: String(routeId).replace(/^(TM|TB|A|M)/, ''), type, night: false, color: null, text: null, unknown: true };
+  return { id: routeId, short: String(routeId).replace(/^(TM|TB|A|M)/, ''), type, night: false, excursion: false, color: null, text: null, unknown: true };
 }
 
 /**

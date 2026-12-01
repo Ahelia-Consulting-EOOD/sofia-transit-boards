@@ -260,12 +260,12 @@ test('connections: metro stations of a surface stop and surface stops of a stati
   const ms = metroConnections(core, connect, 'A1063');
   assert.equal(ms.length, 1);
   assert.equal(ms[0].station.id, 'M1St');
-  assert.equal(ms[0].letter, 'A');
+  assert.equal(ms[0].letter, 'E');
   assert.deepEqual(ms[0].lines.map((r) => r.short), ['M1', 'M4']);
   const sc = surfaceConnections(core, connect, 'M1St');
   assert.deepEqual(sc.stops.map((s) => s.letter), ['A', 'B', 'C', 'D', 'E']);
-  assert.deepEqual(sc.stops.map((s) => s.stop.code), ['1063', '1062', '1061', '1060', '1059']);
-  assert.ok(sc.stops.every((s) => s.lines.length > 0 && s.walkM <= connect.params.maxWalkM));
+  assert.deepEqual(sc.stops.map((s) => s.stop.code), ['1059', '1060', '1062', '1061', '1063']);
+  assert.ok(sc.stops.every((s) => s.lines.length > 0 && s.walkM <= connect.params.searchM));
   assert.equal(surfaceConnections(core, connect, 'nope'), null);
   assert.deepEqual(metroConnections(core, connect, 'A2545'), []);
   // Shared board: Орлов мост and СУ have the same record.
@@ -329,6 +329,8 @@ test('URL hash: parse and format', () => {
   assert.equal(formatHash(s), '#view=dynamic&date=20261130&station=M1St');
   assert.deepEqual(parseHash(formatHash({ view: 'static', date: '20261205', sel: { kind: 'stop', id: '0328' } })),
     { view: 'static', date: '20261205', sel: { kind: 'stop', id: '0328' } });
+  assert.deepEqual(parseHash('#future=pancho-vladigerov'), { view: 'static', date: null, sel: { kind: 'future', id: 'pancho-vladigerov' } });
+  assert.equal(formatHash({ view: 'static', date: null, sel: { kind: 'future', id: 'pancho-vladigerov' } }), '#view=static&future=pancho-vladigerov');
   assert.deepEqual(parseHash(''), { view: 'static', date: null, sel: null });
   // A value that is not eight digits is kept, so that it is reported like any other rejected date.
   assert.deepEqual(parseHash('#view=x&date=2026-11-30'), { view: 'static', date: '2026-11-30', sel: null });

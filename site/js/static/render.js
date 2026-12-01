@@ -4,6 +4,7 @@
 // the additions of the static view).
 
 import { emptyColumnText } from './common.js';
+import { POSTER } from './poster-model.js';
 
 /** Creates an element; children are nodes or strings, null/false are skipped. */
 export function el(tag, cls, ...children) {
@@ -94,9 +95,9 @@ export function stopBoardEl(b) {
   const name = el('h1', 'name', el('span', 'bg', b.stop.name), el('span', 'en', b.stop.nameEn));
   for (const s of name.children) s.dataset.fit = '';
   sec.append(
-    el('div', `bs-band ${b.night ? 'night' : b.mode}`, b.letter ? el('span', 'stop-letter', b.letter) : null, name),
+    el('div', `bs-band ${b.night ? 'night' : b.mode}${b.excursion ? ' excursion' : ''}`, b.letter ? el('span', 'stop-letter', b.letter) : null, name),
     el('p', 'bs-labels', el('span', null, ...labelEn('Линия', 'Line')), el('span', 'towards', ...labelEn('направление', 'towards'))),
-    el('div', `bs-line ${b.mode}${b.night ? ' night' : ''}`,
+    el('div', `bs-line ${b.mode}${b.night ? ' night' : ''}${b.excursion ? ' excursion' : ''}`,
       el('i', 'mode'), el('b', 'route-no', b.route.short), el('i', 'arrow'), bgEn('dest', b.dest.bg, b.dest.en, true)),
     el('div', 'bs-days', ...b.columns.map((c) => dayColumn(c, b.hours))),
   );
@@ -136,10 +137,73 @@ function metroCell(col, cell, section) {
   return box;
 }
 
-/** Metro timetable board, type (c). `station` gives the destination of a terminating column. */
-export function metroBoardEl(b, station) {
-  const sec = el('section', 'board board-metro' + (b.single ? ' single' : ''));
-  sec.id = b.id;
+/**
+ * Cell of the variant with the times: the hour rows of the departures, laid
+ * out like the minutes of the stop board. A terminating or empty column keeps
+ * its message box, as high as the hour rows of the other column.
+ */
+function metroTimesCell(col, cell, section, g, variant) {
+  const box = el('div', `line-${col.line}`);
+  const hourly = variant === 'hourly';
+  if (cell.terminus || cell.none) {
+    const t = cell.none ? emptyColumnText(section.date) : null;
+    const msg = cell.terminus ? terminusEl(col.line, false)
+      : el('div', 'bm-terminus bm-none', el('span', 'bg', t.bg), el('span', 'en', t.en));
+    // next to a column with hours the box is as high as its rows; otherwise it keeps its own height
+    const units = variant === 'mixed' ? section.mixedUnits : section.hours ? section.hours[1] - section.hours[0] + 1 : 0;
+    if (section.hours) msg.style.height = (units * g.rowH).toFixed(2) + 'pt';
+    if (hourly) box.append(el('div', 'bm-fl'));
+    box.append(msg);
+    return box;
+  }
+  if (hourly) box.append(el('div', 'bm-fl', el('i', 'clock'), bgEn('lbl', 'Първи / Последен влак', 'First / Last train'), el('p', 'times', cell.times)));
+  const ol = el('ol', 'bm-hours');
+  for (const r of variant === 'mixed' ? cell.mixed : cell.hours) {
+    if (r.kind === 'span') {
+      // a run of steady hours: the hour range and the interval in whole minutes
+      ol.append(el('li', 'span', el('b'), el('span', 'range', r.range),
+        bgEn('every', 'на всеки', 'every'), el('span', 'headway', String(r.interval)), bgEn('unit', 'минути', 'minutes')));
+    } else {
+      ol.append(el('li', null, el('b', null, r.label), ...r.mins.map((m) => el('span', null, m))));
+    }
+  }
+  box.append(ol);
+  return box;
+}
+
+/**
+ * The variants of the metro board: the intervals of the design files and the
+ * three options of the trial with the departure times (Gergin Borisov's
+ * answer 13 of 1 December 2026), with the id field and the geometry of each.
+ */
+export const METRO_VARIANT_KEYS = {
+  intervals: { id: 'id', geometry: null },
+  times: { id: 'timesId', geometry: 'geometry' },     // option A
+  hourly: { id: 'hourlyId', geometry: 'hourly' },     // option B
+  mixed: { id: 'mixedId', geometry: 'mixedGeometry' }, // option C
+};
+
+/**
+ * Metro timetable board, type (c). `station` gives the destination of a
+ * terminating column. `variant` is a key of METRO_VARIANT_KEYS: 'intervals'
+ * (headways by period, the board of the design files), or one of the options
+ * of the trial with the departure times, 'times' (A), 'hourly' (B) and
+ * 'mixed' (C). `only` limits the board to one day section (k of b.sections);
+ * option B uses it for its two sheets, whose ids end in the day type.
+ */
+export function metroBoardEl(b, station, variant = 'intervals', only = null) {
+  const v = METRO_VARIANT_KEYS[variant] ?? METRO_VARIANT_KEYS.intervals;
+  const times = variant !== 'intervals';
+  const sec = el('section', 'board board-metro' + (b.single ? ' single' : '') + (times ? ` times ${variant}` : '') +
+    (only !== null ? ' one-day' : ''));
+  sec.id = b[v.id] + (only !== null ? '-' + b.sections[only].dayType : '');
+  sec.dataset.variant = variant;
+  if (times) {
+    const g = b[v.geometry];
+    sec.style.setProperty('--rowh', g.rowH + 'pt');
+    sec.style.setProperty('--cols', String(g.cols));
+    sec.style.setProperty('--colw', g.colw + 'pt');
+  }
   sec.lang = 'bg';
   sec.append(el('header', 'bm-head', el('i', 'timetable-icon'), el('h1', null, el('span', 'bg', 'Разписание'), el('span', 'en', 'Timetable'))));
   const body = el('div', 'bm-body');
@@ -150,20 +214,34 @@ export function metroBoardEl(b, station) {
       el('div', 'bm-line', el('i', 'metro-logo'), el('span', 'bullet', String(c.line)), el('i', 'arrow'), bgEn('dest', dest.bg, dest.en, true)));
   })));
   b.sections.forEach((s, k) => {
+    if (only !== null && k !== only) return;
     body.append(
       el('h2', 'bm-day' + (k ? ' weekend' : '') + (s.chosen ? ' chosen' : ''), ...labelEn(s.label.bg, s.label.en),
         el('span', 'bm-date' + (s.chosen ? ' chosen' : ''), s.dateLabel ?? 'няма дата')),
-      el('div', 'bm-grid', ...b.columns.map((c, j) => metroCell(c, s.cols[j], s))));
+      el('div', 'bm-grid', ...b.columns.map((c, j) => (times ? metroTimesCell(c, s.cols[j], s, b[v.geometry], variant) : metroCell(c, s.cols[j], s)))));
   });
   sec.append(body);
   return sec;
 }
 
+/**
+ * The sheets of a metro board in a variant: one element, or for option B
+ * two when both day types do not fit on one sheet (b.hourly.split).
+ */
+export function metroBoardEls(b, station, variant = 'intervals') {
+  if (variant === 'hourly' && b.hourly.split) return b.sections.map((_, k) => metroBoardEl(b, station, variant, k));
+  return [metroBoardEl(b, station, variant)];
+}
+
 // ---------------------------------------------------------------- poster
 
-/** Poster „Градски транспорт от тук“, type (d). */
+/**
+ * Poster „Градски транспорт от тук“, type (d). A station with no stops in the
+ * council list shows only the schema (Gergin Borisov's answer of 1 December
+ * 2026): no title, no mode icons and no table.
+ */
 export function posterEl(m) {
-  const sec = el('section', 'board board-poster');
+  const sec = el('section', 'board board-poster' + (m.rows.length ? '' : ' schema-only'));
   sec.id = 'poster';
   sec.lang = 'bg';
   const schema = el('img', 'bp-schema' + (m.schema.marked ? '' : ' generic'));
@@ -177,8 +255,20 @@ export function posterEl(m) {
     end.alt = '';
     sec.append(end);
   } else if (m.station) {
-    sec.append(bgEn('bp-station', m.station.name, m.station.nameEn));
+    // One line per station of a shared poster; each line shrinks to the box.
+    const st = el('p', 'bp-station' + (m.station.parts.length > 1 ? ' two' : ''));
+    for (const part of m.station.parts) {
+      const b = el('span', 'bg', part);
+      b.dataset.fit = '';
+      st.append(b);
+    }
+    const en = el('span', 'en', m.station.nameEn);
+    en.dataset.fit = '';
+    st.append(en);
+    if (m.future) st.append(el('span', 'future', 'бъдеща станция · future station'));
+    sec.append(st);
   }
+  if (!m.rows.length) return sec;
   const modes = el('div', 'bp-modes');
   [['tram', 0], ['trolleybus', 67.9], ['bus', 136]].forEach(([mode, left]) => {
     const img = el('img');
@@ -191,7 +281,12 @@ export function posterEl(m) {
     el('h1', 'bp-title', el('span', 'bg', 'Градски транспорт от тук'), el('span', 'en', 'Public transport from here')),
     el('div', 'bp-rule'));
   const table = el('div', 'bp-table');
-  if (m.scale < 1) table.style.zoom = String(m.scale);
+  if (m.scale < 1) {
+    // zoom also scales the offsets, so they are divided back to keep the table under the rule.
+    table.style.zoom = String(m.scale);
+    table.style.top = POSTER.tableTop / m.scale + 'pt';
+    table.style.left = POSTER.tableLeft / m.scale + 'pt';
+  }
   table.append(el('div', 'bp-head',
     el('div', 'c-stop', 'Спирка', el('span', 'en', 'Stop')),
     el('div', 'c-exit', 'Изход', el('span', 'en', 'Exit')),
@@ -202,7 +297,8 @@ export function posterEl(m) {
     const name = bgEn('stop-name', r.name, r.nameEn, true);
     row.append(el('span', 'stop-letter', r.letter), el('span', 'code', r.code), name);
     r.exits.forEach((x, j) => {
-      const e = el('span', 'exit', String(x));
+      const e = el('span', r.cond?.includes(x) ? 'exit cond' : 'exit', String(x));
+      if (r.cond?.includes(x)) e.title = 'Условен номер: Уикипедия не го потвърждава';
       if (j) e.style.left = 200.2 + j * 24.3 + 'pt';
       row.append(e);
     });
@@ -211,7 +307,7 @@ export function posterEl(m) {
     for (const it of r.items) {
       // The last item on a line may use the free slot to its right for a long name.
       const last = !r.items.some((o) => o.top === it.top && o.left > it.left);
-      const item = el('div', `bp-item ${it.mode}${it.night ? ' night' : ''}${last ? ' last' : ''}`,
+      const item = el('div', `bp-item ${it.mode}${it.night ? ' night' : ''}${it.excursion ? ' excursion' : ''}${last ? ' last' : ''}`,
         el('i', 'mode'), el('b', 'route-no', it.short), bgEn('dest', it.dest.bg, it.dest.en, true));
       item.style.left = it.left + 'pt';
       item.style.top = it.top + 'pt';

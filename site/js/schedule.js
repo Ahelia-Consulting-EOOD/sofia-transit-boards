@@ -287,10 +287,20 @@ export const METRO_PERIODS = {
 };
 
 /**
+ * Whole minutes of a duration in seconds, rounded by the arithmetic rule:
+ * below half a minute down, from half a minute up (5 min 29 s → 5,
+ * 5 min 30 s → 6). The rule is Gergin Borisov's answer 14 of 1 December 2026.
+ */
+export function minutesHalfUp(seconds) {
+  return Math.floor((seconds + 30) / 60);
+}
+
+/**
  * Headway bands for the metro board. For each period, the intervals between
  * consecutive departures whose earlier departure falls in [from, to) give the
- * smallest and largest headway. Minutes are rounded to the nearest minute
- * (half up); minS and maxS keep the exact seconds.
+ * smallest and largest headway. Minutes are rounded to a whole minute by the
+ * arithmetic rule, so that half a minute goes up (minutesHalfUp, Gergin
+ * Borisov's answer 14 of 1 December 2026); minS and maxS keep the exact seconds.
  *
  * departures  sorted departures ({t} or seconds) of one direction
  * periods     METRO_PERIODS.work, METRO_PERIODS.rest or own list
@@ -323,8 +333,8 @@ export function headwayBands(departures, periods) {
       from: p.from === null ? first : Math.max(p.from, first),
       to: p.to === null ? last : Math.min(p.to, last),
       minS, maxS,
-      minMin: minS === null ? null : Math.round(minS / 60),
-      maxMin: maxS === null ? null : Math.round(maxS / 60),
+      minMin: minS === null ? null : minutesHalfUp(minS),
+      maxMin: maxS === null ? null : minutesHalfUp(maxS),
       count,
     });
   }

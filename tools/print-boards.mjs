@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Prints three static boards to PDF with headless Google Chrome, from the site
+// Prints static boards to PDF with headless Google Chrome, from the site
 // served locally (no backend: a small static file server for site/).
 //
 //   node tools/print-boards.mjs            -> out/pdf/*.pdf
@@ -26,6 +26,10 @@ const DATE = '20261130';
 export const JOBS = [
   { out: 'out/pdf/stop-0328.pdf', board: 'stop', hash: `view=static&date=${DATE}&stop=0328` },
   { out: 'out/pdf/metro-M1St.pdf', board: 'metro', hash: `view=static&date=${DATE}&station=M1St` },
+  // the three options of the trial with the departure times (Gergin Borisov's answer 13 of 1 December 2026)
+  { out: 'out/pdf/metro-M1St-times.pdf', board: 'metro-times', hash: `view=static&date=${DATE}&station=M1St` },
+  { out: 'out/pdf/metro-M1St-hourly.pdf', board: 'metro-hourly', hash: `view=static&date=${DATE}&station=M1St` },
+  { out: 'out/pdf/metro-M1St-mixed.pdf', board: 'metro-mixed', hash: `view=static&date=${DATE}&station=M1St` },
   { out: 'out/pdf/poster-M204St.pdf', board: 'poster', hash: `view=static&date=${DATE}&station=M204St` },
 ];
 const SCREENS = [

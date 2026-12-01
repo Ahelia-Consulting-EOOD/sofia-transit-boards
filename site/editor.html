@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор на спирките</title>
+  <link rel="stylesheet" href="css/boards.css">
+  <style>
+    /* A working page; the fonts come from the @font-face rules in boards.css. */
+    body { margin: 0; background: #fff; color: #231F20; font-family: "Sofia Sans", system-ui, sans-serif;
+           font-size: 15px; line-height: 1.45; }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+    h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 10px; font-weight: 800; }
+    h2 { font-size: 18px; margin: 24px 0 6px; font-weight: 800; }
+    p, li { margin: 5px 0; }
+    ol, ul { padding-left: 22px; }
+    a { color: #1D5FA8; }
+    code { font-size: 13px; background: #F2F2F2; padding: 0 3px; border-radius: 3px; overflow-wrap: anywhere; }
+    .tag { display: inline-block; background: #C9A227; color: #231F20; font-weight: 800; font-size: 12px;
+           padding: 1px 7px; border-radius: 3px; text-transform: uppercase; letter-spacing: .04em; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; padding: 10px 12px;
+           background: #F6F6F6; border: 1px solid #D1D3D4; border-radius: 6px; }
+    .bar label { font-weight: 700; }
+    select, input, button { font: inherit; }
+    select { max-width: 100%; }
+    button { padding: 4px 12px; border: 1px solid #58595B; border-radius: 4px; background: #fff; cursor: pointer; }
+    button.primary { background: #273A8E; color: #fff; border-color: #273A8E; }
+    button:disabled { opacity: .45; cursor: default; }
+    #state { font-size: 14px; color: #58595B; }
+    #state.dirty { color: #9E1B32; font-weight: 700; }
+    .wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 900px; }
+    th, td { border-bottom: 1px solid #E1E1E1; padding: 5px 6px; text-align: left; vertical-align: top; }
+    th { font-size: 13px; color: #58595B; font-weight: 700; }
+    td input[type=text] { width: 100%; box-sizing: border-box; padding: 3px 5px; border: 1px solid #BCBEC0; border-radius: 3px; }
+    td input.letter { width: 3em; text-align: center; font-weight: 800; }
+    td input.changed { background: #FFF3C4; border-color: #C9A227; }
+    td input.bad { background: #FBE3E6; border-color: #9E1B32; }
+    td .hint { font-size: 12px; color: #6D6E71; }
+    tr.removed td { color: #939598; }
+    tr.removed input[type=text] { text-decoration: line-through; }
+    tr.added td:first-child { box-shadow: inset 4px 0 #2E7D32; }
+    .exits li { list-style: none; margin: 2px 0; }
+    .exits { padding-left: 0; columns: 2 320px; }
+    .num { display: inline-block; min-width: 1.6em; text-align: center; background: #273A8E; color: #fff;
+           font-weight: 800; border-radius: 2px; margin-right: 6px; }
+    .num.cond { background: #fff; color: #273A8E; outline: 2px dashed #273A8E; outline-offset: -2px; }
+    #problems li.error { color: #9E1B32; }
+    #problems li.warn { color: #7A5B00; }
+    .note { color: #58595B; font-size: 14px; }
+    .add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<main>
+  <p><span class="tag">прототип</span> <a href="index.html">Обратно към картата</a></p>
+  <h1>Редактор на спирките при метростанциите</h1>
+  <p>Тази страница поправя списъка на спирките към всяка метростанция: кои спирки са на плаката, буквите им, изходите, към които водят, и имената им на български и на английски. Стойностите без поправка идват от Приложение № 2 към Решение № 284 на Столичния общински съвет, а изходите са изчислени по правилата в <code>docs/decisions.md</code>. Страницата не променя сайта сама. Тя записва поправките във файла <code>pipeline/overrides.json</code>, който обработката чете при следващото изграждане на данните.</p>
+  <ol>
+    <li>Изберете станция. Ако имате по-нов файл с поправки, първо го отворете с бутона „Отвори файл“.</li>
+    <li>Поправете стойностите в таблицата; промяната се приема, когато напуснете полето. Поле, което се различава от приложението или от изчисленото, е оцветено в жълто.</li>
+    <li>Натиснете „Запиши overrides.json“; браузърът сваля файла.</li>
+    <li>Заменете с него <code>pipeline/overrides.json</code> в хранилището и изградете данните наново с <code>python3 -I pipeline/build_data.py sources/gtfs-static/feed site/data</code> и после с <code>python3 -I pipeline/connectivity.py</code>.</li>
+  </ol>
+
+  <div class="bar">
+    <label for="group">Станция</label>
+    <select id="group"></select>
+    <button id="open" type="button">Отвори файл</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="save" type="button" class="primary">Запиши overrides.json</button>
+    <span id="state" role="status"></span>
+  </div>
+
+  <ul id="problems"></ul>
+
+  <h2 id="title">Спирки</h2>
+  <div class="wrap">
+    <table>
+      <thead><tr>
+        <th>Буква</th><th>Код</th><th>Име</th><th>Име на английски</th><th>Бележка към името</th><th>Изходи</th><th>Махни</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="add">
+    <label for="cand">Добави спирка</label>
+    <select id="cand"></select>
+    <label for="cand-letter">с буква</label>
+    <input id="cand-letter" type="text" maxlength="1" size="2">
+    <button id="add" type="button">Добави</button>
+  </div>
+  <p class="note">Изходите се пишат с номерата им, разделени със запетая. Празно поле връща изчислените изходи. Бележката казва защо е поправено името и се пази само докато името или английското име са поправени.</p>
+
+  <h2>Изходите на станцията</h2>
+  <p class="note">Номер с прекъсната рамка е условен: Уикипедия не го дава за този вход.</p>
+  <ul id="exits" class="exits"></ul>
+
+  <h2>Редове от приложението, които не са на плаката или са поправени при обработката</h2>
+  <ul id="council"></ul>
+</main>
+<script type="module" src="js/editor.js"></script>
+</body>
+</html>

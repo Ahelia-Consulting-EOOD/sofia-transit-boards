@@ -7,6 +7,7 @@
 // date     YYYYMMDD, the day of the static view (another value is reported as not a date)
 // stop     code of a surface stop (one pole; all GTFS stops with this code)
 // station  id of a metro station in core.json
+// future   id of a future station with a poster (connect.json "future")
 //
 // Other code reads the state with getState() and follows changes with
 // subscribe(); onView() is called only when the view changes.
@@ -24,6 +25,7 @@ export function parseHash(hash) {
   let sel = null;
   if (p.get('station')) sel = { kind: 'station', id: p.get('station') };
   else if (p.get('stop')) sel = { kind: 'stop', id: p.get('stop') };
+  else if (p.get('future')) sel = { kind: 'future', id: p.get('future') };
   return { view, date, sel };
 }
 

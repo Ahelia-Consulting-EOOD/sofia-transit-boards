@@ -67,8 +67,13 @@
 .board-poster .bp-none .bg { font-size: 9pt; }
 .board-poster .bp-none .en { margin-left: 6pt; font-size: 7pt; }
 .board-poster .bp-station { position: absolute; left: 835pt; top: 975pt; width: 320pt; text-align: right; }
+.board-poster .bp-station.two { top: 968pt; }
+.board-poster .bp-station.two .bg { font-size: 27pt; }
+.board-poster .bp-station.two .en { font-size: 16pt; }
 .board-poster .bp-station .bg { display: block; font-weight: 700; font-size: 36pt; line-height: 1.1; color: var(--metro); }
 .board-poster .bp-station .en { display: block; font-size: 22pt; line-height: 1.25; }
+/* A future station (Панчо Владигеров): the station is marked as not yet built. */
+.board-poster .bp-station .future { display: block; font-size: 16pt; line-height: 1.25; color: var(--ink-2); }
 
 /* ---------- Validity line on every board (boards-static.js) ---------- */
 
@@ -121,6 +126,20 @@
 .board-slot:has(.sb-item) { overflow: visible; }
 .board-slot.sb-empty { display: none; }
 .sb-note { margin: 4px 0 0; font-size: 12px; color: #6b6b6b; }
+/* Switch between the metro boards with the intervals and the options A, B and
+   C with the times, and the sentence that says what the chosen one shows. */
+.sb-variant { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 13px; }
+.sb-variant-about { margin: 0 0 8px; font-size: 12px; color: #4a4a4a; max-width: 60em; }
+.sb-variant button {
+  padding: 3px 9px;
+  border: 1px solid #2A3890;
+  border-radius: 4px;
+  background: #fff;
+  color: #2A3890;
+  font: inherit;
+  cursor: pointer;
+}
+.sb-variant button[aria-pressed="true"] { background: #2A3890; color: #fff; }
 
 /* ---------- One board at full size (?board=<id>) ---------- */
 
@@ -136,7 +155,8 @@ html.single-board .p-section > h3,
 html.single-board #p-lines,
 html.single-board #p-conn,
 html.single-board .p-day,
-html.single-board .sb-tools { display: none !important; }
+html.single-board .sb-tools,
+html.single-board .sb-variant-wrap { display: none !important; }
 html.single-board .layout,
 html.single-board #panel,
 html.single-board .p-section {
@@ -165,7 +185,7 @@ html.single-board .sb-missing {
 /* ---------- Print ---------- */
 
 @media print {
-  .sb-tools, .sb-note { display: none !important; }
+  .sb-tools, .sb-note, .sb-variant-wrap { display: none !important; }
   .sb-item { margin: 0; break-after: page; }
   .board-slot .sb-item:last-child { break-after: auto; }
   .sb-zoom { zoom: 1 !important; box-shadow: none; width: auto; }

@@ -29,9 +29,12 @@
 .rt-stop .bg { display: block; font-weight: 900; font-size: 22px; line-height: 1.1; }
 .rt-stop .en { display: block; font-size: 15px; line-height: 1.3; }
 .rt-code { margin: 0; text-align: center; font-size: 11px; color: var(--r-grey); }
-.rt-code .num { display: block; font-family: "Lato", sans-serif; font-weight: 900; font-size: 20px; color: #fff; }
+/* The stop code and the clock are text in Sofia Sans: answer 10 keeps Lato Black for
+   line numbers and timetable digits only (docs/design-notes.md, „Lato“). The family is
+   named here because the board is a .board, whose rule .board .num sets Lato. */
+.rt-code .num { display: block; font-family: "Sofia Sans", system-ui, sans-serif; font-weight: 900; font-size: 20px; color: #fff; }
 .rt-clock { margin: 0; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, 0.25); }
-.rt-clock .num { font-family: "Lato", sans-serif; font-weight: 900; font-size: 24px; }
+.rt-clock .num { font-family: "Sofia Sans", system-ui, sans-serif; font-weight: 900; font-size: 24px; }
 .rt-rows { padding: 2px 0; }
 .rt-row { display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .rt-row:last-child { border-bottom: 0; }
@@ -47,7 +50,7 @@
 .rt-min .num { grid-row: 1; grid-column: 2; font-family: "Lato", sans-serif; font-weight: 900; font-size: 26px; line-height: 1; }
 .rt-min .num.now { font-family: "Sofia Sans", sans-serif; font-size: 20px; color: var(--r-signal); }
 .rt-min .unit { grid-row: 2; grid-column: 1 / 3; font-size: 11px; color: var(--r-grey); }
-.rt-row.sched .num { color: #D9DAE8; font-weight: 700; }
+.rt-row.sched .num { color: #D9DAE8; }
 .rt-board .clock { --size: 13px; --accent: var(--r-grey); }
 /* The live mark: a dot with two arcs, like the usual "real time" sign. */
 .rt-live { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 25% 75%, var(--r-signal) 0 2px, transparent 2.5px), radial-gradient(circle at 25% 75%, transparent 0 4.5px, var(--r-signal) 5px 6.4px, transparent 6.9px), radial-gradient(circle at 25% 75%, transparent 0 9px, var(--r-signal) 9.5px 10.9px, transparent 11.4px); animation: rt-blink 2s ease-in-out infinite; }
@@ -99,7 +102,7 @@
 .rt-veh b {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   background: var(--c); color: var(--tc); border: 1.5px solid #fff; border-radius: 4px; box-sizing: border-box;
-  font: 800 11px/1 "Sofia Sans", system-ui, sans-serif; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); white-space: nowrap;
+  font: 900 11px/1 "Lato", sans-serif; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); white-space: nowrap;
 }
 .rt-veh.t-metro b { border-radius: 50%; border-width: 2.5px; font-size: 11px; }
 .rt-veh .rt-bearing { position: absolute; inset: -7px; pointer-events: none; }
