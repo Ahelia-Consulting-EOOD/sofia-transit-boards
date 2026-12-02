@@ -307,7 +307,7 @@ class RealData(unittest.TestCase):
         # станции, които не са в списъка: плакатът показва само схемата
         empty = sorted(sid for sid, v in self.stations.items() if not v["stops"])
         self.assertEqual(empty, ["M12St", "M18St", "M317St"])
-        # Искърско шосе: кодовете в списъка са далеч, а верните спирки са добавени с поправка
+        # Искърско шосе: в проекта на списъка кодовете бяха далеч, а приетото приложение дава верните спирки
         self.assertEqual([(s["stop"][-4:], s["letter"]) for s in self.stations["M21St"]["stops"] if s["stop"][0] != "T" or s["stop"][:2] == "TM"],
                          [("1632", "A"), ("1629", "B"), ("1631", "C"), ("1630", "D"), ("1628", "E")])
 

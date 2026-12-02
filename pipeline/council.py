@@ -2,7 +2,9 @@
 
 Списъкът на спирките към всяка метростанция, с буквените и цифровите индекси и новите
 имена, е Приложение № 2 към Решение № 284 от 30.04.2026 г. (sources/council/prilozhenie-2.json,
-вж. sources/council/README.md). Правилата са в глава трета на Наредбата за именуване и
+вж. sources/council/README.md). Този файл е четен от проекта в доклада; за станциите, в които
+приетото приложение се различава от проекта, важат редовете от
+sources/council/prilozhenie-2-prieto.json. Правилата са в глава трета на Наредбата за именуване и
 преименуване на общински обекти (чл. 12г) и в Приложение № 1 към нея (изписване на имената).
 
 Модулът свързва редовете на приложението със спирките в GTFS и дава:
@@ -39,6 +41,20 @@ def load(root=ROOT):
     """Чете настройките, приложението и поправките. Връща (cfg, rows, overrides)."""
     cfg = read_json(os.path.join(root, "pipeline", "council.json"))
     rows = read_json(os.path.join(root, cfg["annex"]))
+    # Приетото приложение се различава от проекта в доклада в няколко станции;
+    # за тях важат редовете на приетото.
+    adopted = read_json(os.path.join(root, cfg["adopted"]))["stations"]
+    merged, done = [], set()
+    for r in rows:
+        if r["station"] not in adopted:
+            merged.append(r)
+        elif r["station"] not in done:
+            done.add(r["station"])
+            merged.extend(adopted[r["station"]])
+    missing = set(adopted) - done
+    if missing:
+        raise ValueError("няма такава станция в приложението: %s" % ", ".join(sorted(missing)))
+    rows = merged
     path = os.path.join(root, cfg["overrides"])
     overrides = read_json(path) if os.path.exists(path) else {"format": 1}
     if overrides.get("format") != 1:

@@ -242,9 +242,14 @@ test('a poster with the schema only says the true reason', () => {
     assert.equal(posterEmptyNote(connect, id),
       'В списъка на Столичния общински съвет тази станция няма редове със спирки. Затова плакатът показва само схемата.');
   }
-  // Искърско шосе has five rows whose codes lie far away; the right stops are added by a correction,
-  // so the poster has stops, and the note for the same rows without the correction still names them
-  const far = { stations: { M21St: { stops: [], setAside: connect.stations.M21St.setAside.filter((x) => x.kind === 'далечен код') } } };
+  // In the draft list of the council's report, Искърско шосе had five rows whose codes lie far away;
+  // the adopted annex gives the right codes, so the data no longer has them. These are the draft's rows.
+  const far = { stations: { M21St: { stops: [], setAside: [
+    { letter: 'A', code: '0177', kind: 'далечен код', m: 1686, limitM: 1000 },
+    { letter: 'B', code: '0178', kind: 'далечен код', m: 1814, limitM: 1000 },
+    { letter: 'C', code: '0179', kind: 'далечен код', m: 5177, limitM: 1000 },
+    { letter: 'D', code: '0180', kind: 'далечен код', m: 5230, limitM: 1000 },
+    { letter: 'E', code: '0181', kind: 'далечен код', m: 5221, limitM: 1000 }] } } };
   const n = posterEmptyNote(far, 'M21St');
   assert.match(n, /има 5 реда \(буквите A, B, C, D и E\)/);
   assert.match(n, /0177, 0178, 0179, 0180 и 0181/);

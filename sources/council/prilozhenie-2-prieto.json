@@ -1,0 +1,479 @@
+{
+ "format": 1,
+ "source": "Приложение № 2 към Решение № 284 по Протокол № 60 от 30.04.2026 г., прието, 16 листа, https://council.sofia.bg/documents/d/guest/r-284_pr-2",
+ "read": "Прочетено от изображенията на листовете в r-284-pr-2-stranici/ на 2 декември 2026 г. Полето page е номерът на листа в приетото приложение.",
+ "stations": {
+  "Константин Величков": [
+   {
+    "page": 2,
+    "code": "1050",
+    "station": "Константин Величков",
+    "letter": "A",
+    "digit": "3",
+    "name": "метростанция Константин Величков",
+    "latin": "Konstantin Velichkov metro station",
+    "old": "Метростанция Константин Величков"
+   },
+   {
+    "page": 2,
+    "code": "1051",
+    "station": "Константин Величков",
+    "letter": "B",
+    "digit": "4",
+    "name": "метростанция Константин Величков",
+    "latin": "Konstantin Velichkov metro station",
+    "old": "Метростанция Константин Величков"
+   },
+   {
+    "page": 2,
+    "code": "6460",
+    "station": "Константин Величков",
+    "letter": "I",
+    "digit": "1",
+    "name": "метростанция Константин Величков",
+    "latin": "Konstantin Velichkov metro station",
+    "old": "бул. Константин Величков"
+   },
+   {
+    "page": 2,
+    "code": "6221",
+    "station": "Константин Величков",
+    "letter": "J",
+    "digit": "2",
+    "name": "метростанция Константин Величков",
+    "latin": "Konstantin Velichkov metro station",
+    "old": "бул. Константин Величков"
+   },
+   {
+    "page": 2,
+    "code": "0326",
+    "station": "Константин Величков",
+    "letter": "C",
+    "digit": "",
+    "name": "парк Европа",
+    "latin": "Europa park",
+    "old": "бул. Константин Величков"
+   },
+   {
+    "page": 2,
+    "code": "0327",
+    "station": "Константин Величков",
+    "letter": "D",
+    "digit": "",
+    "name": "парк Европа",
+    "latin": "Europa park",
+    "old": "бул. Константин Величков"
+   },
+   {
+    "page": 2,
+    "code": "1927",
+    "station": "Константин Величков",
+    "letter": "E",
+    "digit": "",
+    "name": "пазар Димитър Петков",
+    "latin": "Dimitar Petkov market",
+    "old": "ул. Димитър Петков"
+   },
+   {
+    "page": 2,
+    "code": "1928",
+    "station": "Константин Величков",
+    "letter": "F",
+    "digit": "",
+    "name": "пазар Димитър Петков",
+    "latin": "Dimitar Petkov market",
+    "old": "ул. Димитър Петков"
+   },
+   {
+    "page": 2,
+    "code": "1926",
+    "station": "Константин Величков",
+    "letter": "G",
+    "digit": "",
+    "name": "ул. Димитър Петков",
+    "latin": "Dimitar Petkov St",
+    "old": "ул. Димитър Петков"
+   },
+   {
+    "page": 2,
+    "code": "1925",
+    "station": "Константин Величков",
+    "letter": "H",
+    "digit": "",
+    "name": "ул. Димитър Петков",
+    "latin": "Dimitat Petkov St",
+    "old": "ул. Димитър Петков"
+   }
+  ],
+  "Опълченска": [
+   {
+    "page": 3,
+    "code": "0284",
+    "station": "Опълченска",
+    "letter": "A",
+    "digit": "4",
+    "name": "метростанция Опълченска",
+    "latin": "Opalchenska metro station",
+    "old": "бул. Ал. Стамболийски"
+   },
+   {
+    "page": 3,
+    "code": "0283",
+    "station": "Опълченска",
+    "letter": "B",
+    "digit": "6",
+    "name": "метростанция Опълченска",
+    "latin": "Opalchenska metro station",
+    "old": "бул. Ал. Стамболийски"
+   },
+   {
+    "page": 3,
+    "code": "2085",
+    "station": "Опълченска",
+    "letter": "C",
+    "digit": "5",
+    "name": "метростанция Опълченска",
+    "latin": "Opalchenska metro station",
+    "old": "ул. Опълченска"
+   },
+   {
+    "page": 3,
+    "code": "2084",
+    "station": "Опълченска",
+    "letter": "D",
+    "digit": "7",
+    "name": "метростанция Опълченска",
+    "latin": "Opalchenska metro station",
+    "old": "ул. Опълченска"
+   },
+   {
+    "page": 3,
+    "code": "6407",
+    "station": "Опълченска",
+    "letter": "E",
+    "digit": "1",
+    "name": "метростанция Опълченска",
+    "latin": "Opalchenska metro station",
+    "old": "ул. Опълченска"
+   },
+   {
+    "page": 3,
+    "code": "6408",
+    "station": "Опълченска",
+    "letter": "F",
+    "digit": "2",
+    "name": "метростанция Опълченска",
+    "latin": "Opalchenska metro station",
+    "old": "ул. Опълченска"
+   },
+   {
+    "page": 3,
+    "code": "1058",
+    "station": "Опълченска",
+    "letter": "G",
+    "digit": "3",
+    "name": "метростанция Опълченска",
+    "latin": "Opalchenska metro station",
+    "old": "ул. Опълченска"
+   },
+   {
+    "page": 3,
+    "code": "2086",
+    "station": "Опълченска",
+    "letter": "H",
+    "digit": "3",
+    "name": "храм Св. Николай Софийски",
+    "latin": "Sveti Nikolay Sofiyski Church",
+    "old": "ул. Опълченска"
+   },
+   {
+    "page": 3,
+    "code": "2083",
+    "station": "Опълченска",
+    "letter": "I",
+    "digit": "2",
+    "name": "храм Св. Николай Софийски",
+    "latin": "Sveti Nikolay Sofiyski Church",
+    "old": "ул. Опълченска"
+   },
+   {
+    "page": 3,
+    "code": "2111",
+    "station": "Опълченска",
+    "letter": "J",
+    "digit": "4",
+    "name": "храм Св. Николай Софийски",
+    "latin": "Sveti Nikolay Sofiyski Church",
+    "old": "ул. Пиротска"
+   },
+   {
+    "page": 3,
+    "code": "2114",
+    "station": "Опълченска",
+    "letter": "K",
+    "digit": "1",
+    "name": "храм Св. Николай Софийски",
+    "latin": "Sveti Nikolay Sofiyski Church",
+    "old": "ул. Пиротска"
+   }
+  ],
+  "Национален стадион \"Васил Левски\"": [
+   {
+    "page": 4,
+    "code": "1913",
+    "station": "Национален стадион \"Васил Левски\"",
+    "letter": "A",
+    "digit": "",
+    "name": "метростанция Национален стадион",
+    "latin": "Vasil Levski National Stadium metro station",
+    "old": "ул. Граф Игнатиев"
+   },
+   {
+    "page": 4,
+    "code": "1914",
+    "station": "Национален стадион \"Васил Левски\"",
+    "letter": "B",
+    "digit": "",
+    "name": "метростанция Национален стадион",
+    "latin": "Vasil Levski National Stadium metro station",
+    "old": "ул. Граф Игнатиев"
+   },
+   {
+    "page": 4,
+    "code": "0387",
+    "station": "Национален стадион \"Васил Левски\"",
+    "letter": "C",
+    "digit": "",
+    "name": "УАСГ",
+    "latin": "University of Architecture, Civil",
+    "old": "УАСГ"
+   },
+   {
+    "page": 5,
+    "code": "0386",
+    "station": "Национален стадион \"Васил Левски\"",
+    "letter": "D",
+    "digit": "",
+    "name": "УАСГ",
+    "latin": "University of Architecture, Civil",
+    "old": "ул. Граф Игнатиев"
+   }
+  ],
+  "Бизнес парк": [
+   {
+    "page": 6,
+    "code": "2373",
+    "station": "Бизнес парк",
+    "letter": "A",
+    "digit": "1",
+    "name": "метростанция Бизнес парк",
+    "latin": "Business Park metro station",
+    "old": "метростанция Бизнес парк"
+   },
+   {
+    "page": 6,
+    "code": "2490",
+    "station": "Бизнес парк",
+    "letter": "B",
+    "digit": "4",
+    "name": "метростанция Бизнес парк",
+    "latin": "Business Park metro station",
+    "old": "метростанция Бизнес парк"
+   },
+   {
+    "page": 6,
+    "code": "2374",
+    "station": "Бизнес парк",
+    "letter": "C",
+    "digit": "2",
+    "name": "метростанция Бизнес парк",
+    "latin": "Business Park metro station",
+    "old": "метростанция Бизнес парк"
+   },
+   {
+    "page": 6,
+    "code": "2491",
+    "station": "Бизнес парк",
+    "letter": "F",
+    "digit": "3",
+    "name": "метростанция Бизнес парк",
+    "latin": "Business Park metro station",
+    "old": "метростанция Бизнес парк"
+   },
+   {
+    "page": 6,
+    "code": "0220",
+    "station": "Бизнес парк",
+    "letter": "D",
+    "digit": "",
+    "name": "ул. Самара",
+    "latin": "Samara St",
+    "old": "бл. ж.к. Младост 437 IV"
+   },
+   {
+    "page": 6,
+    "code": "0219",
+    "station": "Бизнес парк",
+    "letter": "E",
+    "digit": "",
+    "name": "ул. Самара",
+    "latin": "Samara St",
+    "old": "бл. ж.к. Младост 437 IV"
+   },
+   {
+    "page": 6,
+    "code": "2391",
+    "station": "Бизнес парк",
+    "letter": "G",
+    "digit": "",
+    "name": "Бизнес парк София",
+    "latin": "Business Park Sofia",
+    "old": "Бизнес парк София"
+   },
+   {
+    "page": 7,
+    "code": "2390",
+    "station": "Бизнес парк",
+    "letter": "H",
+    "digit": "",
+    "name": "Бизнес парк София",
+    "latin": "Business Park Sofia",
+    "old": "Бизнес парк София"
+   }
+  ],
+  "Искърско шосе": [
+   {
+    "page": 7,
+    "code": "1632",
+    "station": "Искърско шосе",
+    "letter": "A",
+    "digit": "2",
+    "name": "метростанция Искърско шосе",
+    "latin": "Iskarsko shose metro station",
+    "old": "бул. Кръстьо Пастухов"
+   },
+   {
+    "page": 7,
+    "code": "1629",
+    "station": "Искърско шосе",
+    "letter": "B",
+    "digit": "1",
+    "name": "метростанция Искърско шосе",
+    "latin": "Iskarsko shose metro station",
+    "old": "бул. Кръстьо Пастухов"
+   },
+   {
+    "page": 7,
+    "code": "1631",
+    "station": "Искърско шосе",
+    "letter": "C",
+    "digit": "5",
+    "name": "метростанция Искърско шосе",
+    "latin": "Iskarsko shose metro station",
+    "old": "бул. Кръстьо Пастухов"
+   },
+   {
+    "page": 7,
+    "code": "1630",
+    "station": "Искърско шосе",
+    "letter": "D",
+    "digit": "4",
+    "name": "метростанция Искърско шосе",
+    "latin": "Iskarsko shose metro station",
+    "old": "бул. Кръстьо Пастухов"
+   },
+   {
+    "page": 7,
+    "code": "1628",
+    "station": "Искърско шосе",
+    "letter": "E",
+    "digit": "3",
+    "name": "метростанция Искърско шосе",
+    "latin": "Iskarsko shose metro station",
+    "old": "бул. Кръстьо Пастухов"
+   }
+  ],
+  "Хаджи Димитър": [
+   {
+    "page": 13,
+    "code": "2108",
+    "station": "Хаджи Димитър",
+    "letter": "A",
+    "digit": "2",
+    "name": "метростанция Хаджи Димитър",
+    "latin": "Hadzhi Dimitar metro station",
+    "old": "метростанция Хаджи Димитър"
+   },
+   {
+    "page": 13,
+    "code": "0303",
+    "station": "Хаджи Димитър",
+    "letter": "B",
+    "digit": "4",
+    "name": "метростанция Хаджи Димитър",
+    "latin": "Hadzhi Dimitar metro station",
+    "old": "метростанция Хаджи Димитър"
+   },
+   {
+    "page": 13,
+    "code": "2821",
+    "station": "Хаджи Димитър",
+    "letter": "C",
+    "digit": "3",
+    "name": "метростанция Хаджи Димитър",
+    "latin": "Hadzhi Dimitar metro station",
+    "old": "метростанция Хаджи Димитър"
+   },
+   {
+    "page": 13,
+    "code": "2041",
+    "station": "Хаджи Димитър",
+    "letter": "D",
+    "digit": "1",
+    "name": "метростанция Хаджи Димитър",
+    "latin": "Hadzhi Dimitar metro station",
+    "old": "ул. Макгахан"
+   },
+   {
+    "page": 13,
+    "code": "2100",
+    "station": "Хаджи Димитър",
+    "letter": "E",
+    "digit": "",
+    "name": "ул. Острово",
+    "latin": "Ostrovo St",
+    "old": "ул. Острово"
+   },
+   {
+    "page": 13,
+    "code": "2107",
+    "station": "Хаджи Димитър",
+    "letter": "F",
+    "digit": "",
+    "name": "ул. Острово",
+    "latin": "Ostrovo St",
+    "old": "метростанция Хаджи Димитър"
+   },
+   {
+    "page": 13,
+    "code": "2117",
+    "station": "Хаджи Димитър",
+    "letter": "G",
+    "digit": "",
+    "name": "градина Родина",
+    "latin": "Rodina gardem",
+    "old": "ул. Подуенска"
+   },
+   {
+    "page": 13,
+    "code": "2118",
+    "station": "Хаджи Димитър",
+    "letter": "H",
+    "digit": "",
+    "name": "градина Родина",
+    "latin": "Rodina garden",
+    "old": "ул. Подуенска"
+   }
+  ]
+ }
+}

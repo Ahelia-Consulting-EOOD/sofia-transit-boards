@@ -1,5 +1,6 @@
 {
   "annex": "sources/council/prilozhenie-2.json",
+  "adopted": "sources/council/prilozhenie-2-prieto.json",
   "overrides": "pipeline/overrides.json",
   "maxMatchM": 1000,
   "acceptedEnglish": [
