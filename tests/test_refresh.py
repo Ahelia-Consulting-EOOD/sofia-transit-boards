@@ -179,6 +179,57 @@ class Guard(unittest.TestCase):
         self.assertEqual(R.guard(dict(GOOD, workDayTrips=1), None), [])
 
 
+class NewYearDay(unittest.TestCase):
+    """Тясно изключение само за 01.01.2027: 8687 курса от run #25."""
+    def setUp(self):
+        self.ref = dict(GOOD, today="20261231", feedStart="20261231", feedEnd="20270102",
+                        todayTrips=16319, todayMetroTrips=1262,
+                        workDayTrips=16319, restDayTrips=10305,
+                        workDayMetroTrips=1262, restDayMetroTrips=829,
+                        byDate={"20261231": [16319, 1262], "20270101": [10246, 829],
+                                "20270102": [10246, 829]})
+        self.new = copy.deepcopy(self.ref)
+        self.new["byDate"]["20270101"][0] = 8687
+
+    def check(self):
+        return R.guard(self.new, self.ref, baseline=self.ref)
+
+    def test_observed_reduced_total_passes(self):
+        self.assertEqual(self.check(), [])
+
+    def test_lower_total_on_jan_1_still_fails(self):
+        self.new["byDate"]["20270101"][0] = 8686
+        self.assertTrue(any("твърде малко курса:" in b and "20270101" in b for b in self.check()))
+
+    def test_same_drop_on_jan_2_fails(self):
+        self.new["byDate"]["20270102"][0] = 8687
+        self.assertTrue(any("твърде малко курса:" in b and "20270102" in b for b in self.check()))
+
+    def test_missing_or_zero_on_jan_1_fails(self):
+        for value in (None, [0, 829], [8687, 0]):
+            with self.subTest(value=value):
+                if value is None:
+                    self.new["byDate"].pop("20270101", None)
+                else:
+                    self.new["byDate"]["20270101"] = value
+                self.assertTrue(self.check())
+
+    def test_metro_drop_on_jan_1_fails(self):
+        self.new["byDate"]["20270101"][1] = 400
+        self.assertTrue(any("твърде малко курса на метрото" in b and "20270101" in b for b in self.check()))
+
+    def test_high_total_on_jan_1_fails(self):
+        self.new["byDate"]["20270101"][0] = 30000
+        self.assertTrue(any("твърде много курса:" in b and "20270101" in b for b in self.check()))
+
+    def test_aggregate_and_horizon_guards_still_apply(self):
+        self.new["workDayTrips"] = 10000
+        self.new["feedEnd"] = "20270101"
+        bad = self.check()
+        self.assertTrue(any("workDayTrips" in b for b in bad))
+        self.assertTrue(any("вече не се предлагат" in b and "20270102" in b for b in bad))
+
+
 SNAPSHOT = os.path.join(ROOT, "site", "data")
 
 

@@ -507,7 +507,12 @@ def day_check(new, ref, allow_drop=False):
                 continue
             if before is not None and work and before >= DAY_FLOOR * work and x <= REST_LEVEL_TOP * rest:
                 new_rest.append(d)
-            if x < DAY_FLOOR * rest:
+            # ЦГМ обяви съкратено разписание за 01.01.2027 г.
+            # https://www.sofiatraffic.bg/bg/info-center/transport-nova-godina-2026
+            # 8687 е броят от обновяването на 23.12.2026 г. (#25), не нормативен
+            # минимум на ЦГМ. Приемаме само този спад за общия брой курсове;
+            # по-нисък брой остава под обичайните проверки.
+            if x < DAY_FLOOR * rest and not (d == "20270101" and col == 0 and x >= 8687):
                 low.append("%s: %d %s (%s)" % (d, x, what, levels))
         if low:
             bad.append("%d предлагани дни имат твърде малко %s: %s" % (len(low), what, short_list(low)))
